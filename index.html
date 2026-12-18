@@ -343,7 +343,7 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
    <div>
     <div class="cfields">
       <div><label for="cPers">Número de invitados <small>(mínimo 4)</small></label><div class="cstep"><button type="button" data-cp="-1" aria-label="Un invitado menos">−</button><input id="cPers" type="number" inputmode="numeric" min="4" max="300" value="20"><button type="button" data-cp="1" aria-label="Un invitado más">+</button></div></div>
-      <div><label for="cBud">Presupuesto de comida por persona (€)</label><input id="cBud" type="number" inputmode="decimal" min="0" max="200" step="1" value="20"><div class="cchips" id="cChips"></div></div>
+      <div><label for="cBud">Presupuesto de comida por persona (€)</label><input id="cBud" type="text" inputmode="decimal" value="20" placeholder="Por ejemplo 18"><div class="cchips" id="cChips"></div></div>
       <div><label for="cCel">Invitados que necesitan sin gluten <small>(opcional)</small></label><input id="cCel" type="number" inputmode="numeric" min="0" value="0"></div>
       <div><label for="cDrink">Bebida estimada por persona (€) <small>(opcional)</small></label><input id="cDrink" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="0"></div>
     </div>
@@ -746,13 +746,14 @@ function pintar(){
  const cats=[...new Set(vis.map(i=>i.cat))];
  $('cCarta').innerHTML=cats.length?cats.map(c=>`<div class="ccat"><h4>${c}</h4>${vis.filter(i=>i.cat===c).map(i=>`<label class="cd" for="${i.id}"><input type="checkbox" id="${i.id}" data-id="${i.id}"${sel.has(i.id)?' checked':''}><span>${i.nom}<small class="${i.sg!==null?'sg':''}">${i.sg!==null?'Con opción sin gluten':'Sin versión sin gluten'}${i.unit?' · 1 por invitado':''}</small></span><b>${eur(i.p)}<small>${i.unit?'/ unidad':'/ persona'}</small></b></label>`).join('')}</div>`).join(''):'<p class="cnote">No hay platos con ese nombre.</p>';
 }
+const cbud=()=>{const n=parseFloat(String($('cBud').value).replace(',','.').replace(/[^0-9.]/g,''));return isFinite(n)&&n>0?Math.min(n,500):0};
 const B=[10,15,20,25,30];
-const chips=()=>{$('cChips').innerHTML=B.map(b=>`<button type="button" data-cb="${b}" aria-pressed="${b===+$('cBud').value}">${b} €</button>`).join('')};
+const chips=()=>{$('cChips').innerHTML=B.map(b=>`<button type="button" data-cb="${b}" aria-pressed="${b===cbud()}">${b} €</button>`).join('')};
 $('cBebidas').textContent=BEBIDAS.map(([n,p])=>n+' '+p).join(' · ');
 $('cArt').innerHTML='<option value="">Sin actuación</option>'+ARTISTAS.map(([i,t,d,p],k)=>`<option value="${k}">${t}${p!==null?' · desde '+p+' €':' · a consultar'}</option>`).join('');
 let resumen='';
 function ccalc(){
- const n=pers(),bud=Math.max(0,+$('cBud').value||0),dr=Math.max(0,+$('cDrink').value||0)*n;
+ const n=pers(),bud=Math.max(0,cbud()||0),dr=Math.max(0,+$('cDrink').value||0)*n;
  const ch=it.filter(i=>sel.has(i.id));
  const food=ch.reduce((s,i)=>s+i.p*n,0),pp=food/n;
  const a=$('cArt').value===''?null:ARTISTAS[+$('cArt').value],show=a&&a[3]!==null?a[3]:0;
@@ -780,7 +781,7 @@ $('cPers').addEventListener('change',()=>{$('cPers').value=pers();ccalc()});
 $('cSG').addEventListener('change',()=>{if($('cSG').checked)it.forEach(i=>{if(i.sg===null)sel.delete(i.id)});pintar();ccalc()});
 $('cBus').addEventListener('input',pintar);
 $('cClr').onclick=()=>{sel.clear();pintar();ccalc()};
-$('cSug').onclick=()=>{const o=$('cSG').checked;let left=+$('cBud').value||0;sel.clear();for(const nom of SUGERIDO){const x=it.find(i=>i.nom===nom);if(!x||x.unit||(o&&x.sg===null))continue;if(x.p<=left+0.001){sel.add(x.id);left-=x.p}}$('cBus').value='';pintar();ccalc();$('cStat').textContent='Menú propuesto, puedes cambiar los platos a tu gusto.'};
+$('cSug').onclick=()=>{const o=$('cSG').checked;let left=cbud()||0;sel.clear();for(const nom of SUGERIDO){const x=it.find(i=>i.nom===nom);if(!x||x.unit||(o&&x.sg===null))continue;if(x.p<=left+0.001){sel.add(x.id);left-=x.p}}$('cBus').value='';pintar();ccalc();$('cStat').textContent='Menú propuesto, puedes cambiar los platos a tu gusto.'};
 $('cCopy').onclick=async()=>{ccalc();let ok=false;try{await navigator.clipboard.writeText(resumen);ok=true}catch(e){const a=document.createElement('textarea');a.value=resumen;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}$('cStat').textContent=ok?'Presupuesto copiado.':'No se pudo copiar, usa el botón de WhatsApp.'};
 chips();pintar();ccalc();
 const abrirConf=()=>{$('confBox').open=true;setTimeout(()=>$('configurador').scrollIntoView({behavior:'smooth',block:'start'}),60)};

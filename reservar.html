@@ -130,16 +130,33 @@ textarea{min-height:90px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--red);background:#fff;color:var(--red);font:900 16px Lato,sans-serif;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--red);color:#fff}
-.budget{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;align-items:end}
+.pstep{display:flex;gap:6px;align-items:center}.pstep button{width:44px;height:48px;flex:none;border-radius:12px;border:1.5px solid var(--red);background:#fff;color:var(--red);font:900 20px Lato,sans-serif;cursor:pointer}.pstep input{text-align:center;min-width:0}
+.budget{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:14px;align-items:end}
 .budget .own input{font-weight:900;font-size:18px}
 @media(max-width:560px){.budget{grid-template-columns:1fr}}
+
+.ctit{font:800 24px "Playfair Display",serif;color:var(--red);margin:26px 0 4px}
+.carta{max-width:520px;margin:14px auto 0;background:#fffaf0;border:2px solid var(--gold);outline:6px solid #fffaf0;box-shadow:0 0 0 8px var(--red),0 18px 40px rgba(60,10,5,.25);border-radius:6px;padding:34px 30px 28px;text-align:center;color:#2a1512;font-family:Lato,sans-serif}
+.carta img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.carta .k{font:700 12.5px Lato,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a0742c;margin:12px 0 2px}
+.carta h4{font:italic 800 30px/1.15 "Playfair Display",serif;color:var(--red);margin:0}
+.carta .who{font:700 17px Lato,sans-serif;margin:8px 0 2px}.carta .when{color:#6d5149;font-size:15px;margin:0}
+.carta .orn{display:block;color:var(--gold);font-size:18px;letter-spacing:.5em;margin:16px 0 10px}
+.carta .mt{font:800 20px "Playfair Display",serif;color:var(--red);margin:0 0 8px}
+.carta ul{list-style:none;padding:0;margin:0}.carta li{font:400 18px/1.35 "Playfair Display",serif;padding:6px 0;border-bottom:1px dotted #d9c194}.carta li:last-child{border-bottom:0}
+.carta .ex{font-size:14.5px;color:#6d5149;margin:12px 0 0}
+.carta .ft{margin-top:18px;font:italic 700 15px "Playfair Display",serif;color:var(--red)}.carta .ft small{display:block;font:400 12.5px Lato,sans-serif;color:#6d5149;font-style:normal;margin-top:4px}
+#done .cacts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 6px}
+.btn.wab{background:#1f9e55;color:#fff;border-color:#1f9e55}
+.sumd{margin:18px 0}.sumd summary{cursor:pointer;font-weight:800;color:var(--red)}
+@media print{body *{visibility:hidden!important}#carta,#carta *{visibility:visible!important}#carta{position:absolute;left:0;right:0;top:0;margin:0 auto;box-shadow:none;outline:0}@page{margin:14mm}}
 </style>
 <section class="step" id="paso2">
   <h2><i>2</i>Tu presupuesto</h2>
   <p class="h">¿Cuánto quieres gastar por persona en comida? Te avisamos si te pasas. La bebida va aparte, con tickets.</p>
   <div class="box budget">
     <div class="chips" id="bchips"></div>
-    <div class="own"><label for="presu">Otro importe (€/persona)</label><input id="presu" type="number" inputmode="decimal" min="5" max="100" step="1" value="20"></div>
+    <div class="own"><label for="presu">O escribe tu importe exacto</label><div class="pstep"><button type="button" data-pb="-1" aria-label="Un euro menos">−</button><input id="presu" type="text" inputmode="decimal" value="20" aria-describedby="presuH"><button type="button" data-pb="1" aria-label="Un euro más">+</button></div><small id="presuH" class="h" style="display:block;margin-top:4px">Por ejemplo 14, 18, 22 o 23 €.</small></div>
   </div>
 </section>
 
@@ -244,7 +261,13 @@ textarea{min-height:90px;resize:vertical}
 <section id="done" aria-live="polite">
   <h2>¡Solicitud enviada!</h2>
   <p id="doneP"></p>
-  <pre id="sum"></pre>
+  <div id="cartaW" hidden>
+    <h3 class="ctit">Tu carta personalizada</h3>
+    <p class="h">Guárdala o compártela con tus invitados.</p>
+    <article id="carta" class="carta"></article>
+    <div class="cacts"><a class="btn wab" id="cartaWa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><button type="button" class="btn red" id="cartaPdf">Descargar o imprimir (PDF)</button></div>
+  </div>
+  <details class="sumd"><summary>Ver el resumen completo de la solicitud</summary><pre id="sum"></pre></details>
   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn red" href="index.html">Volver a la web</a><button class="btn ghost" id="again" type="button">Hacer otra reserva</button></div>
 </section>
 </main>
@@ -294,6 +317,7 @@ const FOTO={"Ensaladilla":"ensaladilla","Patatas ali-oli":"patatas-alioli","Ensa
 const SUGERIDO=["Ensaladilla","Tortilla de patatas","Carrillada ibérica","Plato de chacina ibérica con queso","Salmorejo","Plato de croquetas variadas caseras","Patatas aliñadas","Pollo al ajillo","Empanada serranito","Lomo al whisky","Salpicón de marisco","Albóndigas caseras","Plato de langostinos","Pimentada","Merluza a la roteña","Pisto de verduras","Pollo asado","Ensalada de pasta","Atún encebollado","Carne con tomate","Gazpacho","Patatas ali-oli","Tortilla con cebolla y pimiento","Empanada de pisto con atún","Sangre encebollada"];
 
 const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const eur=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 const today=new Date();const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -326,7 +350,10 @@ const h=location.hash.replace('#tipo-','');if(tipos[h])$('tipo').value=tipos[h];
 const presets=[10,15,20,25,30];
 $('bchips').innerHTML=presets.map(p=>`<button type="button" class="chip" data-b="${p}" aria-pressed="${p===20}">${p} €</button>`).join('');
 $('bchips').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;$('presu').value=b.dataset.b;syncChips();calc()});
-const syncChips=()=>document.querySelectorAll('[data-b]').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.b===+$('presu').value)));
+const nf=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2});
+const bud=()=>{const n=parseFloat(String($('presu').value).replace(',','.').replace(/[^0-9.]/g,''));return isFinite(n)&&n>0?Math.min(n,500):0};
+const syncChips=()=>document.querySelectorAll('[data-b]').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.b===bud())));
+document.querySelectorAll('[data-pb]').forEach(b=>b.onclick=()=>{$('presu').value=Math.max(1,(+b.dataset.pb>0?Math.floor(bud())+1:Math.ceil(bud())-1));syncChips();calc()});
 $('presu').addEventListener('input',()=>{syncChips();calc()});
 
 /* personas */
@@ -353,11 +380,11 @@ $('drinks').innerHTML=BEBIDAS.map(([n,p])=>`<div class="dp"><span>${n}</span><b>
 
 function selected(){return items.filter(i=>$(i.id).checked)}
 function calc(){
- const pers=Math.max(4,+$('pers').value||4),budget=Math.max(0,+$('presu').value||0);
+ const pers=Math.max(4,+$('pers').value||4),budget=Math.max(0,bud());
  let food=0;for(const i of selected()){food+=i.unit?i.p*Math.max(1,+$(i.id+'u').value||1):i.p*pers}
  const total=food,pp=total/pers;
  const tickets=Math.max(TICKET.minimo,Math.ceil(total/TICKET.pack)*TICKET.pack);
- $('pp').textContent=eur(pp);$('pb').textContent=budget+' €';const cante=$('cante').checked;$('tg').textContent='Comida estimada '+eur(total)+' para el grupo'+(cante?' + cante desde 200 € = '+eur(total+200):'');
+ $('pp').textContent=eur(pp);$('pb').textContent=nf(budget)+' €';const cante=$('cante').checked;$('tg').textContent='Comida estimada '+eur(total)+' para el grupo'+(cante?' + cante desde 200 € = '+eur(total+200):'');
  $('tk').textContent=tickets+' ('+tickets+' €)';
  const pct=budget?Math.min(100,pp/budget*100):0;$('mt').style.width=pct+'%';
  const over=budget&&pp>budget+0.001;$('bar').classList.toggle('over',!!over);
@@ -371,7 +398,7 @@ $('cante').addEventListener('change',()=>calc());
 $('suggest').onclick=()=>{
  const only=$('onlySG').checked||(+$('celiacos').value>0&&+$('celiacos').value>=+$('pers').value);
  items.forEach(i=>{$(i.id).checked=false;const u=$(i.id).closest('.dish').querySelector('.units');if(u)u.hidden=true});
- const pers=Math.max(4,+$('pers').value||4);const budget=+$('presu').value||0;let left=budget;
+ const pers=Math.max(4,+$('pers').value||4);const budget=bud();let left=budget;
  for(const nom of SUGERIDO){const it=items.find(i=>i.nom===nom);if(!it||(only&&it.sg===null))continue;if(it.p<=left+0.001){$(it.id).checked=true;left-=it.p}}
  calc();$('menu').scrollIntoView({behavior:'smooth',block:'start'});
 };
@@ -405,18 +432,27 @@ form.addEventListener('submit',async e=>{
  const [y,m,d]=v('fecha').split('-').map(Number);const fd=new Date(y,m-1,d);
  const fechaTxt=fd.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const celi=+v('celiacos')||0;
- const sum=[`${v('tipo')} · ${fechaTxt}, ${v('hora')} h · ${pers} personas`,``,`Presupuesto: ${budget} €/persona`,`Menú elegido (${eur(food)}):`,...(menu.length?menu.map(x=>'  · '+x):['  · Por concretar con la peña']),celi?`Sin gluten: ${celi} ${celi===1?'persona':'personas'}`:null,`Bebida: cada invitado pide lo que quiera y la paga con tickets${v('bebNota')?' ('+v('bebNota')+')':''}`,``,`Comida estimada: ${eur(total)} (${eur(pp)}/persona)`,$('cante').checked?`Grupo de cante: desde 200 € (3 pases de 30 minutos)`:null,$('cante').checked?`Total estimado con cante: ${eur(total+200)}`:null,`Tickets: ${tickets} (${tickets} €) · Fianza para reservar el local: ${TICKET.fianza} € (se devuelve al terminar)`].filter(x=>x!==null).join('\n');
+ const sum=[`${v('tipo')} · ${fechaTxt}, ${v('hora')} h · ${pers} personas`,``,`Presupuesto: ${nf(budget)} €/persona`,`Menú elegido (${eur(food)}):`,...(menu.length?menu.map(x=>'  · '+x):['  · Por concretar con la peña']),celi?`Sin gluten: ${celi} ${celi===1?'persona':'personas'}`:null,`Bebida: cada invitado pide lo que quiera y la paga con tickets${v('bebNota')?' ('+v('bebNota')+')':''}`,``,`Comida estimada: ${eur(total)} (${eur(pp)}/persona)`,$('cante').checked?`Grupo de cante: desde 200 € (3 pases de 30 minutos)`:null,$('cante').checked?`Total estimado con cante: ${eur(total+200)}`:null,`Tickets: ${tickets} (${tickets} €) · Fianza para reservar el local: ${TICKET.fianza} € (se devuelve al terminar)`].filter(x=>x!==null).join('\n');
  const btn=$('sendBtn');btn.disabled=true;btn.textContent='Enviando…';$('resErr').style.display='none';
  const ok=await send({formulario:'reserva',nombre:v('nombre'),socio:v('socio'),telefono:v('tel').replace(/[\s-]/g,''),email:v('email'),tipo:v('tipo'),fecha:v('fecha'),hora:v('hora'),duracion:v('dur'),personas:String(pers),
-  presupuesto:budget+' €/persona',menu:menu.join('; ')||'Por concretar',totalPersona:eur(pp),totalGrupo:eur(total),totalComida:eur(food),totalBebida:'Con tickets en el evento',tickets:String(tickets),fianza:TICKET.fianza+' €',sinGluten:celi?String(celi):'0',bebidas:'Cada invitado pide lo que quiera y paga con tickets'+(v('bebNota')?' ('+v('bebNota')+')':''),condiciones:'Aceptadas',comentarios:v('coment'),cante:$('cante').checked?'Sí, le interesa (desde 200 €, 3 pases de 30 min)':'No',web:$('web').value});
+  presupuesto:nf(budget)+' €/persona',menu:menu.join('; ')||'Por concretar',totalPersona:eur(pp),totalGrupo:eur(total),totalComida:eur(food),totalBebida:'Con tickets en el evento',tickets:String(tickets),fianza:TICKET.fianza+' €',sinGluten:celi?String(celi):'0',bebidas:'Cada invitado pide lo que quiera y paga con tickets'+(v('bebNota')?' ('+v('bebNota')+')':''),condiciones:'Aceptadas',comentarios:v('coment'),cante:$('cante').checked?'Sí, le interesa (desde 200 €, 3 pases de 30 min)':'No',web:$('web').value});
  btn.disabled=false;btn.textContent='Enviar solicitud de reserva';
  if(ok==='ocupado'){bloquear('Lo sentimos, esa fecha acaba de quedar reservada. Elige otra fecha, por favor.');$('paso0').scrollIntoView({behavior:'smooth',block:'start'});return}
  if(!ok){$('resErr').innerHTML='No se ha podido enviar. Inténtalo de nuevo en unos minutos o escríbenos a <b>flamencalasevillana@gmail.com</b>.';$('resErr').style.display='block';$('resErr').scrollIntoView({behavior:'smooth',block:'center'});return}
  $('doneP').textContent='Gracias, '+v('nombre').split(' ')[0]+'. Te hemos enviado un correo con el resumen. Revisaremos tu solicitud y te llamaremos para confirmar la disponibilidad y cerrar los detalles.';
   {let d=$('demoNote');if(!d){d=document.createElement('p');d.id='demoNote';d.style.cssText='background:#fff4d6;border:1px solid #e0b84f;border-radius:10px;padding:10px 14px;font-size:14px;color:#5a3d00;margin:0 0 14px';$('done').prepend(d)}d.innerHTML='<b>Vista previa:</b> la web todavía no está conectada al correo y al calendario de la peña, así que esta solicitud no se ha enviado. En cuanto se conecte, llegará sola.';d.hidden=ok!=='preview';}
+ /* carta personalizada */
+ {const platos=selected().map(i=>i.nom),dia=fd.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+  const nom=v('nombre').split(' ')[0],tipo=v('tipo');
+  const cante=$('cante')&&$('cante').checked;
+  $('carta').innerHTML=`<img src="logo-s.jpg" alt=""><p class="k">Peña Flamenca La Sevillana</p><h4>${esc(tipo)}</h4><p class="who">de ${esc(v('nombre'))}</p><p class="when">${esc(dia)} · ${esc(v('hora'))} h · ${pers} invitados</p><span class="orn" aria-hidden="true">✦ ✦ ✦</span><p class="mt">Menú</p><ul>${platos.length?platos.map(p=>`<li>${esc(p)}</li>`).join(''):'<li>Por concretar con la peña</li>'}</ul>${celi?`<p class="ex">Con opción sin gluten para ${celi} ${celi===1?'invitado':'invitados'}</p>`:''}${cante?'<p class="ex">🎤 Con actuación de cante flamenco en directo</p>':''}<span class="orn" aria-hidden="true">✦ ✦ ✦</span><p class="ft">¡Os esperamos para celebrarlo a lo grande!<small>C/ Ámsterdam 25 · Los Bermejales · Sevilla</small></p>`;
+  const txt=['💃 *'+tipo+' de '+v('nombre')+'*','📅 '+dia+' · '+v('hora')+' h','📍 Peña Flamenca La Sevillana, C/ Ámsterdam 25, Los Bermejales (Sevilla)','','🍽️ *Menú*',...(platos.length?platos.map(p=>'• '+p):['• Por concretar']),celi?'🌾 Opción sin gluten para '+celi:null,cante?'🎤 Con cante flamenco en directo':null,'','¡Os esperamos!'].filter(x=>x!==null).join('\n');
+  $('cartaWa').href='https://wa.me/?text='+encodeURIComponent(txt);$('cartaW').hidden=false;
+  $('doneP').textContent+=' Aquí tienes tu carta personalizada, también te la hemos enviado por correo.'}
 $('sum').textContent=sum;form.style.display='none';$('bar').style.display='none';$('done').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
 });
-$('again').onclick=()=>{form.reset();$('presu').value=20;syncChips();document.querySelectorAll('.units').forEach(u=>u.hidden=true);$('done').style.display='none';form.style.display='';$('resto').hidden=true;$('bar').style.display='none';$('disp').className='disp';$('disp').textContent='';window.scrollTo({top:0})};
+$('cartaPdf').onclick=()=>window.print();
+$('again').onclick=()=>{$('cartaW').hidden=true;form.reset();$('presu').value=20;syncChips();document.querySelectorAll('.units').forEach(u=>u.hidden=true);$('done').style.display='none';form.style.display='';$('resto').hidden=true;$('bar').style.display='none';$('disp').className='disp';$('disp').textContent='';window.scrollTo({top:0})};
 form.addEventListener('input',e=>{if(e.target.closest('.err'))setErr(e.target,'')});
 form.addEventListener('change',e=>{if(e.target.closest('.err'))setErr(e.target,'')});
 }
