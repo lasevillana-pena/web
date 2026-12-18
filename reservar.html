@@ -114,7 +114,8 @@ textarea{min-height:90px;resize:vertical}
   <h2><i>1</i>Tu celebración</h2>
   <p class="h">Lo básico para saber qué preparamos.</p>
   <div class="box fg">
-    <div class="full"><label for="tipo">¿Qué celebras? <i>*</i></label><select id="tipo"><option value="">Elige una opción</option><option>Cumpleaños</option><option>Comunión o bautizo</option><option>Comida o cena de empresa</option><option>Despedida</option><option>Noche de karaoke</option><option>Reunión de amigos o familia</option><option>Otra celebración</option></select><div class="msg"></div></div>
+    <div class="full"><label for="tipo">¿Qué celebras? <i>*</i></label><select id="tipo"><option value="">Elige una opción</option><option>Cumpleaños</option><option>Comunión o bautizo</option><option>Comida o cena de empresa</option><option>Despedida</option><option>Noche de karaoke</option><option>Reunión de amigos o familia</option><option>Otra celebración</option></select><div class="msg"></div>
+    <div class="full"><label for="homenaje">¿A quién va dedicada tu tarjeta? <small>(opcional)</small></label><input id="homenaje" maxlength="50" placeholder="Por ejemplo: Amelia, o Pepe y Lola"><small class="h" style="display:block;margin-top:4px">Saldrá en tu tarjeta personalizada del menú, por ejemplo «Cumpleaños de Amelia».</small></div></div>
     <div><label for="hora">Hora de inicio <i>*</i></label><input id="hora" type="time" value="14:00" step="900"><div class="msg"></div></div>
     <div><label for="pers">Personas <i>*</i></label><div class="stepper"><button type="button" data-d="-1" aria-label="Una persona menos">−</button><input id="pers" type="number" inputmode="numeric" min="4" max="200" value="20"><button type="button" data-d="1" aria-label="Una persona más">+</button></div><div class="msg"></div></div>
     <div><label for="dur">Duración aproximada</label><select id="dur"><option value="3">3 horas</option><option value="4" selected>4 horas</option><option value="5">5 horas</option><option value="6">6 horas</option><option value="8">8 horas o más</option></select></div>
@@ -148,6 +149,7 @@ textarea{min-height:90px;resize:vertical}
 @media(max-width:560px){.budget{grid-template-columns:1fr}}
 
 .ctit{font:800 24px "Playfair Display",serif;color:var(--red);margin:26px 0 4px}
+.cartaimg{display:block;width:100%;max-width:460px;margin:14px auto 0;border-radius:14px;box-shadow:0 18px 40px rgba(60,10,5,.3)}
 .carta{max-width:520px;margin:14px auto 0;background:#fffaf0;border:2px solid var(--gold);outline:6px solid #fffaf0;box-shadow:0 0 0 8px var(--red),0 18px 40px rgba(60,10,5,.25);border-radius:6px;padding:34px 30px 28px;text-align:center;color:#2a1512;font-family:Lato,sans-serif}
 .carta img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
 .carta .k{font:700 12.5px Lato,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a0742c;margin:12px 0 2px}
@@ -276,8 +278,9 @@ textarea{min-height:90px;resize:vertical}
   <div id="cartaW" hidden>
     <h3 class="ctit">Tu carta personalizada</h3>
     <p class="h">Guárdala o compártela con tus invitados.</p>
-    <article id="carta" class="carta"></article>
-    <div class="cacts"><a class="btn wab" id="cartaWa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a><button type="button" class="btn red" id="cartaPdf">Descargar o imprimir (PDF)</button></div>
+    <img id="cartaImg" class="cartaimg" alt="Tu tarjeta personalizada con el menú">
+    <div class="cacts"><button type="button" class="btn wab" id="cartaShare">Compartir por WhatsApp</button><a class="btn red" id="cartaDl" download="tarjeta-la-sevillana.png" href="#">Descargar tarjeta</a></div>
+    <p class="h" id="cartaNota" style="text-align:center"></p>
   </div>
   <details class="sumd"><summary>Ver el resumen completo de la solicitud</summary><pre id="sum"></pre></details>
   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn red" href="index.html">Volver a la web</a><button class="btn ghost" id="again" type="button">Hacer otra reserva</button></div>
@@ -424,6 +427,48 @@ try{const m=JSON.parse(localStorage.getItem('lsMenu')||'null');if(m&&m.platos&&m
  items.forEach(i=>{if(m.platos.includes(i.nom)){$(i.id).checked=true;if(i.unit){const u=$(i.id).closest('.dish').querySelector('.units');if(u)u.hidden=false;const q=$(i.id+'u');if(q)q.value=Math.max(4,+m.pers||20)}}});
  calc();const n=document.createElement('p');n.className='h';n.style.cssText='background:#fff7e8;border:1.5px solid var(--gold);border-radius:12px;padding:10px 14px;color:var(--ink)';n.textContent='✓ Hemos cargado el menú que configuraste en la página principal. Elige la fecha y revísalo.';$('paso0').querySelector('.h').after(n)}}catch(e){}
 
+
+/* ====== TARJETA PERSONALIZADA (imagen para compartir) ====== */
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this};
+function cargarImg(src){return new Promise(r=>{const i=new Image();if(/^https?:/.test(src)&&!src.startsWith(location.origin))i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+function partir(ctx,texto,ancho){const pal=String(texto).split(' ');const l=[];let cur='';for(const p of pal){const t=cur?cur+' '+p:p;if(ctx.measureText(t).width>ancho&&cur){l.push(cur);cur=p}else cur=t}if(cur)l.push(cur);return l}
+async function dibujarTarjeta(d,sinLogo){
+ try{await document.fonts.ready}catch(e){}
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const G='#7a0f14',OR='#c9a14a',CR='#fbf3e2';
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#8e1418');g.addColorStop(1,'#4d070a');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle=CR;x.beginPath();x.roundRect(46,46,W-92,H-92,28);x.fill();
+ x.strokeStyle=OR;x.lineWidth=5;x.beginPath();x.roundRect(66,66,W-132,H-132,20);x.stroke();
+ x.lineWidth=1.5;x.beginPath();x.roundRect(78,78,W-156,H-156,16);x.stroke();
+ const logo=sinLogo?null:await cargarImg(U('logo-s.jpg'));let y=110;
+ if(logo){x.save();x.beginPath();x.arc(W/2,y+80,80,0,Math.PI*2);x.closePath();x.clip();x.drawImage(logo,W/2-80,y,160,160);x.restore();x.strokeStyle=OR;x.lineWidth=5;x.beginPath();x.arc(W/2,y+80,82,0,Math.PI*2);x.stroke()}
+ y+=205;x.textAlign='center';x.textBaseline='alphabetic';
+ x.fillStyle='#a0742c';x.font='700 26px Lato, sans-serif';x.fillText('P E Ñ A   F L A M E N C A   L A   S E V I L L A N A',W/2,y);y+=78;
+ x.fillStyle=G;x.font='88px "Great Vibes", cursive';x.fillText(d.tipo,W/2,y);y+=18;
+ const sub=d.hom?'de '+d.hom:'de '+d.nombre;x.font='800 60px "Playfair Display", serif';
+ for(const l of partir(x,sub,W-220).slice(0,2)){y+=68;x.fillText(l,W/2,y)}
+ y+=50;x.fillStyle='#6d5149';x.font='400 30px Lato, sans-serif';for(const l of partir(x,d.dia,W-220)){x.fillText(l,W/2,y);y+=40}
+ y+=10;x.fillStyle=OR;x.font='30px serif';x.fillText('✦   ✦   ✦',W/2,y);y+=62;
+ x.fillStyle=G;x.font='800 44px "Playfair Display", serif';x.fillText('Menú',W/2,y);y+=20;
+ const pie=1130,lista=d.platos,extras=d.extras;const disp=pie-y-(extras.length*40)-30;
+ let fs=34,lh=52;while(lista.length*lh>disp&&fs>20){fs-=2;lh=Math.round(fs*1.5)}
+ const dos=lista.length*lh>disp;x.font=`600 ${fs}px "Playfair Display", serif`;x.fillStyle='#2a1512';
+ if(!dos){for(const p of lista){y+=lh;x.fillText(p,W/2,y-12);x.strokeStyle='rgba(201,161,74,.55)';x.setLineDash([3,6]);x.lineWidth=1.5;x.beginPath();x.moveTo(W/2-260,y);x.lineTo(W/2+260,y);x.stroke();x.setLineDash([])}}
+ else{const mitad=Math.ceil(lista.length/2);let y0=y;fs=Math.max(20,fs);x.font=`600 ${fs}px "Playfair Display", serif`;lista.forEach((p,k)=>{const col=k<mitad?0:1,fila=k<mitad?k:k-mitad;x.fillText(p,col?W*0.72:W*0.28,y0+(fila+1)*lh-12)});y=y0+mitad*lh}
+ y+=44;x.fillStyle='#6d5149';x.font='italic 400 28px Lato, sans-serif';for(const e of extras){x.fillText(e,W/2,y);y+=40}
+ x.fillStyle=G;x.beginPath();x.roundRect(110,pie,W-220,120,18);x.fill();
+ x.fillStyle='#f1d18a';x.font='italic 800 36px "Playfair Display", serif';x.fillText('¡Os esperamos para celebrarlo a lo grande!',W/2,pie+52);
+ x.fillStyle='#fbe9d6';x.font='400 23px Lato, sans-serif';x.fillText('C/ Ámsterdam 25 · Los Bermejales · Sevilla · peñaflamencalasevillana.es',W/2,pie+92);
+ let url;try{url=c.toDataURL('image/png')}catch(e){if(!sinLogo)return dibujarTarjeta(d,true);return}$('cartaImg').src=url;$('cartaDl').href=url;
+ window.__cartaBlob=await new Promise(r=>c.toBlob(r,'image/png'));
+}
+async function compartirTarjeta(){
+ const txt=window.__cartaTxt||'';
+ try{if(window.__cartaBlob&&navigator.canShare){const f=new File([window.__cartaBlob],'tarjeta-la-sevillana.png',{type:'image/png'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});return}}}catch(e){if(e&&e.name==='AbortError')return}
+ window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');
+ $('cartaNota').textContent='En este dispositivo WhatsApp solo recibe el texto. Pulsa «Descargar tarjeta» y adjunta la imagen en el chat.';
+}
+
 /* envío */
 function telOk(s){return /^(\+?34)?[6789]\d{8}$/.test(String(s).replace(/[\s-]/g,''))}
 async function send(payload){
@@ -446,26 +491,27 @@ form.addEventListener('submit',async e=>{
  const [y,m,d]=v('fecha').split('-').map(Number);const fd=new Date(y,m-1,d);
  const fechaTxt=fd.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const celi=+v('celiacos')||0;
- const sum=[`${v('tipo')} · ${fechaTxt}, ${v('hora')} h · ${pers} personas`,``,`Presupuesto: ${nf(budget)} €/persona`,`Menú elegido (${eur(food)}):`,...(menu.length?menu.map(x=>'  · '+x):['  · Por concretar con la peña']),celi?`Sin gluten: ${celi} ${celi===1?'persona':'personas'}`:null,`Bebida: cada invitado pide lo que quiera y la paga con tickets${v('bebNota')?' ('+v('bebNota')+')':''}`,``,`Comida estimada: ${eur(total)} (${eur(pp)}/persona)`,$('porgusto').checked?`Actuación: Por Gusto, grupo musical, 600 € (3 pases de 30 minutos)`:null,$('cante').checked?`Grupo de cante: desde 200 € (3 pases de 30 minutos)`:null,showSel()?`Total estimado con la actuación: ${eur(total+showSel().p)}`:null,`Tickets: ${tickets} (${tickets} €) · Fianza para reservar el local: ${TICKET.fianza} € (se devuelve al terminar)`].filter(x=>x!==null).join('\n');
+ const sum=[`${v('tipo')}${v('homenaje')?' de '+v('homenaje'):''} · ${fechaTxt}, ${v('hora')} h · ${pers} personas`,``,`Presupuesto: ${nf(budget)} €/persona`,`Menú elegido (${eur(food)}):`,...(menu.length?menu.map(x=>'  · '+x):['  · Por concretar con la peña']),celi?`Sin gluten: ${celi} ${celi===1?'persona':'personas'}`:null,`Bebida: cada invitado pide lo que quiera y la paga con tickets${v('bebNota')?' ('+v('bebNota')+')':''}`,``,`Comida estimada: ${eur(total)} (${eur(pp)}/persona)`,$('porgusto').checked?`Actuación: Por Gusto, grupo musical, 600 € (3 pases de 30 minutos)`:null,$('cante').checked?`Grupo de cante: desde 200 € (3 pases de 30 minutos)`:null,showSel()?`Total estimado con la actuación: ${eur(total+showSel().p)}`:null,`Tickets: ${tickets} (${tickets} €) · Fianza para reservar el local: ${TICKET.fianza} € (se devuelve al terminar)`].filter(x=>x!==null).join('\n');
  const btn=$('sendBtn');btn.disabled=true;btn.textContent='Enviando…';$('resErr').style.display='none';
- const ok=await send({formulario:'reserva',nombre:v('nombre'),socio:v('socio'),telefono:v('tel').replace(/[\s-]/g,''),email:v('email'),tipo:v('tipo'),fecha:v('fecha'),hora:v('hora'),duracion:v('dur'),personas:String(pers),
+ const ok=await send({formulario:'reserva',nombre:v('nombre'),socio:v('socio'),telefono:v('tel').replace(/[\s-]/g,''),email:v('email'),tipo:v('tipo'),homenaje:v('homenaje'),fecha:v('fecha'),hora:v('hora'),duracion:v('dur'),personas:String(pers),
   presupuesto:nf(budget)+' €/persona',menu:menu.join('; ')||'Por concretar',totalPersona:eur(pp),totalGrupo:eur(total),totalComida:eur(food),totalBebida:'Con tickets en el evento',tickets:String(tickets),fianza:TICKET.fianza+' €',sinGluten:celi?String(celi):'0',bebidas:'Cada invitado pide lo que quiera y paga con tickets'+(v('bebNota')?' ('+v('bebNota')+')':''),condiciones:'Aceptadas',comentarios:v('coment'),cante:$('porgusto').checked?'Sí: Por Gusto, grupo musical (600 €, 3 pases de 30 min)':$('cante').checked?'Sí, le interesa (desde 200 €, 3 pases de 30 min)':'No',web:$('web').value});
  btn.disabled=false;btn.textContent='Enviar solicitud de reserva';
  if(ok==='ocupado'){bloquear('Lo sentimos, esa fecha acaba de quedar reservada. Elige otra fecha, por favor.');$('paso0').scrollIntoView({behavior:'smooth',block:'start'});return}
  if(!ok){$('resErr').innerHTML='No se ha podido enviar. Inténtalo de nuevo en unos minutos o escríbenos a <b>flamencalasevillana@gmail.com</b>.';$('resErr').style.display='block';$('resErr').scrollIntoView({behavior:'smooth',block:'center'});return}
  $('doneP').textContent='Gracias, '+v('nombre').split(' ')[0]+'. Te hemos enviado un correo con el resumen. Revisaremos tu solicitud y te llamaremos para confirmar la disponibilidad y cerrar los detalles.';
   {let d=$('demoNote');if(!d){d=document.createElement('p');d.id='demoNote';d.style.cssText='background:#fff4d6;border:1px solid #e0b84f;border-radius:10px;padding:10px 14px;font-size:14px;color:#5a3d00;margin:0 0 14px';$('done').prepend(d)}d.innerHTML='<b>Vista previa:</b> la web todavía no está conectada al correo y al calendario de la peña, así que esta solicitud no se ha enviado. En cuanto se conecte, llegará sola.';d.hidden=ok!=='preview';}
- /* carta personalizada */
+ /* tarjeta personalizada */
  {const platos=selected().map(i=>i.nom),dia=fd.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
-  const nom=v('nombre').split(' ')[0],tipo=v('tipo');
+  const tipo=v('tipo')||'Celebración',hom=v('homenaje'),titulo=hom?tipo+' de '+hom:tipo;
   const cante=$('cante').checked,pg=$('porgusto').checked;
-  $('carta').innerHTML=`<img src="logo-s.jpg" alt=""><p class="k">Peña Flamenca La Sevillana</p><h4>${esc(tipo)}</h4><p class="who">de ${esc(v('nombre'))}</p><p class="when">${esc(dia)} · ${esc(v('hora'))} h · ${pers} invitados</p><span class="orn" aria-hidden="true">✦ ✦ ✦</span><p class="mt">Menú</p><ul>${platos.length?platos.map(p=>`<li>${esc(p)}</li>`).join(''):'<li>Por concretar con la peña</li>'}</ul>${celi?`<p class="ex">Con opción sin gluten para ${celi} ${celi===1?'invitado':'invitados'}</p>`:''}${pg?'<p class="ex">🎶 Con la actuación de Por Gusto, grupo musical</p>':''}${cante?'<p class="ex">🎤 Con actuación de cante flamenco en directo</p>':''}<span class="orn" aria-hidden="true">✦ ✦ ✦</span><p class="ft">¡Os esperamos para celebrarlo a lo grande!<small>C/ Ámsterdam 25 · Los Bermejales · Sevilla</small></p>`;
-  const txt=['💃 *'+tipo+' de '+v('nombre')+'*','📅 '+dia+' · '+v('hora')+' h','📍 Peña Flamenca La Sevillana, C/ Ámsterdam 25, Los Bermejales (Sevilla)','','🍽️ *Menú*',...(platos.length?platos.map(p=>'• '+p):['• Por concretar']),celi?'🌾 Opción sin gluten para '+celi:null,pg?'🎶 Con la actuación de Por Gusto, grupo musical':null,cante?'🎤 Con cante flamenco en directo':null,'','¡Os esperamos!'].filter(x=>x!==null).join('\n');
-  $('cartaWa').href='https://wa.me/?text='+encodeURIComponent(txt);$('cartaW').hidden=false;
-  $('doneP').textContent+=' Aquí tienes tu carta personalizada, también te la hemos enviado por correo.'}
+  const extras=[celi?'Opción sin gluten para '+celi+(celi===1?' invitado':' invitados'):null,pg?'Con la actuación de Por Gusto, grupo musical':null,cante?'Con cante flamenco en directo':null].filter(Boolean);
+  const txt=['💃 *'+titulo+'*','📅 '+dia+' · '+v('hora')+' h','📍 Peña Flamenca La Sevillana, C/ Ámsterdam 25, Los Bermejales (Sevilla)','','🍽️ *Menú*',...(platos.length?platos.map(p=>'• '+p):['• Por concretar']),...extras.map(x=>'✨ '+x),'','¡Os esperamos para celebrarlo a lo grande!'].join('\n');
+  window.__cartaTxt=txt;$('cartaW').hidden=false;$('cartaNota').textContent='';
+  dibujarTarjeta({tipo,hom,nombre:v('nombre'),dia:dia.charAt(0).toUpperCase()+dia.slice(1)+' · '+v('hora')+' h · '+pers+' invitados',platos:platos.length?platos:['Menú por concretar con la peña'],extras});
+  $('doneP').textContent+=' Aquí tienes tu tarjeta personalizada con el menú para compartirla con tus invitados.'}
 $('sum').textContent=sum;form.style.display='none';$('bar').style.display='none';$('done').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
 });
-$('cartaPdf').onclick=()=>window.print();
+$('cartaShare').onclick=compartirTarjeta;
 $('again').onclick=()=>{$('cartaW').hidden=true;form.reset();$('presu').value=20;syncChips();document.querySelectorAll('.units').forEach(u=>u.hidden=true);$('done').style.display='none';form.style.display='';$('resto').hidden=true;$('bar').style.display='none';$('disp').className='disp';$('disp').textContent='';window.scrollTo({top:0})};
 form.addEventListener('input',e=>{if(e.target.closest('.err'))setErr(e.target,'')});
 form.addEventListener('change',e=>{if(e.target.closest('.err'))setErr(e.target,'')});
