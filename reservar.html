@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Página de solicitud de reserva de una peña flamenca: el socio indica su celebración y su presupuesto por persona, elige platos de la carta con opciones sin gluten y bebidas, ve el total al momento y envía la solicitud. Estilo andaluz en granate, crema y oro.">
 <meta name="description" content="Reserva la Peña Flamenca La Sevillana (Los Bermejales, Sevilla) para tu celebración privada. Elige tu menú de nuestra carta casera según tu presupuesto por persona.">
 <meta name="theme-color" content="#6a080b">
-<link rel="icon" href="img/logo-s.jpg">
+<link rel="icon" href="logo-s.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Great+Vibes&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(92,7,10,.97);color:#fff7
 .top .pill{display:inline-block;margin-top:14px;border:1.5px solid var(--gold);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14.5px;color:var(--gold2)}
 </style>
 <header><nav class="nav" aria-label="Principal">
-  <a class="brand" href="index.html"><img src="img/logo-s.jpg" alt=""><span>La Sevillana</span></a>
+  <a class="brand" href="index.html"><img src="logo-s.jpg" alt=""><span>La Sevillana</span></a>
   <a class="back" href="index.html">← Volver a la web</a>
 </nav></header>
 <section class="top"><div class="in">
@@ -336,10 +336,10 @@ $('pers').addEventListener('input',calc);
 /* carta */
 let n=0;const items=[];
 $('menu').innerHTML=CARTA.map(([cat,list])=>`<div class="cat"><h3>${cat}<small>€/persona</small></h3>${list.map(([nom,p,sg,nota,unit])=>{const id='d'+(n++);items.push({id,nom,p,sg,unit});
- const f=FOTO[nom];const th=f?`<button type="button" class="th" data-foto="${f}" data-nom="${nom}" aria-label="Ver foto de ${nom}"><img src="${U('img/platos/'+f+'.jpg')}" alt="" loading="lazy" width="720" height="540"></button>`:`<span class="th none" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M2.5 4v5.5M4 4v5.5M2.5 7.5h1.5M3.25 9.5V20M21 4c-1.5 1-2 3-2 6h2v10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>`;
+ const f=FOTO[nom];const th=f?`<button type="button" class="th" data-foto="${f}" data-nom="${nom}" aria-label="Ver foto de ${nom}"><img src="${U('platos__'+f+'.jpg')}" alt="" loading="lazy" width="720" height="540"></button>`:`<span class="th none" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M2.5 4v5.5M4 4v5.5M2.5 7.5h1.5M3.25 9.5V20M21 4c-1.5 1-2 3-2 6h2v10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>`;
  return `<label class="dish" data-sg="${sg!==null}" for="${id}"><input type="checkbox" id="${id}">${th}<span class="n">${nom}${sg!==null?'<span class="tag y">sin gluten</span>':'<span class="tag n">sin versión sin gluten</span>'}${nota?`<small>${nota}</small>`:''}${unit?`<span class="units" hidden><button type="button" data-u="-5" aria-label="Menos montaditos">−</button><input type="number" id="${id}u" min="1" value="${20}" aria-label="Número de montaditos"><button type="button" data-u="5" aria-label="Más montaditos">+</button><small>unidades en total</small></span>`:''}</span><span class="p">${eur(p)}${unit?'<small>la unidad</small>':''}</span></label>`}).join('')}</div>`).join('');
-$('galPlatos').innerHTML=Object.entries(FOTO).map(([nom,f])=>`<button type="button" data-foto="${f}" data-nom="${nom}"><img src="${U('img/platos/'+f+'.jpg')}" alt="${nom}" loading="lazy" width="720" height="540"><span>${nom}</span></button>`).join('');
-function verFoto(f,nom){$('lbImg').src=U('img/platos/'+f+'.jpg');$('lbImg').alt=nom;$('lbT').textContent=nom;$('lb').hidden=false;document.body.style.overflow='hidden'}
+$('galPlatos').innerHTML=Object.entries(FOTO).map(([nom,f])=>`<button type="button" data-foto="${f}" data-nom="${nom}"><img src="${U('platos__'+f+'.jpg')}" alt="${nom}" loading="lazy" width="720" height="540"><span>${nom}</span></button>`).join('');
+function verFoto(f,nom){$('lbImg').src=U('platos__'+f+'.jpg');$('lbImg').alt=nom;$('lbT').textContent=nom;$('lb').hidden=false;document.body.style.overflow='hidden'}
 function cerrarFoto(){$('lb').hidden=true;document.body.style.overflow=''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-foto]');if(b){e.preventDefault();e.stopPropagation();verFoto(b.dataset.foto,b.dataset.nom)}},true);
 $('lbX').onclick=cerrarFoto;$('lb').addEventListener('click',e=>{if(e.target.id==='lb')cerrarFoto()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lb').hidden)cerrarFoto()});
@@ -424,13 +424,13 @@ form.addEventListener('change',e=>{if(e.target.closest('.err'))setErr(e.target,'
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT" hidden>
  <div class="popc">
   <div id="popAsk">
-   <img src="img/logo-s.jpg" alt="" width="64" height="64">
+   <img src="logo-s.jpg" alt="" width="64" height="64">
    <h3 id="popT">¿Eres socio de la peña?</h3>
    <p>Las celebraciones privadas son solo para socios de La Sevillana.</p>
    <div class="popb"><button type="button" class="btn red" id="popSi">Sí, soy socio</button><button type="button" class="btn ghost" data-nosocio>No, todavía no</button></div>
   </div>
   <div id="popNo" hidden>
-   <img src="img/logo-s.jpg" alt="" width="64" height="64">
+   <img src="logo-s.jpg" alt="" width="64" height="64">
    <h3>Para reservar tienes que ser socio</h3>
    <p>Para hacerte socio te tiene que presentar un socio, que será tu <b>padrino</b>.</p>
    <p>¿Aún no conoces a nadie? <b>Pásate por la peña</b>, en calle Ámsterdam 25 (Los Bermejales), y conoce nuestras instalaciones y a nuestra gente.</p>
