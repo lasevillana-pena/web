@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reserva tu celebración · Peña Flamenca La Sevillana</title>
+<meta name="claude:search" content="Página de solicitud de reserva de una peña flamenca: el socio indica su celebración y su presupuesto por persona, elige platos de la carta con opciones sin gluten y bebidas, ve el total al momento y envía la solicitud. Estilo andaluz en granate, crema y oro.">
+<meta name="description" content="Reserva la Peña Flamenca La Sevillana (Los Bermejales, Sevilla) para tu celebración privada. Elige tu menú de nuestra carta casera según tu presupuesto por persona.">
+<meta name="theme-color" content="#6a080b">
+<link rel="icon" href="img/logo-s.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Great+Vibes&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cercana y práctica — como pedir en la barra a alguien de confianza.
+   IDEA: la carta de la peña, que se va apuntando en una comanda.
+   PICTURE: la propia carta, con la comanda fija abajo que suma al momento.
+   COLOUR and TYPE: granate, crema y oro de la web; Playfair para títulos, Lato para todo lo demás.
+   LAYOUT: una columna tranquila de pasos numerados; barra de total fija abajo. */
+:root{color-scheme:light;--red:#7a0c10;--red2:#5c070a;--cream:#fbf3e2;--paper:#fffaf0;--gold:#c79a3e;--gold2:#ecca7f;--ink:#23110e;--mute:#4f3630;--line:#e3cfa6;--ok:#1f6b3a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16.5px/1.55 Lato,system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:#2a1406;font:900 16px Lato,sans-serif;text-decoration:none;cursor:pointer}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn.ghost{background:transparent;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>function U(p){return (window.IMG&&IMG[p])||p}</script>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:30;background:rgba(92,7,10,.97);color:#fff7ea;border-bottom:1px solid rgba(236,202,127,.35)}
+.nav{display:flex;align-items:center;gap:12px;max-width:900px;margin:0 auto;padding:6px max(4vw,14px);min-height:56px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;margin-right:auto}
+.brand img{width:38px;height:38px;border-radius:50%;border:2px solid var(--gold)}
+.brand span{font:400 25px/1 "Great Vibes",cursive;color:var(--gold2)}
+.back{color:#fff7ea;font-weight:700;text-decoration:none;font-size:15px;padding:8px 10px;border-radius:8px}
+.top{background:var(--red);color:#fff7ea;padding:clamp(28px,5vw,48px) max(4vw,14px)}
+.top .in{max-width:900px;margin:0 auto}
+.top h1{font-size:clamp(30px,5vw,46px);color:#fff}.top p{color:#f6e4cc;margin:10px 0 0;max-width:40em}
+.top .pill{display:inline-block;margin-top:14px;border:1.5px solid var(--gold);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14.5px;color:var(--gold2)}
+</style>
+<header><nav class="nav" aria-label="Principal">
+  <a class="brand" href="index.html"><img src="img/logo-s.jpg" alt=""><span>La Sevillana</span></a>
+  <a class="back" href="index.html">← Volver a la web</a>
+</nav></header>
+<section class="top"><div class="in">
+  <h1>Monta tu celebración a tu medida</h1>
+  <p>Cuéntanos qué celebras, fija tu presupuesto por persona y elige de nuestra carta casera. Verás el total al momento y nosotros te llamamos para cerrar los detalles.</p>
+  <span class="pill">Reservas para socios · ¿Aún no lo eres? <a href="index.html#sform" style="color:#fff">Hazte socio aquí</a></span>
+</div></section>
+
+<style>
+.rules{max-width:900px;margin:22px auto 0;padding:0 max(4vw,14px)}
+.rules .box2{background:var(--paper);border:1.5px solid var(--gold);border-radius:18px;padding:clamp(16px,3vw,24px)}
+.rules h2{font-size:22px;color:var(--red);margin-bottom:12px}
+.rl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rl li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start}
+.rl b.ic{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-content:center;font:800 15px "Playfair Display",serif}
+.rl strong{display:block;color:var(--ink)}.rl span{font-size:14.5px;color:var(--mute)}
+@media(max-width:600px){.rl{grid-template-columns:1fr}}
+</style>
+<section class="rules" aria-labelledby="rulesT"><div class="box2">
+  <h2 id="rulesT">Cómo funciona la reserva</h2>
+  <ul class="rl">
+    <li><b class="ic">✓</b><div><strong>Solo para socios</strong><span>Para reservar tienes que ser socio de la peña.</span></div></li>
+    <li><b class="ic">1 €</b><div><strong>Se consume con tickets</strong><span>Cada ticket vale 1 €. Todo lo que se consume se paga con tickets, y cada invitado toma lo que quiera. Si se acaban, se puede seguir pagando en efectivo o con tarjeta.</span></div></li>
+    <li><b class="ic">100</b><div><strong>Packs de 100 tickets</strong><span>Compra mínima de 300 €. Los tickets no se devuelven.</span></div></li>
+    <li><b class="ic">€</b><div><strong>Fianza de 100 € para reservar el local</strong><span>Con ella te guardamos el local para tu evento en la fecha elegida. Si todo queda en orden, se devuelve íntegra al terminar.</span></div></li>
+    <li><b class="ic">21h</b><div><strong>Desde las 21:00, abierto a socios</strong><span>A partir de las 21:00, todos los socios pueden entrar al local aunque no pertenezcan al evento. Si necesitas algún cambio, comunícate con José María (<a href="tel:+34680643055" style="color:inherit;white-space:nowrap">680 64 30 55</a>) para concretar el acuerdo de horarios.</span></div></li>
+  </ul>
+</div></section>
+
+<style>
+main{max-width:900px;margin:0 auto;padding:0 max(4vw,14px)}
+.step{margin-top:clamp(30px,5vw,46px)}
+.step>h2{display:flex;align-items:center;gap:12px;font-size:clamp(24px,3.4vw,30px);color:var(--red);margin-bottom:6px}
+.step>h2 i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font:900 17px/36px Lato,sans-serif;text-align:center;font-style:normal}
+.step>p.h{margin:0 0 16px;color:var(--mute)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px)}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}label i{color:var(--red);font-style:normal}label small{font-weight:400;color:var(--mute)}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid #cdb48a;border-radius:12px;background:#fff;color:var(--ink);font:16px Lato,sans-serif}
+textarea{min-height:90px;resize:vertical}
+.err input,.err select{border-color:#b3161c}.msg{color:#a3121a;font-size:13.5px;margin-top:4px}
+.stepper{display:flex;align-items:center;gap:8px}.stepper button{flex:none;width:48px;height:48px;border-radius:12px;border:1.5px solid var(--red);background:#fff;color:var(--red);font:900 22px Lato,sans-serif;cursor:pointer}
+.stepper input{text-align:center;font-weight:900;font-size:18px}
+@media(max-width:600px){.fg{grid-template-columns:1fr}}
+.fecharow{display:flex;gap:10px;flex-wrap:wrap}.fecharow input{flex:1 1 200px;width:auto}.fecharow .btn{flex:0 0 auto;min-height:48px}
+.disp{margin-top:12px;font-weight:700;font-size:15.5px;border-radius:12px;padding:0}
+.disp.ok,.disp.no,.disp.info,.disp.wait{padding:12px 14px}
+.disp.wait{background:#f4ecdc;color:var(--mute)}.disp.ok{background:#e5f3e8;color:#1f6b3a;border:1px solid #9fd0ab}.disp.no{background:#fde8e8;color:#a3121a;border:1px solid #f0b4b4}.disp.info{background:#fff4d6;color:#5a3d00;border:1px solid #e0b84f}
+.cante{display:flex;gap:14px;margin-top:14px;background:#fff7e8;border:1.5px solid var(--gold);border-radius:18px;padding:16px 18px}
+.cante .ci{font-size:28px;line-height:1}.cante p{margin:4px 0 10px;color:var(--mute)}
+.min4{display:inline-block;margin:0 0 14px;background:#fff4d6;border:1px solid #e0b84f;color:#5a3d00;border-radius:14px;padding:8px 14px;font-size:15px}
+</style>
+<main>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto del plato"><button type="button" id="lbX" aria-label="Cerrar">✕</button><img id="lbImg" alt=""><p id="lbT"></p><small>Foto de nuestra cocina; la presentación puede variar.</small></div>
+<form id="rform" novalidate>
+<section class="step" id="paso0">
+  <h2><i>✓</i>¿Qué día quieres celebrarlo?</h2>
+  <p class="h">Empieza por la fecha, miramos nuestro calendario para que no coincida con otra celebración.</p>
+  <div class="box">
+    <label for="fecha">Fecha de la celebración <i>*</i></label>
+    <div class="fecharow"><input id="fecha" type="date"><button type="button" class="btn red" id="checkBtn">Comprobar disponibilidad</button></div>
+    <div class="disp" id="disp" role="status" aria-live="polite"></div>
+  </div>
+</section>
+<div id="resto" hidden>
+
+<section class="step" id="paso1">
+  <h2><i>1</i>Tu celebración</h2>
+  <p class="h">Lo básico para saber qué preparamos.</p>
+  <div class="box fg">
+    <div class="full"><label for="tipo">¿Qué celebras? <i>*</i></label><select id="tipo"><option value="">Elige una opción</option><option>Cumpleaños</option><option>Comunión o bautizo</option><option>Comida o cena de empresa</option><option>Despedida</option><option>Noche de karaoke</option><option>Reunión de amigos o familia</option><option>Otra celebración</option></select><div class="msg"></div></div>
+    <div><label for="hora">Hora de inicio <i>*</i></label><input id="hora" type="time" value="14:00" step="900"><div class="msg"></div></div>
+    <div><label for="pers">Personas <i>*</i></label><div class="stepper"><button type="button" data-d="-1" aria-label="Una persona menos">−</button><input id="pers" type="number" inputmode="numeric" min="4" max="200" value="20"><button type="button" data-d="1" aria-label="Una persona más">+</button></div><div class="msg"></div></div>
+    <div><label for="dur">Duración aproximada</label><select id="dur"><option value="3">3 horas</option><option value="4" selected>4 horas</option><option value="5">5 horas</option><option value="6">6 horas</option><option value="8">8 horas o más</option></select></div>
+  </div>
+  <div class="cante">
+    <div class="ci">🎤</div>
+    <div><b>¿Quieres cante en directo?</b><p>Podemos contratar para tu celebración un <b>grupo de cante desde 200 €</b>, que incluye <b>3 pases de 30 minutos</b>.</p>
+    <label class="ok"><input type="checkbox" id="cante"><span>Me interesa contratar un grupo de cante</span></label></div>
+  </div>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--red);background:#fff;color:var(--red);font:900 16px Lato,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--red);color:#fff}
+.budget{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;align-items:end}
+.budget .own input{font-weight:900;font-size:18px}
+@media(max-width:560px){.budget{grid-template-columns:1fr}}
+</style>
+<section class="step" id="paso2">
+  <h2><i>2</i>Tu presupuesto</h2>
+  <p class="h">¿Cuánto quieres gastar por persona en comida? Te avisamos si te pasas. La bebida va aparte, con tickets.</p>
+  <div class="box budget">
+    <div class="chips" id="bchips"></div>
+    <div class="own"><label for="presu">Otro importe (€/persona)</label><input id="presu" type="number" inputmode="decimal" min="5" max="100" step="1" value="20"></div>
+  </div>
+</section>
+
+<style>
+.mtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sg{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer}
+.sg input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+.cat{margin-top:14px}
+.cat h3{font-size:20px;color:var(--red);padding:12px 0 8px;border-bottom:2px solid var(--red);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cat h3 small{font:700 13px Lato,sans-serif;color:var(--mute)}
+.dish{display:grid;grid-template-columns:28px 84px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.dish input[type=checkbox]{-webkit-appearance:none;appearance:none;width:24px;height:24px;min-height:0;margin:0;padding:0;background:#fff;border:2px solid #000;border-radius:5px;cursor:pointer;display:grid;place-content:center}.dish input[type=checkbox]::after{content:"";width:6px;height:12px;border:solid #000;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}.dish input[type=checkbox]:checked::after{opacity:1}.dish input[type=checkbox]:focus-visible{outline:3px solid var(--gold,#d9a441);outline-offset:2px}
+.dish .th{width:84px;height:63px;padding:0;border:0;border-radius:12px;overflow:hidden;background:#f4e7cf;box-shadow:0 2px 8px rgba(80,20,10,.18);cursor:zoom-in;display:block;position:relative}
+.dish .th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.dish .th:hover img{transform:scale(1.06)}
+.dish .th.none{display:grid;place-content:center;color:#c9a96a;cursor:default;box-shadow:none;border:1px dashed #dcc59a;background:#fbf3e4}
+@media(max-width:480px){.dish{grid-template-columns:24px 64px minmax(0,1fr) auto;gap:10px}.dish .th{width:64px;height:48px;border-radius:10px}}
+.gal-platos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:4px 2px 6px;margin:0 0 18px}
+.gal-platos button{border:0;padding:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(80,20,10,.16);cursor:zoom-in;text-align:left;transition:transform .25s ease,box-shadow .25s ease;position:relative;z-index:0}
+.gal-platos button:hover,.gal-platos button:focus-visible{transform:scale(1.06);box-shadow:0 12px 28px rgba(80,20,10,.28);z-index:2}
+@media(max-width:480px){.gal-platos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.gal-platos img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;display:block}.gal-platos span{display:block;padding:8px 10px;font:700 14px/1.25 Lato,sans-serif;color:var(--ink)}
+.lb{position:fixed;inset:0;z-index:120;background:rgba(25,8,6,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+.lb[hidden]{display:none}.lb img{max-width:min(92vw,820px);max-height:72vh;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb p{color:#fff3df;font:800 22px "Playfair Display",serif;margin:14px 0 0;text-align:center}.lb small{color:#e7c77c;font-size:13px}
+.lb button{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff3df;color:var(--red);font:900 22px Lato,sans-serif;cursor:pointer}
+.dish .n{font-weight:700}.dish .n small{display:block;font-weight:400;color:var(--mute);font-size:13.5px}
+.dish .p{font:800 18px "Playfair Display",serif;color:var(--red);white-space:nowrap;text-align:right}
+.dish .p small{display:block;font:700 11.5px Lato,sans-serif;color:var(--mute)}
+.tag{display:inline-block;font:900 11px Lato,sans-serif;letter-spacing:.03em;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.tag.y{background:#e3f1e6;color:var(--ok)}.tag.n{background:#f3e6e3;color:#8a3a2a}
+.dish.off{opacity:.42;cursor:not-allowed}
+.dish:has(input:checked){background:#fbecd0}
+.units{display:flex;align-items:center;gap:6px;margin-top:6px}.units button{width:36px;height:36px;border-radius:9px;border:1.5px solid var(--red);background:#fff;color:var(--red);font:900 18px Lato,sans-serif;cursor:pointer}
+.units input{width:70px;min-height:36px;padding:4px;text-align:center;font-weight:900}
+.mnote{font-size:14px;color:var(--mute);margin:12px 0 0}
+</style>
+<section class="step" id="paso3">
+  <h2><i>3</i>Elige tu menú</h2>
+  <p class="h">Precios por persona en platos compartidos. Marca lo que te apetezca o deja que te propongamos un menú.</p>
+  <p class="min4">👥 El menú se prepara para un <b>mínimo de 4 personas</b>.</p>
+  <div class="box">
+    <div class="mtools">
+      <label class="sg" style="margin:0"><input type="checkbox" id="onlySG">Ver solo platos con opción sin gluten</label>
+      <button type="button" class="btn red" id="suggest">Propónme un menú</button>
+    </div>
+    <div class="fg" style="margin-bottom:6px">
+      <div><label for="celiacos">Personas que necesitan sin gluten <small>(opcional)</small></label><input id="celiacos" type="number" inputmode="numeric" min="0" value="0"></div>
+    </div>
+<div id="menu"></div>
+    <p class="h" style="margin:22px 0 8px;font-weight:700;color:var(--red)">Algunos platos de nuestra cocina <small style="font-weight:400;color:var(--mute)">· toca una foto para verla en grande</small></p>
+<div class="gal-platos" id="galPlatos"></div>
+    <p class="mnote">El precio sin gluten es el mismo que el normal en los platos que lo tienen. Los platos marcados «sin versión sin gluten» no podemos prepararlos sin gluten.</p>
+  </div>
+</section>
+
+<style>
+.drk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:2px}
+.drk .dp{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px dashed var(--line);font-size:15.5px}.drk .dp span{font-weight:700}.drk .dp b{color:var(--red);font:800 16px "Playfair Display",serif;white-space:nowrap}
+@media(max-width:600px){.drk{grid-template-columns:1fr}}
+.dnote{margin-top:14px;background:var(--cream,#fbf3e6);border-left:4px solid var(--red);border-radius:8px;padding:10px 14px;font-size:15px}
+</style>
+<section class="step" id="paso4">
+  <h2><i>4</i>Bebidas</h2>
+  <p class="h">Estos son los precios de la barra. No hace falta elegir nada, el día del evento cada invitado pide lo que quiera y lo paga con tickets.</p>
+  <div class="box">
+    <div class="drk" id="drinks"></div>
+    <div class="dnote">🎟️ La bebida no se paga con la reserva, el día del evento se paga con los tickets que se os entregan (1 ticket = 1 €). Si se acaban, se puede pagar en efectivo o con tarjeta.</div>
+    <div style="margin-top:14px"><label for="bebNota">¿Algo especial sobre la bebida? <small>(opcional)</small></label><input id="bebNota" placeholder="Por ejemplo, refrescos para los niños"></div>
+  </div>
+</section>
+
+<style>
+.ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15.5px;margin:0}.ok input{-webkit-appearance:none;appearance:none;width:22px;height:22px;min-height:0;margin-top:2px;padding:0;flex:none;background:#fff;border:2px solid #000;border-radius:4px;cursor:pointer;display:grid;place-content:center}.ok input::after{content:"";width:6px;height:11px;border:solid #000;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}.ok input:checked::after{opacity:1}.ok input:focus-visible{outline:3px solid var(--gold,#d9a441);outline-offset:2px}
+.submit{width:100%;margin-top:20px;min-height:56px;font-size:18px}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0;text-align:center}
+.sendErr{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#fdecea;border:1px solid #f1b7b3;color:#8a1116;font-size:15px}
+</style>
+<section class="step" id="paso5">
+  <h2><i>5</i>Tus datos</h2>
+  <p class="h">Para poder llamarte y confirmar.</p>
+  <div class="box fg">
+    <div class="full"><label for="nombre">Nombre y apellidos <i>*</i></label><input id="nombre" autocomplete="name"><div class="msg"></div></div>
+    <div><label for="socio">Número de socio <i>*</i></label><input id="socio" inputmode="numeric" autocomplete="off"><div class="msg"></div><button type="button" class="nosoc" data-nosocio>No soy socio</button></div>
+    <div><label for="tel">Teléfono <i>*</i></label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="600 123 456"><div class="msg"></div></div>
+    <div class="full"><label for="email">Correo electrónico <i>*</i></label><input id="email" type="email" autocomplete="email"><div class="msg"></div></div>
+    <div class="full"><label for="coment">Cuéntanos más <small>(opcional)</small></label><textarea id="coment" placeholder="Decoración, tarta, actuación en directo, karaoke, alergias…"></textarea></div>
+    <div class="full"><label class="ok"><input type="checkbox" id="cond"><span>Soy socio de la peña y acepto las condiciones, compra mínima de 300 € en tickets (1 ticket = 1 €, en packs de 100), los tickets no se devuelven y la fianza de 100 € para reservar el local se devuelve al terminar el evento. <i>*</i></span></label><div class="msg"></div></div>
+    <div class="full"><label class="ok"><input type="checkbox" id="priv"><span>He leído la <a href="index.html#privacidad">información de privacidad</a> y acepto que la peña use mis datos para gestionar esta reserva. <i>*</i></span></label><div class="msg"></div></div>
+  </div>
+  <input type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <button class="btn red submit" id="sendBtn" type="submit">Enviar solicitud de reserva</button>
+  <div class="sendErr" id="resErr" role="alert"></div>
+  <p class="note">La reserva no es definitiva hasta que la peña la confirme. No se paga nada por internet.</p>
+</section>
+</div>
+</form>
+
+<style>
+#done{display:none;margin-top:30px;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:20px;padding:clamp(20px,4vw,32px)}
+#done h2{color:var(--red);font-size:30px}#done pre{white-space:pre-wrap;background:#fff;border:1px dashed var(--line);border-radius:12px;padding:14px;font:14.5px/1.55 Lato,sans-serif;margin:16px 0}
+</style>
+<section id="done" aria-live="polite">
+  <h2>¡Solicitud enviada!</h2>
+  <p id="doneP"></p>
+  <pre id="sum"></pre>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn red" href="index.html">Volver a la web</a><button class="btn ghost" id="again" type="button">Hacer otra reserva</button></div>
+</section>
+</main>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--red2);color:#fff7ea;border-top:2px solid var(--gold);box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+.bar .in{max-width:900px;margin:0 auto;padding:10px max(4vw,14px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.bar .pp{font:800 clamp(22px,4vw,28px)/1 "Playfair Display",serif;white-space:nowrap}.bar .pp small{font:700 14px Lato,sans-serif;color:#f6e4cc}
+.bar .meter{grid-column:1/-1;height:8px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar .meter span{display:block;height:100%;width:0;background:var(--gold2);transition:width .3s}
+.bar.over .meter span{background:#ff8a7a}
+.bar .tot{text-align:right;font-size:14px;color:#f6e4cc}.bar .tot b{display:block;font:800 20px "Playfair Display",serif;color:#fff;white-space:nowrap}
+.bar .sub{font-size:13.5px;color:#f6e4cc;margin-top:3px}.bar .fz{display:block;font-size:12.5px;color:var(--gold2)}
+.bar .st{grid-column:1/-1;font-size:13.5px;font-weight:700;color:var(--gold2)}.bar.over .st{color:#ffb3a8}
+</style>
+<div class="bar" id="bar" aria-live="polite"><div class="in">
+  <div><div class="pp"><span id="pp">0,00 €</span> <small>por persona · presupuesto <span id="pb">20 €</span></small></div><div class="sub" id="tg">Total estimado 0,00 €</div></div>
+  <div class="tot">Tickets<b id="tk">300 (300 €)</b><span class="fz">+ fianza 100 €</span></div>
+  <div class="meter"><span id="mt"></span></div>
+  <div class="st" id="st">Elige platos de la carta para ver tu menú.</div>
+</div></div>
+
+<script>
+{
+/* ====== CONFIGURACIÓN ====== */
+const CONFIG={scriptUrl:"https://script.google.com/macros/s/AKfycbzSOX_4Z1Hvywev0RnFKFqvtX31qpsRmoXv6baeeqyaAhsgJKMU2e4RW2IRFfudo-R0/exec"};
+
+/* ====== CARTA: precio por persona en platos compartidos. sg = precio sin gluten (null = no tenemos) ====== */
+const CARTA=[
+ ["Aliños y platos fríos",[
+  ["Ensaladilla",2.5,2.5],["Patatas ali-oli",2.5,2.5],["Patatas aliñadas",2.5,2.5],["Ensaladilla de cangrejo",2.5,null],["Salpicón de marisco",2.5,2.5],
+  ["Gazpacho",1.5,null],["Salmorejo",1.5,null],["Pirriñaca",2.5,null],["Ensalada de pasta",2.5,2.5],["Pimentada",2.5,2.5]]],
+ ["Tortillas y empanadas",[
+  ["Tortilla de patatas",2,2],["Tortilla con cebolla o pimiento",2,2],["Tortilla con cebolla y pimiento",2,2],["Empanada de pisto con atún",2.5,null],
+  ["Empanada serranito",2.5,null],["Empanada de york y queso",2.5,null],["Empanadillas argentinas",3.75,null,"Pollo, carne o carne picante"]]],
+ ["Guisos y platos calientes",[
+  ["Espinacas con garbanzos",3.5,null],["Carne con tomate",3.5,3.5],["Sangre encebollada",3.5,3.5],["Albóndigas de choco y gambas",3.5,null],["Atún encebollado",3.5,3.5],
+  ["Merluza a la roteña",3.5,3.5],["Carrillada ibérica",4,4],["Pisto de verduras",3.5,3.5],["Lomo al whisky",3.5,3.5],["Albóndigas caseras",3.5,null],
+  ["Pollo al ajillo",3.5,null],["Salchichas al vino",3.5,null],["Pollo asado",4,4],["Filetes de pollo empanado",3.5,null],["Lágrimas de pollo empanado",3.5,null]]],
+ ["Para picar",[
+  ["Plato de chacina ibérica con queso",2,null],["Plato de croquetas variadas caseras",2,null],["Plato de langostinos",2,null],["Montadito de filete",2,null,"Precio por unidad",true]]]
+];
+/* ====== BEBIDAS: precio por unidad ====== */
+const BEBIDAS=[["Lata de refresco","1,50 €"],["Lata de bebida energética","2,00 €"],["Botellín de cerveza","1,00 €"],["Zumo","1,50 €"],["Batido","1,50 €"],["Copa de vino","2,00 €"],["Agua","1,00 €"],["Agua con gas","1,50 €"],["Cubata","5,00 €"],["Cubata etiqueta negra","6,00 €"],["Cubata con bebida energética","+1,00 €"]];
+const TICKET={pack:100,minimo:300,fianza:100};
+const FOTO={"Ensaladilla":"ensaladilla","Patatas ali-oli":"patatas-alioli","Ensaladilla de cangrejo":"ensaladilla-cangrejo","Pimentada":"pimentada","Espinacas con garbanzos":"espinacas","Carne con tomate":"carne-tomate","Sangre encebollada":"sangre","Albóndigas de choco y gambas":"albondigas-choco","Merluza a la roteña":"merluza","Carrillada ibérica":"carrillada","Pisto de verduras":"pisto","Lomo al whisky":"lomo-whisky","Albóndigas caseras":"albondigas-caseras","Pollo al ajillo":"pollo-ajillo","Salchichas al vino":"salchichas","Pollo asado":"pollo-asado"};
+const SUGERIDO=["Ensaladilla","Tortilla de patatas","Carrillada ibérica","Plato de chacina ibérica con queso","Salmorejo","Plato de croquetas variadas caseras","Patatas aliñadas","Pollo al ajillo","Empanada serranito","Lomo al whisky","Salpicón de marisco","Albóndigas caseras","Plato de langostinos","Pimentada","Merluza a la roteña","Pisto de verduras","Pollo asado","Ensalada de pasta","Atún encebollado","Carne con tomate","Gazpacho","Patatas ali-oli","Tortilla con cebolla y pimiento","Empanada de pisto con atún","Sangre encebollada"];
+
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const eur=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const today=new Date();const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+$('fecha').min=iso(today);
+function bloquear(m){$('resto').hidden=true;$('bar').style.display='none';const d=$('disp');d.className='disp no';d.textContent='❌ '+m}
+function desbloquear(cls,m){const d=$('disp');d.className='disp '+cls;d.textContent=m;$('resto').hidden=false;$('bar').style.display='';calc()}
+async function comprobarFecha(){
+ const f=$('fecha').value,d=$('disp');
+ if(!f){d.className='disp no';d.textContent='Elige primero una fecha.';return}
+ if(f<iso(today)){bloquear('Elige una fecha a partir de hoy.');return}
+ if(!CONFIG.scriptUrl.startsWith('https://')){desbloquear('info','Vista previa: aquí no se puede consultar el calendario. Puedes seguir para ver el resto del formulario.');return}
+ d.className='disp wait';d.textContent='Comprobando el calendario de la peña…';$('checkBtn').disabled=true;
+ try{let j;if(window.google&&google.script&&google.script.run){j=await new Promise((ok,ko)=>google.script.run.withSuccessHandler(ok).withFailureHandler(ko).consultarFecha(f))}else{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),20000);
+  j=await fetch(CONFIG.scriptUrl+'?fecha='+encodeURIComponent(f),{signal:ctl.signal}).then(r=>r.json());clearTimeout(tm)}
+  if(j.ok&&j.libre===true)desbloquear('ok','✅ ¡Buenas noticias! Esa fecha está libre. Sigue con tu reserva.');
+  else if(j.ok&&j.libre===false)bloquear('Esa fecha ya está reservada. Elige otra fecha, por favor.');
+  else desbloquear('info','No hemos podido consultar el calendario ahora. Puedes seguir, confirmaremos la fecha al revisar tu solicitud.');
+ }catch(e){desbloquear('info','No hemos podido consultar el calendario ahora. Puedes seguir, confirmaremos la fecha al revisar tu solicitud.')}
+ $('checkBtn').disabled=false;
+}
+$('checkBtn').onclick=comprobarFecha;$('fecha').addEventListener('change',comprobarFecha);
+$('bar').style.display='none';
+$('pers').addEventListener('change',e=>{if((+e.target.value||0)<4){e.target.value=4;calc()}});
+
+
+const tipos={cumpleanos:"Cumpleaños",comunion:"Comunión o bautizo",empresa:"Comida o cena de empresa",despedida:"Despedida",karaoke:"Noche de karaoke"};
+const h=location.hash.replace('#tipo-','');if(tipos[h])$('tipo').value=tipos[h];
+
+/* presupuesto */
+const presets=[10,15,20,25,30];
+$('bchips').innerHTML=presets.map(p=>`<button type="button" class="chip" data-b="${p}" aria-pressed="${p===20}">${p} €</button>`).join('');
+$('bchips').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;$('presu').value=b.dataset.b;syncChips();calc()});
+const syncChips=()=>document.querySelectorAll('[data-b]').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.b===+$('presu').value)));
+$('presu').addEventListener('input',()=>{syncChips();calc()});
+
+/* personas */
+document.querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{const i=$('pers');i.value=Math.max(4,Math.min(200,(+i.value||0)+ +b.dataset.d));calc()});
+$('pers').addEventListener('input',calc);
+
+/* carta */
+let n=0;const items=[];
+$('menu').innerHTML=CARTA.map(([cat,list])=>`<div class="cat"><h3>${cat}<small>€/persona</small></h3>${list.map(([nom,p,sg,nota,unit])=>{const id='d'+(n++);items.push({id,nom,p,sg,unit});
+ const f=FOTO[nom];const th=f?`<button type="button" class="th" data-foto="${f}" data-nom="${nom}" aria-label="Ver foto de ${nom}"><img src="${U('img/platos/'+f+'.jpg')}" alt="" loading="lazy" width="720" height="540"></button>`:`<span class="th none" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M2.5 4v5.5M4 4v5.5M2.5 7.5h1.5M3.25 9.5V20M21 4c-1.5 1-2 3-2 6h2v10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>`;
+ return `<label class="dish" data-sg="${sg!==null}" for="${id}"><input type="checkbox" id="${id}">${th}<span class="n">${nom}${sg!==null?'<span class="tag y">sin gluten</span>':'<span class="tag n">sin versión sin gluten</span>'}${nota?`<small>${nota}</small>`:''}${unit?`<span class="units" hidden><button type="button" data-u="-5" aria-label="Menos montaditos">−</button><input type="number" id="${id}u" min="1" value="${20}" aria-label="Número de montaditos"><button type="button" data-u="5" aria-label="Más montaditos">+</button><small>unidades en total</small></span>`:''}</span><span class="p">${eur(p)}${unit?'<small>la unidad</small>':''}</span></label>`}).join('')}</div>`).join('');
+$('galPlatos').innerHTML=Object.entries(FOTO).map(([nom,f])=>`<button type="button" data-foto="${f}" data-nom="${nom}"><img src="${U('img/platos/'+f+'.jpg')}" alt="${nom}" loading="lazy" width="720" height="540"><span>${nom}</span></button>`).join('');
+function verFoto(f,nom){$('lbImg').src=U('img/platos/'+f+'.jpg');$('lbImg').alt=nom;$('lbT').textContent=nom;$('lb').hidden=false;document.body.style.overflow='hidden'}
+function cerrarFoto(){$('lb').hidden=true;document.body.style.overflow=''}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-foto]');if(b){e.preventDefault();e.stopPropagation();verFoto(b.dataset.foto,b.dataset.nom)}},true);
+$('lbX').onclick=cerrarFoto;$('lb').addEventListener('click',e=>{if(e.target.id==='lb')cerrarFoto()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lb').hidden)cerrarFoto()});
+$('menu').addEventListener('change',e=>{if(e.target.type==='checkbox'){const it=items.find(i=>i.id===e.target.id);if(it&&it.unit){const u=e.target.closest('.dish').querySelector('.units');u.hidden=!e.target.checked;if(e.target.checked)$(it.id+'u').value=$('pers').value}calc()}});
+$('menu').addEventListener('input',e=>{if(e.target.id.endsWith('u'))calc()});
+$('menu').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;e.preventDefault();const i=b.parentElement.querySelector('input');i.value=Math.max(1,(+i.value||0)+ +b.dataset.u);calc()});
+$('onlySG').addEventListener('change',()=>{const only=$('onlySG').checked;document.querySelectorAll('.dish').forEach(d=>{const has=d.dataset.sg==='true';d.style.display=only&&!has?'none':'';if(only&&!has)d.querySelector('input').checked=false});calc()});
+
+/* bebidas */
+$('drinks').innerHTML=BEBIDAS.map(([n,p])=>`<div class="dp"><span>${n}</span><b>${p}</b></div>`).join('');
+
+function selected(){return items.filter(i=>$(i.id).checked)}
+function calc(){
+ const pers=Math.max(4,+$('pers').value||4),budget=Math.max(0,+$('presu').value||0);
+ let food=0;for(const i of selected()){food+=i.unit?i.p*Math.max(1,+$(i.id+'u').value||1):i.p*pers}
+ const total=food,pp=total/pers;
+ const tickets=Math.max(TICKET.minimo,Math.ceil(total/TICKET.pack)*TICKET.pack);
+ $('pp').textContent=eur(pp);$('pb').textContent=budget+' €';const cante=$('cante').checked;$('tg').textContent='Comida estimada '+eur(total)+' para el grupo'+(cante?' + cante desde 200 € = '+eur(total+200):'');
+ $('tk').textContent=tickets+' ('+tickets+' €)';
+ const pct=budget?Math.min(100,pp/budget*100):0;$('mt').style.width=pct+'%';
+ const over=budget&&pp>budget+0.001;$('bar').classList.toggle('over',!!over);
+ const cnt=selected().length;
+ const msg=!cnt?'Elige platos para calcular tus tickets.':over?`Te pasas ${eur(pp-budget)} por persona de tu presupuesto.`:`Te quedan ${eur(budget-pp)} por persona de tu presupuesto.`;
+ const extra=cnt&&tickets>total?` · Con ${tickets} tickets (compra mínima de ${TICKET.minimo} €) te quedan ${eur(tickets-total)} en tickets para consumir el día del evento.`:'';
+ $('st').textContent=msg+extra;
+ return {pp,pers,budget,food,total,tickets};
+}
+$('cante').addEventListener('change',()=>calc());
+$('suggest').onclick=()=>{
+ const only=$('onlySG').checked||(+$('celiacos').value>0&&+$('celiacos').value>=+$('pers').value);
+ items.forEach(i=>{$(i.id).checked=false;const u=$(i.id).closest('.dish').querySelector('.units');if(u)u.hidden=true});
+ const pers=Math.max(4,+$('pers').value||4);const budget=+$('presu').value||0;let left=budget;
+ for(const nom of SUGERIDO){const it=items.find(i=>i.nom===nom);if(!it||(only&&it.sg===null))continue;if(it.p<=left+0.001){$(it.id).checked=true;left-=it.p}}
+ calc();$('menu').scrollIntoView({behavior:'smooth',block:'start'});
+};
+calc();
+/* menú traído del configurador de la página principal */
+try{const m=JSON.parse(localStorage.getItem('lsMenu')||'null');if(m&&m.platos&&m.platos.length){
+ $('pers').value=Math.max(4,+m.pers||20);$('presu').value=+m.bud||20;syncChips();$('cante').checked=!!m.cante;if(m.arte&&!m.cante&&!$('coment').value)$('coment').value='Me interesa contratar: '+m.arte+'.';if(+m.cel>0)$('celiacos').value=+m.cel;
+ if(m.sg){$('onlySG').checked=true;$('onlySG').dispatchEvent(new Event('change'))}
+ items.forEach(i=>{if(m.platos.includes(i.nom)){$(i.id).checked=true;if(i.unit){const u=$(i.id).closest('.dish').querySelector('.units');if(u)u.hidden=false;const q=$(i.id+'u');if(q)q.value=Math.max(4,+m.pers||20)}}});
+ calc();const n=document.createElement('p');n.className='h';n.style.cssText='background:#fff7e8;border:1.5px solid var(--gold);border-radius:12px;padding:10px 14px;color:var(--ink)';n.textContent='✓ Hemos cargado el menú que configuraste en la página principal. Elige la fecha y revísalo.';$('paso0').querySelector('.h').after(n)}}catch(e){}
+
+/* envío */
+function telOk(s){return /^(\+?34)?[6789]\d{8}$/.test(String(s).replace(/[\s-]/g,''))}
+async function send(payload){
+ if(window.google&&google.script&&google.script.run)return new Promise(res=>google.script.run.withSuccessHandler(j=>res(j&&j.ok?true:(j&&j.ocupado?'ocupado':false))).withFailureHandler(()=>res(false)).recibirWeb(payload));
+ if(!CONFIG.scriptUrl.startsWith('https://'))return 'preview';
+ try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),25000);
+  const res=await fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:ctl.signal});
+  clearTimeout(tm);const j=await res.json();return j.ok?true:(j.ocupado?'ocupado':false)}catch(e){return false}
+}
+const setErr=(el,m)=>{const box=el.closest('.fg>div')||el.closest('div');box.classList.toggle('err',!!m);const g=box.querySelector('.msg');if(g)g.textContent=m||''};
+const form=$('rform');
+form.addEventListener('submit',async e=>{
+ e.preventDefault();const v=id=>$(id).value.trim();
+ const rules=[['tipo',!!v('tipo'),'Elige qué celebras'],['fecha',!!v('fecha')&&v('fecha')>=iso(today),'Elige una fecha a partir de hoy'],['hora',!!v('hora'),'Indica la hora'],['pers',+v('pers')>=4,'El mínimo es de 4 personas'],
+  ['nombre',v('nombre').length>=3,'Escribe tu nombre'],['socio',/^[A-Za-z0-9\-\/ ]{1,20}$/.test(v('socio')),'Escribe tu número de socio'],['tel',telOk(v('tel')),'Escribe un móvil o fijo español de 9 cifras (por ejemplo, 600 123 456)'],['email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')),'Escribe un correo válido'],['cond',$('cond').checked,'Debes aceptar las condiciones de la reserva'],['priv',$('priv').checked,'Necesitamos tu conformidad']];
+ let first=null;for(const [id,ok,m] of rules){setErr($(id),ok?'':m);if(!ok)first=first||$(id)}
+ if(first){first.focus();first.scrollIntoView({behavior:'smooth',block:'center'});return}
+ const {pp,pers,budget,food,total,tickets}=calc();
+ const menu=selected().map(i=>i.unit?`${i.nom} (${$(i.id+'u').value} uds.)`:i.nom);
+ const [y,m,d]=v('fecha').split('-').map(Number);const fd=new Date(y,m-1,d);
+ const fechaTxt=fd.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const celi=+v('celiacos')||0;
+ const sum=[`${v('tipo')} · ${fechaTxt}, ${v('hora')} h · ${pers} personas`,``,`Presupuesto: ${budget} €/persona`,`Menú elegido (${eur(food)}):`,...(menu.length?menu.map(x=>'  · '+x):['  · Por concretar con la peña']),celi?`Sin gluten: ${celi} ${celi===1?'persona':'personas'}`:null,`Bebida: cada invitado pide lo que quiera y la paga con tickets${v('bebNota')?' ('+v('bebNota')+')':''}`,``,`Comida estimada: ${eur(total)} (${eur(pp)}/persona)`,$('cante').checked?`Grupo de cante: desde 200 € (3 pases de 30 minutos)`:null,$('cante').checked?`Total estimado con cante: ${eur(total+200)}`:null,`Tickets: ${tickets} (${tickets} €) · Fianza para reservar el local: ${TICKET.fianza} € (se devuelve al terminar)`].filter(x=>x!==null).join('\n');
+ const btn=$('sendBtn');btn.disabled=true;btn.textContent='Enviando…';$('resErr').style.display='none';
+ const ok=await send({formulario:'reserva',nombre:v('nombre'),socio:v('socio'),telefono:v('tel').replace(/[\s-]/g,''),email:v('email'),tipo:v('tipo'),fecha:v('fecha'),hora:v('hora'),duracion:v('dur'),personas:String(pers),
+  presupuesto:budget+' €/persona',menu:menu.join('; ')||'Por concretar',totalPersona:eur(pp),totalGrupo:eur(total),totalComida:eur(food),totalBebida:'Con tickets en el evento',tickets:String(tickets),fianza:TICKET.fianza+' €',sinGluten:celi?String(celi):'0',bebidas:'Cada invitado pide lo que quiera y paga con tickets'+(v('bebNota')?' ('+v('bebNota')+')':''),condiciones:'Aceptadas',comentarios:v('coment'),cante:$('cante').checked?'Sí, le interesa (desde 200 €, 3 pases de 30 min)':'No',web:$('web').value});
+ btn.disabled=false;btn.textContent='Enviar solicitud de reserva';
+ if(ok==='ocupado'){bloquear('Lo sentimos, esa fecha acaba de quedar reservada. Elige otra fecha, por favor.');$('paso0').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(!ok){$('resErr').innerHTML='No se ha podido enviar. Inténtalo de nuevo en unos minutos o escríbenos a <b>flamencalasevillana@gmail.com</b>.';$('resErr').style.display='block';$('resErr').scrollIntoView({behavior:'smooth',block:'center'});return}
+ $('doneP').textContent='Gracias, '+v('nombre').split(' ')[0]+'. Te hemos enviado un correo con el resumen. Revisaremos tu solicitud y te llamaremos para confirmar la disponibilidad y cerrar los detalles.';
+  {let d=$('demoNote');if(!d){d=document.createElement('p');d.id='demoNote';d.style.cssText='background:#fff4d6;border:1px solid #e0b84f;border-radius:10px;padding:10px 14px;font-size:14px;color:#5a3d00;margin:0 0 14px';$('done').prepend(d)}d.innerHTML='<b>Vista previa:</b> la web todavía no está conectada al correo y al calendario de la peña, así que esta solicitud no se ha enviado. En cuanto se conecte, llegará sola.';d.hidden=ok!=='preview';}
+$('sum').textContent=sum;form.style.display='none';$('bar').style.display='none';$('done').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
+});
+$('again').onclick=()=>{form.reset();$('presu').value=20;syncChips();document.querySelectorAll('.units').forEach(u=>u.hidden=true);$('done').style.display='none';form.style.display='';$('resto').hidden=true;$('bar').style.display='none';$('disp').className='disp';$('disp').textContent='';window.scrollTo({top:0})};
+form.addEventListener('input',e=>{if(e.target.closest('.err'))setErr(e.target,'')});
+form.addEventListener('change',e=>{if(e.target.closest('.err'))setErr(e.target,'')});
+}
+</script>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT" hidden>
+ <div class="popc">
+  <div id="popAsk">
+   <img src="img/logo-s.jpg" alt="" width="64" height="64">
+   <h3 id="popT">¿Eres socio de la peña?</h3>
+   <p>Las celebraciones privadas son solo para socios de La Sevillana.</p>
+   <div class="popb"><button type="button" class="btn red" id="popSi">Sí, soy socio</button><button type="button" class="btn ghost" data-nosocio>No, todavía no</button></div>
+  </div>
+  <div id="popNo" hidden>
+   <img src="img/logo-s.jpg" alt="" width="64" height="64">
+   <h3>Para reservar tienes que ser socio</h3>
+   <p>Para hacerte socio te tiene que presentar un socio, que será tu <b>padrino</b>.</p>
+   <p>¿Aún no conoces a nadie? <b>Pásate por la peña</b>, en calle Ámsterdam 25 (Los Bermejales), y conoce nuestras instalaciones y a nuestra gente.</p>
+   <div class="popb"><a class="btn red" href="index.html#sform">Quiero hacerme socio</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Calle+%C3%81msterdam+25,+41012+Sevilla" target="_blank" rel="noopener">Cómo llegar a la peña</a></div>
+   <button type="button" class="popx" id="popBack">← Volver, sí soy socio</button>
+  </div>
+ </div>
+</div>
+<style>
+.nosoc{background:none;border:0;padding:6px 0 0;color:var(--red);font-weight:700;font-size:14px;text-decoration:underline;cursor:pointer}
+.pop{position:fixed;inset:0;z-index:100;background:rgba(35,17,14,.72);display:flex;align-items:center;justify-content:center;padding:18px}
+.pop[hidden]{display:none}
+.popc{background:var(--paper);border-top:6px solid var(--gold);border-radius:20px;max-width:440px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4);max-height:92vh;overflow:auto}
+.popc img{border-radius:50%;border:2px solid var(--gold)}
+.popc h3{font:800 24px/1.2 "Playfair Display",serif;color:var(--red);margin:10px 0 8px}
+.popc p{margin:0 0 10px;font-size:16px;color:var(--ink)}
+.popb{display:grid;gap:10px;margin-top:16px}
+.btn.ghost{background:#fff;border-color:var(--red);color:var(--red)}
+.popx{margin-top:12px;background:none;border:0;color:var(--mute);font-size:14px;text-decoration:underline;cursor:pointer}
+</style>
+<script>
+(function(){const pop=document.getElementById('pop'),ask=document.getElementById('popAsk'),no=document.getElementById('popNo');
+ const show=w=>{ask.hidden=w!=='ask';no.hidden=w!=='no';pop.hidden=false;document.body.style.overflow='hidden'};
+ const hide=()=>{pop.hidden=true;document.body.style.overflow=''};
+ let ya=false;try{ya=sessionStorage.getItem('esSocio')==='1'}catch(e){}
+ if(!ya)show('ask');
+ document.getElementById('popSi').onclick=()=>{try{sessionStorage.setItem('esSocio','1')}catch(e){}hide()};
+ document.getElementById('popBack').onclick=()=>{try{sessionStorage.setItem('esSocio','1')}catch(e){}hide()};
+ document.querySelectorAll('[data-nosocio]').forEach(b=>b.addEventListener('click',()=>show('no')));
+})();
+</script>
+</body>
+</html>
