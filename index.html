@@ -120,15 +120,17 @@ header{position:sticky;top:0;z-index:30;background:rgba(92,7,10,.97);color:#fff7
 </section>
 <style>
 .quick{background:#f1dfb8;border-bottom:1px solid var(--line)}
-.quick .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.quick .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .qi{display:flex;align-items:center;gap:14px;padding:22px 18px;text-decoration:none;color:var(--ink);border-right:1px solid #dcc59a}.qi:last-child{border-right:0}
 .qi>span:first-child{font-size:30px}.qi strong{display:block;color:var(--red);font:800 18px "Playfair Display",serif}.qi small{color:var(--mute);font-size:14px}
 .qi:hover strong{text-decoration:underline}
+@media(max-width:1000px){.quick .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.quick .wrap{grid-template-columns:1fr}.qi{border-right:0;border-bottom:1px solid #dcc59a;padding:14px 4px}.qi:last-child{border-bottom:0}}
 </style>
 <nav class="quick" aria-label="Accesos rápidos"><div class="wrap">
   <a class="qi" href="#configurador"><span aria-hidden="true">🍽️</span><span><strong>Configura tu menú</strong><small>Calcula tu presupuesto al instante</small></span></a>
   <a class="qi" href="#artistas"><span aria-hidden="true">🎶</span><span><strong>Artistas y espectáculos</strong><small>Ponle arte a tu celebración</small></span></a>
+  <a class="qi" href="#concurso"><span aria-hidden="true">📷</span><span><strong>Concurso de fotos</strong><small>Sube tu foto y gana un premio</small></span></a>
   <a class="qi" href="#agenda"><span aria-hidden="true">📅</span><span><strong>Agenda de la peña</strong><small>Comparte nuestros eventos</small></span></a>
 </div></nav>
 
@@ -175,7 +177,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(92,7,10,.97);color:#fff7
 .ev .acts{margin-top:20px}
 .agenda .note{margin:18px 0 0;color:#f6e4cc;font-size:15px}
 @media(max-width:560px){.agenda .ev{grid-template-columns:1fr}}
-.btn.wab{background:#1f9e55;color:#fff;border-color:#1f9e55}.btn.wab:hover{background:#178246}
+.btn.wab{background:#25D366;color:#fff;border-color:#25D366;text-shadow:0 1px 1px rgba(0,0,0,.25)}.btn.wab:hover{background:#1ebe5d}
 .pasados{margin-top:30px;padding-top:20px;border-top:1px solid rgba(236,202,127,.35)}.pasados h3{color:var(--gold2);font-size:22px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:14px}.pgrid article{background:rgba(255,255,255,.07);border:1px solid rgba(236,202,127,.35);border-radius:16px;padding:16px 18px}.pgrid time{color:var(--gold2);font-weight:800;font-size:13.5px}.pgrid h4{color:#fff;font:800 19px "Playfair Display",serif;margin:4px 0}.pgrid p{margin:0;color:#f6e4cc;font-size:15px}.pgrid a{color:var(--gold2);font-weight:700;font-size:14.5px}
 </style>
@@ -388,6 +390,7 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
 .arts .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:28px}
 .art{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 24px rgba(90,20,10,.08)}
 .aph{height:130px;position:relative;display:grid;place-content:center;background:linear-gradient(130deg,var(--red),#a3462e);font-size:52px}
+.art.feat .aph{height:auto;aspect-ratio:1/1;background:#fff}.aph img{width:100%;height:100%;object-fit:cover;display:block}
 .aph small{position:absolute;left:10px;bottom:8px;background:rgba(255,250,240,.92);color:var(--mute);font:700 11.5px Lato,sans-serif;border-radius:6px;padding:2px 8px}
 .abody{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .art h3{font-size:21px;color:var(--red);margin:0}.art p{margin:0;color:var(--mute);font-size:15px;flex:1}
@@ -402,6 +405,55 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
   <div class="grid" id="artGrid"></div>
   <p class="cnote" style="margin-top:18px">Si haces una reserva, indícalo también en los comentarios y lo cerramos todo junto.</p>
   <p style="margin-top:14px"><a class="btn ghostr" href="mailto:flamencalasevillana@gmail.com?subject=Propuesta%20art%C3%ADstica%20para%20La%20Sevillana">¿Eres artista? Colabora con nosotros</a></p>
+</div></section>
+
+
+<style>
+.concurso .wrap{max-width:1040px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;margin-top:26px;align-items:start}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
+.cbases{background:#fff7e8;border:1.5px solid var(--gold);border-radius:18px;padding:20px 22px}
+.cbases h3{font:800 21px "Playfair Display",serif;color:var(--red);margin:0 0 8px}
+.cbases ol{margin:0;padding-left:20px}.cbases li{margin:7px 0}
+.premio{display:flex;gap:14px;align-items:center;background:var(--red);color:#fff7ea;border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.premio span{font-size:38px}.premio b{display:block;font:800 20px "Playfair Display",serif;color:var(--gold2)}
+.fdrop{display:grid;place-items:center;gap:6px;text-align:center;border:2px dashed var(--gold);border-radius:16px;padding:22px;background:#fff;cursor:pointer}
+.fdrop input{position:absolute;opacity:0;width:1px;height:1px}
+.fdrop .big{font-size:36px}.fdrop b{color:var(--red);font-size:17px}
+#fprev{max-width:100%;max-height:260px;border-radius:12px;display:none;margin:4px auto 0}
+#fdone{display:none;text-align:center}
+.formerr{margin:14px 0 0;background:#fde8e6;border:1px solid #e3a59d;color:#8e0e12;border-radius:12px;padding:10px 14px;font-weight:700}
+</style>
+<section class="band cream concurso" id="concurso"><div class="wrap">
+  <span class="orn" aria-hidden="true"></span>
+  <h2>Concurso de fotos de La Sevillana</h2>
+  <p class="lead">¿Te has hecho una foto bonita en la peña? Súbela aquí. Cada dos meses elegimos la mejor y su autor se lleva un premio.</p>
+  <div class="cgrid">
+    <div>
+      <div class="premio"><span aria-hidden="true">🏆</span><div><b>Premio a la mejor foto</b>Cada dos meses premiamos la foto que mejor refleje el arte y la alegría de La Sevillana.</div></div>
+      <div class="cbases"><h3>Cómo participar</h3><ol>
+        <li>Hazte una foto en la peña, en un evento, una celebración o un día cualquiera.</li>
+        <li>Súbela con este formulario, con tu nombre y un teléfono o correo para avisarte si ganas.</li>
+        <li>Puedes participar con varias fotos.</li>
+        <li>La peña elige la foto ganadora cada dos meses y la anuncia en sus redes y en la peña.</li>
+        <li>Al participar, autorizas a la peña a publicar tu foto, siempre citando tu nombre. Asegúrate de que las personas que salen están de acuerdo.</li>
+      </ol></div>
+    </div>
+    <form class="card" id="fform" novalidate>
+      <div id="fbody"><div class="fg">
+        <div class="full"><label class="fdrop" for="f_file"><span class="big" aria-hidden="true">📷</span><b>Pulsa aquí para elegir tu foto</b><small class="hint">Desde la galería o la cámara del móvil</small><input id="f_file" type="file" accept="image/*"><img id="fprev" alt="Vista previa de tu foto"></label><span class="msg"></span></div>
+        <div><label for="f_nombre">Nombre y apellidos <i>*</i></label><input id="f_nombre" autocomplete="name"><span class="msg"></span></div>
+        <div><label for="f_contacto">Teléfono o correo <i>*</i></label><input id="f_contacto" autocomplete="tel"><span class="msg"></span></div>
+        <div><label for="f_socio">Nº de socio <small>(si lo eres)</small></label><input id="f_socio" inputmode="numeric"></div>
+        <div><label for="f_titulo">Título o momento <small>(opcional)</small></label><input id="f_titulo" placeholder="Por ejemplo, Zambomba 2026"></div>
+        <div class="full"><label class="ok"><input type="checkbox" id="f_ok"><span>Acepto las bases del concurso y autorizo a la peña a publicar mi foto citando mi nombre. Las personas que salen en la foto están de acuerdo. <i>*</i></span></label><span class="msg"></span></div>
+        <input type="text" id="f_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px" aria-hidden="true">
+      </div>
+      <p class="formerr" id="fErr" style="display:none"></p>
+      <button class="btn red" id="fBtn" type="submit" style="margin-top:16px;width:100%;justify-content:center">Enviar mi foto al concurso</button></div>
+      <div id="fdone"><div style="font-size:48px">🎉</div><h3 style="font:800 24px 'Playfair Display',serif;color:var(--red)">¡Foto recibida!</h3><p>Gracias por participar. Si tu foto gana, te avisaremos. ¡Mucha suerte!</p><button type="button" class="btn ghostr" id="fagain">Enviar otra foto</button></div>
+    </form>
+  </div>
 </div></section>
 
 <style>
@@ -591,14 +643,14 @@ textarea{min-height:96px;resize:vertical}
     <ul class="cinfo">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg><div><b>Dirección</b><span>C/ Ámsterdam, nº 25 · Los Bermejales · 41012 Sevilla</span></div></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><div><b>Correo</b><a href="mailto:flamencalasevillana@gmail.com">flamencalasevillana@gmail.com</a></div></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><b>WhatsApp</b><a href="https://wa.me/34611458780" target="_blank" rel="noopener">611 45 87 80</a></div></li>
+      <li><svg class="wai" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><b>WhatsApp</b><a href="https://wa.me/34611458780" target="_blank" rel="noopener">611 45 87 80</a></div></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2"/></svg><div><b>Horarios</b><span id="horario">Viernes, sábados y domingos. El horario de cada día depende de las reservas y los eventos.</span></div></li>
     </ul>
   </div>
   <div class="mapcard">
     <h3>Ven a vernos</h3>
     <p>Estamos en el barrio de Los Bermejales, en la calle Ámsterdam, 25. Te esperamos con los brazos abiertos.</p>
-    <div class="acts"><a class="btn red" href="https://www.google.com/maps/search/?api=1&query=Calle+%C3%81msterdam+25%2C+41012+Sevilla" target="_blank" rel="noopener">Cómo llegar</a><a class="btn ghost" href="https://wa.me/34611458780" target="_blank" rel="noopener">WhatsApp 611 45 87 80</a></div>
+    <div class="acts"><a class="btn red" href="https://www.google.com/maps/search/?api=1&query=Calle+%C3%81msterdam+25%2C+41012+Sevilla" target="_blank" rel="noopener">Cómo llegar</a><a class="btn wab" href="https://wa.me/34611458780" target="_blank" rel="noopener">WhatsApp 611 45 87 80</a></div>
   </div>
 </div></section>
 
@@ -629,8 +681,9 @@ footer .copy{color:#a88d74;font-size:13.5px}
 </div></footer>
 
 <style>
-.wa{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border-radius:999px;background:var(--red);color:#fff;border:2px solid var(--gold);box-shadow:0 10px 26px rgba(0,0,0,.3);font:900 15px Lato,sans-serif;text-decoration:none}
+.wa{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border-radius:999px;background:#25D366;color:#fff;border:2px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.3);font:900 15px Lato,sans-serif;text-decoration:none}
 .wa svg{width:24px;height:24px}
+.cinfo svg.wai{color:#25D366!important}
 @media(max-width:600px){.wa span{display:none}.wa{padding:0 14px}}
 </style>
 <a class="wa" href="https://wa.me/34611458780" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 611 45 87 80"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>WhatsApp</span></a>
@@ -705,6 +758,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-shar
 
 /* ====== ARTISTAS: para añadir o cambiar, edita esta lista (precio null = a consultar) ====== */
 const ARTISTAS=[
+ ["🎶","Por Gusto · Grupo musical","Sevillanas, rumbas, canciones, fiestas y celebraciones. Dos voces con guitarra y acompañamiento musical · 3 pases de 30 minutos",600,"porgusto.jpg"],
  ["🎤","Grupo de cante","Cante flamenco en directo · 3 pases de 30 minutos",200],
  ["🎸","Guitarra flamenca","Toque en directo para ambientar tu celebración",null],
  ["🎶","Dúo flamenco","Cante y guitarra, la pareja de siempre",null],
@@ -713,7 +767,7 @@ const ARTISTAS=[
  ["🎧","DJ","Música para bailar hasta el final de la fiesta",null],
  ["🎉","Animación y karaoke","Pantalla grande, micrófono y alguien que anime",null]];
 const eur=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
-$('artGrid').innerHTML=ARTISTAS.map(([i,t,d,p],k)=>`<article class="art"><div class="aph"><span aria-hidden="true">${i}</span><small>Foto próximamente</small></div><div class="abody"><h3>${t}</h3><p>${d}</p><div class="pr">${p!==null?'Desde '+p+' €':'Precio a consultar'}</div><div class="aacts"><button type="button" class="btn red" data-art="${k}">Añadir al presupuesto</button><a class="btn ghostr" href="https://wa.me/34611458780?text=${encodeURIComponent('Hola, quisiera consultar disponibilidad y precio de '+t.toLowerCase()+' para una celebración en la Peña Flamenca La Sevillana.')}" target="_blank" rel="noopener">Consultar</a></div></div></article>`).join('');
+$('artGrid').innerHTML=ARTISTAS.map(([i,t,d,p,img],k)=>`<article class="art${img?' feat':''}"><div class="aph">${img?`<img src="${U(img)}" alt="${t}" loading="lazy">`:`<span aria-hidden="true">${i}</span><small>Foto próximamente</small>`}</div><div class="abody"><h3>${t}</h3><p>${d}</p><div class="pr">${p!==null?(img?'':'Desde ')+p+' €':'Precio a consultar'}</div><div class="aacts"><button type="button" class="btn red" data-art="${k}">Añadir al presupuesto</button><a class="btn wab" href="https://wa.me/34611458780?text=${encodeURIComponent('Hola, quisiera consultar disponibilidad y precio de '+t.toLowerCase()+' para una celebración en la Peña Flamenca La Sevillana.')}" target="_blank" rel="noopener">Consultar</a></div></div></article>`).join('');
 
 /* ====== CONFIGURADOR DE MENÚ (la carta se copia de la página de reservas al publicar) ====== */
 {
@@ -750,7 +804,7 @@ const cbud=()=>{const n=parseFloat(String($('cBud').value).replace(',','.').repl
 const B=[10,15,20,25,30];
 const chips=()=>{$('cChips').innerHTML=B.map(b=>`<button type="button" data-cb="${b}" aria-pressed="${b===cbud()}">${b} €</button>`).join('')};
 $('cBebidas').textContent=BEBIDAS.map(([n,p])=>n+' '+p).join(' · ');
-$('cArt').innerHTML='<option value="">Sin actuación</option>'+ARTISTAS.map(([i,t,d,p],k)=>`<option value="${k}">${t}${p!==null?' · desde '+p+' €':' · a consultar'}</option>`).join('');
+$('cArt').innerHTML='<option value="">Sin actuación</option>'+ARTISTAS.map(([i,t,d,p,img],k)=>`<option value="${k}">${t}${p!==null?' · '+(img?'':'desde ')+p+' €':' · a consultar'}</option>`).join('');
 let resumen='';
 function ccalc(){
  const n=pers(),bud=Math.max(0,cbud()||0),dr=Math.max(0,+$('cDrink').value||0)*n;
@@ -760,7 +814,7 @@ function ccalc(){
  const tk=Math.max(TICKET.minimo,Math.ceil((food+dr-1e-8)/TICKET.pack)*TICKET.pack);
  const tot=tk+TICKET.fianza+show;
  $('cPP').textContent=eur(pp);$('cMpp').textContent=eur(pp);$('cMtot').textContent=eur(tot);$('cFood').textContent=eur(food);$('cDr').textContent=eur(dr);$('cTk').textContent=tk+' €';
- $('cShow').textContent=a?(a[3]!==null?'desde '+a[3]+' €':'a consultar'):'No';
+ $('cShow').textContent=a?(a[3]!==null?(a[4]?'':'desde ')+a[3]+' €':'a consultar'):'No';
  $('cTot').textContent=eur(tot)+(a&&a[3]===null?' + actuación':'');
  $('cArtN').textContent=a?(a[3]!==null?'Precio de partida, la peña te confirma el precio final.':'El precio de esta modalidad se consulta con la peña.'):'Elige una modalidad si quieres música o animación.';
  const over=pp>bud+0.005,m=$('cMsg');m.className='st'+(over?' over':'');
@@ -833,6 +887,22 @@ async function send(payload){
   clearTimeout(tm);const j=await res.json();return !!j.ok}catch(e){return false}
 }
 const setErr=(el,m)=>{const box=el.closest('div');box.classList.toggle('err',!!m);const g=box.querySelector('.msg');if(g)g.textContent=m||''};
+
+/* ====== CONCURSO DE FOTOS ====== */
+{let fotoData='';
+ const reducir=f=>new Promise((ok,ko)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const M=1600,s=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};im.onerror=ko;im.src=u});
+ $('f_file').addEventListener('change',async e=>{const f=e.target.files[0];setErr(e.target,'');if(!f)return;try{fotoData=await reducir(f);$('fprev').src=fotoData;$('fprev').style.display='block'}catch(_){fotoData='';setErr(e.target,'No hemos podido leer esa imagen, prueba con otra.')}});
+ $('fform').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).value.trim();
+  const c=v('f_contacto'),cOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)||/^(\+?34)?[6789]\d{8}$/.test(c.replace(/[\s-]/g,''));
+  const rules=[['f_file',!!fotoData,'Elige una foto'],['f_nombre',v('f_nombre').length>=3,'Escribe tu nombre'],['f_contacto',cOk,'Escribe un móvil de 9 cifras o un correo válido'],['f_ok',$('f_ok').checked,'Debes aceptar las bases para participar']];
+  let first=null;for(const [id,ok,m] of rules){setErr($(id),ok?'':m);if(!ok)first=first||$(id)}
+  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return}
+  const b=$('fBtn');b.disabled=true;b.textContent='Enviando tu foto…';$('fErr').style.display='none';
+  const ok=await send({formulario:'foto',nombre:v('f_nombre'),contacto:c,socio:v('f_socio'),titulo:v('f_titulo'),bases:'Aceptadas',web:v('f_web'),foto:fotoData});
+  b.disabled=false;b.textContent='Enviar mi foto al concurso';
+  if(ok===true||ok==='preview'){$('fbody').style.display='none';$('fdone').style.display='block'}else{$('fErr').textContent='No se ha podido enviar la foto. Inténtalo de nuevo en unos minutos.';$('fErr').style.display='block'}});
+ $('fagain').onclick=()=>{$('fform').reset();fotoData='';$('fprev').style.display='none';$('fdone').style.display='none';$('fbody').style.display=''};
+}
 const sform=$('sform');
 $('s_dni').addEventListener('blur',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^0-9A-Z]/g,'')});
 

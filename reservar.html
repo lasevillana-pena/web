@@ -124,9 +124,21 @@ textarea{min-height:90px;resize:vertical}
     <div><b>¿Quieres cante en directo?</b><p>Podemos contratar para tu celebración un <b>grupo de cante desde 200 €</b>, que incluye <b>3 pases de 30 minutos</b>.</p>
     <label class="ok"><input type="checkbox" id="cante"><span>Me interesa contratar un grupo de cante</span></label></div>
   </div>
+  <div class="pgusto">
+    <img src="porgusto.jpg" alt="Por Gusto, grupo musical: dos músicos con guitarra" loading="lazy">
+    <div><span class="tag">Grupo recomendado por la peña</span>
+      <h3>Por Gusto · Grupo musical</h3>
+      <p>Sevillanas, rumbas y canciones para fiestas y celebraciones. Dos voces con guitarra y acompañamiento musical.</p>
+      <ul><li><b>3 pases</b> de 30 minutos</li><li><b>600 €</b> la actuación</li></ul>
+      <label class="ok"><input type="checkbox" id="porgusto"><span>Quiero que actúe Por Gusto en mi celebración</span></label></div>
+  </div>
 </section>
 
 <style>
+.pgusto{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center;margin-top:14px;background:#fff;border:2px solid var(--gold);border-radius:18px;padding:14px}
+.pgusto img{width:100%;border-radius:12px;display:block}.pgusto h3{font:800 21px "Playfair Display",serif;color:var(--red);margin:4px 0}.pgusto p{margin:0 0 6px}.pgusto ul{margin:0 0 8px;padding-left:18px}
+.pgusto .tag{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
+@media(max-width:600px){.pgusto{grid-template-columns:1fr}}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--red);background:#fff;color:var(--red);font:900 16px Lato,sans-serif;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--red);color:#fff}
@@ -147,7 +159,7 @@ textarea{min-height:90px;resize:vertical}
 .carta .ex{font-size:14.5px;color:#6d5149;margin:12px 0 0}
 .carta .ft{margin-top:18px;font:italic 700 15px "Playfair Display",serif;color:var(--red)}.carta .ft small{display:block;font:400 12.5px Lato,sans-serif;color:#6d5149;font-style:normal;margin-top:4px}
 #done .cacts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 6px}
-.btn.wab{background:#1f9e55;color:#fff;border-color:#1f9e55}
+.btn.wab{background:#25D366;color:#fff;border-color:#25D366;text-shadow:0 1px 1px rgba(0,0,0,.25)}
 .sumd{margin:18px 0}.sumd summary{cursor:pointer;font-weight:800;color:var(--red)}
 @media print{body *{visibility:hidden!important}#carta,#carta *{visibility:visible!important}#carta{position:absolute;left:0;right:0;top:0;margin:0 auto;box-shadow:none;outline:0}@page{margin:14mm}}
 </style>
@@ -384,7 +396,7 @@ function calc(){
  let food=0;for(const i of selected()){food+=i.unit?i.p*Math.max(1,+$(i.id+'u').value||1):i.p*pers}
  const total=food,pp=total/pers;
  const tickets=Math.max(TICKET.minimo,Math.ceil(total/TICKET.pack)*TICKET.pack);
- $('pp').textContent=eur(pp);$('pb').textContent=nf(budget)+' €';const cante=$('cante').checked;$('tg').textContent='Comida estimada '+eur(total)+' para el grupo'+(cante?' + cante desde 200 € = '+eur(total+200):'');
+ $('pp').textContent=eur(pp);$('pb').textContent=nf(budget)+' €';const sh=showSel();$('tg').textContent='Comida estimada '+eur(total)+' para el grupo'+(sh?' + '+sh.n+' '+(sh.p===200?'desde ':'')+sh.p+' € = '+eur(total+sh.p):'');
  $('tk').textContent=tickets+' ('+tickets+' €)';
  const pct=budget?Math.min(100,pp/budget*100):0;$('mt').style.width=pct+'%';
  const over=budget&&pp>budget+0.001;$('bar').classList.toggle('over',!!over);
@@ -394,7 +406,9 @@ function calc(){
  $('st').textContent=msg+extra;
  return {pp,pers,budget,food,total,tickets};
 }
-$('cante').addEventListener('change',()=>calc());
+function showSel(){return $('porgusto').checked?{n:'Por Gusto',p:600}:$('cante').checked?{n:'grupo de cante',p:200}:null}
+$('cante').addEventListener('change',()=>{if($('cante').checked)$('porgusto').checked=false;calc()});
+$('porgusto').addEventListener('change',()=>{if($('porgusto').checked)$('cante').checked=false;calc()});
 $('suggest').onclick=()=>{
  const only=$('onlySG').checked||(+$('celiacos').value>0&&+$('celiacos').value>=+$('pers').value);
  items.forEach(i=>{$(i.id).checked=false;const u=$(i.id).closest('.dish').querySelector('.units');if(u)u.hidden=true});
@@ -405,7 +419,7 @@ $('suggest').onclick=()=>{
 calc();
 /* menú traído del configurador de la página principal */
 try{const m=JSON.parse(localStorage.getItem('lsMenu')||'null');if(m&&m.platos&&m.platos.length){
- $('pers').value=Math.max(4,+m.pers||20);$('presu').value=+m.bud||20;syncChips();$('cante').checked=!!m.cante;if(m.arte&&!m.cante&&!$('coment').value)$('coment').value='Me interesa contratar: '+m.arte+'.';if(+m.cel>0)$('celiacos').value=+m.cel;
+ $('pers').value=Math.max(4,+m.pers||20);$('presu').value=+m.bud||20;syncChips();$('cante').checked=!!m.cante;if(/Por Gusto/.test(m.arte||'')){$('porgusto').checked=true}if(m.arte&&!m.cante&&!/Por Gusto/.test(m.arte)&&!$('coment').value)$('coment').value='Me interesa contratar: '+m.arte+'.';if(+m.cel>0)$('celiacos').value=+m.cel;
  if(m.sg){$('onlySG').checked=true;$('onlySG').dispatchEvent(new Event('change'))}
  items.forEach(i=>{if(m.platos.includes(i.nom)){$(i.id).checked=true;if(i.unit){const u=$(i.id).closest('.dish').querySelector('.units');if(u)u.hidden=false;const q=$(i.id+'u');if(q)q.value=Math.max(4,+m.pers||20)}}});
  calc();const n=document.createElement('p');n.className='h';n.style.cssText='background:#fff7e8;border:1.5px solid var(--gold);border-radius:12px;padding:10px 14px;color:var(--ink)';n.textContent='✓ Hemos cargado el menú que configuraste en la página principal. Elige la fecha y revísalo.';$('paso0').querySelector('.h').after(n)}}catch(e){}
@@ -432,10 +446,10 @@ form.addEventListener('submit',async e=>{
  const [y,m,d]=v('fecha').split('-').map(Number);const fd=new Date(y,m-1,d);
  const fechaTxt=fd.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const celi=+v('celiacos')||0;
- const sum=[`${v('tipo')} · ${fechaTxt}, ${v('hora')} h · ${pers} personas`,``,`Presupuesto: ${nf(budget)} €/persona`,`Menú elegido (${eur(food)}):`,...(menu.length?menu.map(x=>'  · '+x):['  · Por concretar con la peña']),celi?`Sin gluten: ${celi} ${celi===1?'persona':'personas'}`:null,`Bebida: cada invitado pide lo que quiera y la paga con tickets${v('bebNota')?' ('+v('bebNota')+')':''}`,``,`Comida estimada: ${eur(total)} (${eur(pp)}/persona)`,$('cante').checked?`Grupo de cante: desde 200 € (3 pases de 30 minutos)`:null,$('cante').checked?`Total estimado con cante: ${eur(total+200)}`:null,`Tickets: ${tickets} (${tickets} €) · Fianza para reservar el local: ${TICKET.fianza} € (se devuelve al terminar)`].filter(x=>x!==null).join('\n');
+ const sum=[`${v('tipo')} · ${fechaTxt}, ${v('hora')} h · ${pers} personas`,``,`Presupuesto: ${nf(budget)} €/persona`,`Menú elegido (${eur(food)}):`,...(menu.length?menu.map(x=>'  · '+x):['  · Por concretar con la peña']),celi?`Sin gluten: ${celi} ${celi===1?'persona':'personas'}`:null,`Bebida: cada invitado pide lo que quiera y la paga con tickets${v('bebNota')?' ('+v('bebNota')+')':''}`,``,`Comida estimada: ${eur(total)} (${eur(pp)}/persona)`,$('porgusto').checked?`Actuación: Por Gusto, grupo musical, 600 € (3 pases de 30 minutos)`:null,$('cante').checked?`Grupo de cante: desde 200 € (3 pases de 30 minutos)`:null,showSel()?`Total estimado con la actuación: ${eur(total+showSel().p)}`:null,`Tickets: ${tickets} (${tickets} €) · Fianza para reservar el local: ${TICKET.fianza} € (se devuelve al terminar)`].filter(x=>x!==null).join('\n');
  const btn=$('sendBtn');btn.disabled=true;btn.textContent='Enviando…';$('resErr').style.display='none';
  const ok=await send({formulario:'reserva',nombre:v('nombre'),socio:v('socio'),telefono:v('tel').replace(/[\s-]/g,''),email:v('email'),tipo:v('tipo'),fecha:v('fecha'),hora:v('hora'),duracion:v('dur'),personas:String(pers),
-  presupuesto:nf(budget)+' €/persona',menu:menu.join('; ')||'Por concretar',totalPersona:eur(pp),totalGrupo:eur(total),totalComida:eur(food),totalBebida:'Con tickets en el evento',tickets:String(tickets),fianza:TICKET.fianza+' €',sinGluten:celi?String(celi):'0',bebidas:'Cada invitado pide lo que quiera y paga con tickets'+(v('bebNota')?' ('+v('bebNota')+')':''),condiciones:'Aceptadas',comentarios:v('coment'),cante:$('cante').checked?'Sí, le interesa (desde 200 €, 3 pases de 30 min)':'No',web:$('web').value});
+  presupuesto:nf(budget)+' €/persona',menu:menu.join('; ')||'Por concretar',totalPersona:eur(pp),totalGrupo:eur(total),totalComida:eur(food),totalBebida:'Con tickets en el evento',tickets:String(tickets),fianza:TICKET.fianza+' €',sinGluten:celi?String(celi):'0',bebidas:'Cada invitado pide lo que quiera y paga con tickets'+(v('bebNota')?' ('+v('bebNota')+')':''),condiciones:'Aceptadas',comentarios:v('coment'),cante:$('porgusto').checked?'Sí: Por Gusto, grupo musical (600 €, 3 pases de 30 min)':$('cante').checked?'Sí, le interesa (desde 200 €, 3 pases de 30 min)':'No',web:$('web').value});
  btn.disabled=false;btn.textContent='Enviar solicitud de reserva';
  if(ok==='ocupado'){bloquear('Lo sentimos, esa fecha acaba de quedar reservada. Elige otra fecha, por favor.');$('paso0').scrollIntoView({behavior:'smooth',block:'start'});return}
  if(!ok){$('resErr').innerHTML='No se ha podido enviar. Inténtalo de nuevo en unos minutos o escríbenos a <b>flamencalasevillana@gmail.com</b>.';$('resErr').style.display='block';$('resErr').scrollIntoView({behavior:'smooth',block:'center'});return}
@@ -444,9 +458,9 @@ form.addEventListener('submit',async e=>{
  /* carta personalizada */
  {const platos=selected().map(i=>i.nom),dia=fd.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
   const nom=v('nombre').split(' ')[0],tipo=v('tipo');
-  const cante=$('cante')&&$('cante').checked;
-  $('carta').innerHTML=`<img src="logo-s.jpg" alt=""><p class="k">Peña Flamenca La Sevillana</p><h4>${esc(tipo)}</h4><p class="who">de ${esc(v('nombre'))}</p><p class="when">${esc(dia)} · ${esc(v('hora'))} h · ${pers} invitados</p><span class="orn" aria-hidden="true">✦ ✦ ✦</span><p class="mt">Menú</p><ul>${platos.length?platos.map(p=>`<li>${esc(p)}</li>`).join(''):'<li>Por concretar con la peña</li>'}</ul>${celi?`<p class="ex">Con opción sin gluten para ${celi} ${celi===1?'invitado':'invitados'}</p>`:''}${cante?'<p class="ex">🎤 Con actuación de cante flamenco en directo</p>':''}<span class="orn" aria-hidden="true">✦ ✦ ✦</span><p class="ft">¡Os esperamos para celebrarlo a lo grande!<small>C/ Ámsterdam 25 · Los Bermejales · Sevilla</small></p>`;
-  const txt=['💃 *'+tipo+' de '+v('nombre')+'*','📅 '+dia+' · '+v('hora')+' h','📍 Peña Flamenca La Sevillana, C/ Ámsterdam 25, Los Bermejales (Sevilla)','','🍽️ *Menú*',...(platos.length?platos.map(p=>'• '+p):['• Por concretar']),celi?'🌾 Opción sin gluten para '+celi:null,cante?'🎤 Con cante flamenco en directo':null,'','¡Os esperamos!'].filter(x=>x!==null).join('\n');
+  const cante=$('cante').checked,pg=$('porgusto').checked;
+  $('carta').innerHTML=`<img src="logo-s.jpg" alt=""><p class="k">Peña Flamenca La Sevillana</p><h4>${esc(tipo)}</h4><p class="who">de ${esc(v('nombre'))}</p><p class="when">${esc(dia)} · ${esc(v('hora'))} h · ${pers} invitados</p><span class="orn" aria-hidden="true">✦ ✦ ✦</span><p class="mt">Menú</p><ul>${platos.length?platos.map(p=>`<li>${esc(p)}</li>`).join(''):'<li>Por concretar con la peña</li>'}</ul>${celi?`<p class="ex">Con opción sin gluten para ${celi} ${celi===1?'invitado':'invitados'}</p>`:''}${pg?'<p class="ex">🎶 Con la actuación de Por Gusto, grupo musical</p>':''}${cante?'<p class="ex">🎤 Con actuación de cante flamenco en directo</p>':''}<span class="orn" aria-hidden="true">✦ ✦ ✦</span><p class="ft">¡Os esperamos para celebrarlo a lo grande!<small>C/ Ámsterdam 25 · Los Bermejales · Sevilla</small></p>`;
+  const txt=['💃 *'+tipo+' de '+v('nombre')+'*','📅 '+dia+' · '+v('hora')+' h','📍 Peña Flamenca La Sevillana, C/ Ámsterdam 25, Los Bermejales (Sevilla)','','🍽️ *Menú*',...(platos.length?platos.map(p=>'• '+p):['• Por concretar']),celi?'🌾 Opción sin gluten para '+celi:null,pg?'🎶 Con la actuación de Por Gusto, grupo musical':null,cante?'🎤 Con cante flamenco en directo':null,'','¡Os esperamos!'].filter(x=>x!==null).join('\n');
   $('cartaWa').href='https://wa.me/?text='+encodeURIComponent(txt);$('cartaW').hidden=false;
   $('doneP').textContent+=' Aquí tienes tu carta personalizada, también te la hemos enviado por correo.'}
 $('sum').textContent=sum;form.style.display='none';$('bar').style.display='none';$('done').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
