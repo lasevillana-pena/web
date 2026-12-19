@@ -44,7 +44,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(92,7,10,.97);color:#fff7
 </style>
 <header><nav class="nav" aria-label="Principal">
   <a class="brand" href="index.html"><img src="logo-s.jpg" alt=""><span>La Sevillana</span></a>
-  <a class="back" href="index.html">← Volver a la web</a>
+  <a class="back" href="index.html">← Inicio</a>
 </nav></header>
 <section class="top"><div class="in">
   <h1>Monta tu celebración a tu medida</h1>
@@ -289,7 +289,7 @@ textarea{min-height:90px;resize:vertical}
 
 <style>
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--red2);color:#fff7ea;border-top:2px solid var(--gold);box-shadow:0 -10px 30px rgba(0,0,0,.25)}
-.bar .in{max-width:900px;margin:0 auto;padding:10px max(4vw,14px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.bar .in{max-width:900px;margin:0 auto;padding:10px max(4vw,14px);display:grid;grid-template-columns:1fr;gap:6px 14px;align-items:center}
 .bar .pp{font:800 clamp(22px,4vw,28px)/1 "Playfair Display",serif;white-space:nowrap}.bar .pp small{font:700 14px Lato,sans-serif;color:#f6e4cc}
 .bar .meter{grid-column:1/-1;height:8px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
 .bar .meter span{display:block;height:100%;width:0;background:var(--gold2);transition:width .3s}
@@ -300,7 +300,6 @@ textarea{min-height:90px;resize:vertical}
 </style>
 <div class="bar" id="bar" aria-live="polite"><div class="in">
   <div><div class="pp"><span id="pp">0,00 €</span> <small>por persona · presupuesto <span id="pb">20 €</span></small></div><div class="sub" id="tg">Total estimado 0,00 €</div></div>
-  <div class="tot">Tickets<b id="tk">300 (300 €)</b><span class="fz">+ fianza 100 €</span></div>
   <div class="meter"><span id="mt"></span></div>
   <div class="st" id="st">Elige platos de la carta para ver tu menú.</div>
 </div></div>
@@ -400,12 +399,12 @@ function calc(){
  const total=food,pp=total/pers;
  const tickets=Math.max(TICKET.minimo,Math.ceil(total/TICKET.pack)*TICKET.pack);
  $('pp').textContent=eur(pp);$('pb').textContent=nf(budget)+' €';const sh=showSel();$('tg').textContent='Comida estimada '+eur(total)+' para el grupo'+(sh?' + '+sh.n+' '+(sh.p===200?'desde ':'')+sh.p+' € = '+eur(total+sh.p):'');
- $('tk').textContent=tickets+' ('+tickets+' €)';
+ 
  const pct=budget?Math.min(100,pp/budget*100):0;$('mt').style.width=pct+'%';
  const over=budget&&pp>budget+0.001;$('bar').classList.toggle('over',!!over);
  const cnt=selected().length;
- const msg=!cnt?'Elige platos para calcular tus tickets.':over?`Te pasas ${eur(pp-budget)} por persona de tu presupuesto.`:`Te quedan ${eur(budget-pp)} por persona de tu presupuesto.`;
- const extra=cnt&&tickets>total?` · Con ${tickets} tickets (compra mínima de ${TICKET.minimo} €) te quedan ${eur(tickets-total)} en tickets para consumir el día del evento.`:'';
+ const msg=!cnt?'Elige platos para calcular tu presupuesto.':over?`Te pasas ${eur(pp-budget)} por persona de tu presupuesto.`:`Te quedan ${eur(budget-pp)} por persona de tu presupuesto.`;
+ const extra='';
  $('st').textContent=msg+extra;
  return {pp,pers,budget,food,total,tickets};
 }
@@ -446,12 +445,16 @@ async function dibujarTarjeta(d,sinLogo){
  y+=50;x.fillStyle='#6d5149';x.font='400 30px Lato, sans-serif';for(const l of partir(x,d.dia,W-220)){x.fillText(l,W/2,y);y+=40}
  y+=10;x.fillStyle=OR;x.font='30px serif';x.fillText('✦   ✦   ✦',W/2,y);y+=62;
  x.fillStyle=G;x.font='800 44px "Playfair Display", serif';x.fillText('Menú',W/2,y);y+=20;
- const pie=1130,lista=d.platos,extras=d.extras;const disp=pie-y-(extras.length*40)-30;
+ const pie=1130,lista=d.platos,extras=d.extras,regalo=/cumplea/i.test(d.tipo);const disp=pie-y-(extras.length*40)-30-(regalo?150:0);
  let fs=34,lh=52;while(lista.length*lh>disp&&fs>20){fs-=2;lh=Math.round(fs*1.5)}
  const dos=lista.length*lh>disp;x.font=`600 ${fs}px "Playfair Display", serif`;x.fillStyle='#2a1512';
  if(!dos){for(const p of lista){y+=lh;x.fillText(p,W/2,y-12);x.strokeStyle='rgba(201,161,74,.55)';x.setLineDash([3,6]);x.lineWidth=1.5;x.beginPath();x.moveTo(W/2-260,y);x.lineTo(W/2+260,y);x.stroke();x.setLineDash([])}}
  else{const mitad=Math.ceil(lista.length/2);let y0=y;fs=Math.max(20,fs);x.font=`600 ${fs}px "Playfair Display", serif`;lista.forEach((p,k)=>{const col=k<mitad?0:1,fila=k<mitad?k:k-mitad;x.fillText(p,col?W*0.72:W*0.28,y0+(fila+1)*lh-12)});y=y0+mitad*lh}
  y+=44;x.fillStyle='#6d5149';x.font='italic 400 28px Lato, sans-serif';for(const e of extras){x.fillText(e,W/2,y);y+=40}
+ if(regalo){const ry=pie-150;x.strokeStyle=OR;x.lineWidth=2.5;x.beginPath();x.roundRect(150,ry,W-300,126,16);x.stroke();
+  x.fillStyle='#a0742c';x.font='700 22px Lato, sans-serif';x.fillText('R E G A L O   D E   L A   P E Ñ A',W/2,ry+36);
+  x.fillStyle=G;x.font='italic 700 30px "Playfair Display", serif';x.fillText('Para soplar las velas, la tarta corre de nuestra cuenta,',W/2,ry+76);
+  x.fillText('y para brindar, una botella de cava. ¡Felicidades!',W/2,ry+112)}
  x.fillStyle=G;x.beginPath();x.roundRect(110,pie,W-220,120,18);x.fill();
  x.fillStyle='#f1d18a';x.font='italic 800 36px "Playfair Display", serif';x.fillText('¡Os esperamos para celebrarlo a lo grande!',W/2,pie+52);
  x.fillStyle='#fbe9d6';x.font='400 23px Lato, sans-serif';x.fillText('C/ Ámsterdam 25 · Los Bermejales · Sevilla · www.peñaflamencalasevillana.es',W/2,pie+92);
@@ -501,7 +504,7 @@ form.addEventListener('submit',async e=>{
   const tipo=v('tipo')||'Celebración',hom=v('homenaje'),titulo=hom?tipo+' de '+hom:tipo;
   const cante=$('cante').checked,pg=$('porgusto').checked;
   const extras=[celi?'Opción sin gluten para '+celi+(celi===1?' invitado':' invitados'):null,pg?'Con la actuación de Por Gusto, grupo musical':null,cante?'Con cante flamenco en directo':null].filter(Boolean);
-  const txt=['💃 *'+titulo+'*','📅 '+dia+' · '+v('hora')+' h','📍 Peña Flamenca La Sevillana, C/ Ámsterdam 25, Los Bermejales (Sevilla)','','🍽️ *Menú*',...(platos.length?platos.map(p=>'• '+p):['• Por concretar']),...extras.map(x=>'✨ '+x),'','¡Os esperamos para celebrarlo a lo grande!','www.peñaflamencalasevillana.es'].join('\n');
+  const txt=['💃 *'+titulo+'*','📅 '+dia+' · '+v('hora')+' h','📍 Peña Flamenca La Sevillana, C/ Ámsterdam 25, Los Bermejales (Sevilla)','','🍽️ *Menú*',...(platos.length?platos.map(p=>'• '+p):['• Por concretar']),...extras.map(x=>'✨ '+x),'',...(/cumplea/i.test(v('tipo'))?['🎂🥂 *Regalo de la peña:* para soplar las velas, la tarta corre de nuestra cuenta, y para brindar, una botella de cava.','']:[]),'¡Os esperamos para celebrarlo a lo grande!','www.peñaflamencalasevillana.es'].join('\n');
   window.__cartaTxt=txt;$('cartaW').hidden=false;$('cartaNota').textContent='';
   dibujarTarjeta({tipo,hom,nombre:v('nombre'),dia:dia.charAt(0).toUpperCase()+dia.slice(1)+' · '+v('hora')+' h · '+pers+' invitados',platos:platos.length?platos:['Menú por concretar con la peña'],extras});
   $('doneP').textContent+=' Aquí tienes tu tarjeta personalizada con el menú para compartirla con tus invitados.'}

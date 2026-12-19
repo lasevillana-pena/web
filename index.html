@@ -69,14 +69,14 @@ header{position:sticky;top:0;z-index:30;background:rgba(92,7,10,.97);color:#fff7
 .links{display:flex;gap:2px;flex-wrap:wrap}.links a{color:#fff7ea;text-decoration:none;padding:9px 11px;border-radius:8px;font-weight:700;font-size:15px}
 .links a:hover{background:rgba(255,255,255,.1)}.links a.cta{background:var(--gold);color:#2a1406;margin-left:4px}
 #menuBtn{display:none;background:none;border:1px solid var(--gold);color:#fff7ea;border-radius:8px;width:44px;height:40px;font-size:20px;cursor:pointer}
-@media(max-width:1100px) and (min-width:1001px){.links a{padding:8px 8px;font-size:14px}}
+@media(max-width:1360px) and (min-width:1001px){.links{flex-wrap:nowrap}.links a{padding:8px 7px;font-size:14px;white-space:nowrap}}
 @media(max-width:1000px){#menuBtn{display:block}.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--red2);flex-direction:column;padding:6px max(5vw,16px) 14px}.links.open{display:flex}.links a{padding:13px 10px}.links a.cta{margin:6px 0 0;text-align:center}}
 </style>
 <header><nav class="nav" aria-label="Principal">
   <a class="brand" href="#inicio" aria-label="Peña Flamenca La Sevillana, inicio"><img src="logo-s.jpg" alt=""><span>La Sevillana</span></a>
   <button id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
   <div class="links" id="links">
-    <a href="#agenda">Agenda</a><a href="#historia">Historia</a><a href="#instalaciones">Celebraciones</a><a href="reservar.html">Menú</a><a href="#artistas">Artistas</a><a href="#actualizar">Socios</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a><a class="cta" href="#sform">Hazte socio</a>
+    <a href="#inicio">Inicio</a><a href="#agenda">Agenda</a><a href="#historia">Historia</a><a href="#instalaciones">Celebraciones</a><a href="reservar.html">Menú</a><a href="#artistas">Artistas</a><a href="#actualizar">Socios</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a><a class="cta" href="#sform">Hazte socio</a>
   </div>
 </nav></header>
 
@@ -634,11 +634,13 @@ footer .copy{color:#a88d74;font-size:13.5px}
 </div></footer>
 
 <style>
+.socios-cnt{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 18px 6px 8px;border-radius:999px;background:var(--red);color:#fff7ea;border:2px solid var(--gold);box-shadow:0 10px 26px rgba(0,0,0,.3);text-decoration:none;font:700 13px Lato,sans-serif;line-height:1.15}.socios-cnt .ci{width:38px;height:38px;border-radius:50%;background:#f3d48a;display:grid;place-items:center;flex:none}.socios-cnt .ci svg{width:22px;height:22px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.socios-cnt b{display:block;font:800 22px "Playfair Display",serif;color:#f3d48a}@media(max-width:600px){.socios-cnt{min-height:46px;padding:4px 14px 4px 6px;font-size:11.5px}.socios-cnt b{font-size:18px}.socios-cnt .ci{width:32px;height:32px}}
 .wa{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border-radius:999px;background:#25D366;color:#fff;border:2px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.3);font:900 15px Lato,sans-serif;text-decoration:none}
 .wa svg{width:24px;height:24px}
 .cinfo svg.wai{color:#25D366!important}
 @media(max-width:600px){.wa span{display:none}.wa{padding:0 14px}}
 </style>
+<a class="socios-cnt" href="#sform" aria-label="Socios de la peña. Hazte socio"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c2.6-.2 4.6 1.4 5 4.8"/></svg></span><span><b id="sociosN">800</b>socios y creciendo</span></a>
 <a class="wa" href="https://wa.me/34611458780" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 611 45 87 80"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>WhatsApp</span></a>
 <script>
 {
@@ -688,6 +690,14 @@ const dias=['DOMINGO','LUNES','MARTES','MIÉRCOLES','JUEVES','VIERNES','SÁBADO'
 const proximos=EVENTOS.filter(e=>e.fecha>=iso(today)).sort((a,b)=>a.fecha<b.fecha?-1:1);
 const gcal=e=>{const d=e.fecha.replace(/-/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.titulo+' · Peña Flamenca La Sevillana')+'&dates='+d+'T'+e.ini+'/'+d+'T'+e.fin+'&ctz=Europe%2FMadrid&location='+encodeURIComponent('Calle Ámsterdam 25, 41012 Sevilla')+'&details='+encodeURIComponent(e.horario.map(h=>h[0]+' · '+h[1]).join('\n'))};
 const WEB='www.peñaflamencalasevillana.es';
+/* ====== CONTADOR DE SOCIOS (lo da el programa de Google: 800 + altas nuevas de la web) ====== */
+(async()=>{const el=document.getElementById('sociosN');if(!el)return;let n=800;
+ try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);const j=await fetch(CONFIG.scriptUrl+'?contador=1',{signal:ctl.signal}).then(r=>r.json());if(j&&j.ok&&+j.total>=800)n=+j.total}catch(e){}
+ const t0=performance.now(),a=Math.max(0,n-60);const step=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(a+(n-a)*k).toLocaleString('es-ES');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})();
+/* ====== ENLACE PERSONAL PARA ACTUALIZAR DATOS: ...?socio=12&nombre=Ana%20López#actualizar ====== */
+(()=>{const q=new URLSearchParams(location.search);const so=q.get('socio'),no=q.get('nombre');if(!so&&!no)return;
+ if(so&&/^\d{1,5}$/.test(so))document.getElementById('u_num').value=so;if(no)document.getElementById('u_nombre').value=no.slice(0,80);
+ setTimeout(()=>document.getElementById('actualizar').scrollIntoView({behavior:'smooth',block:'start'}),300)})();
 const wshare=e=>{const [y,m,d]=e.fecha.split('-').map(Number);const f=new Date(y,m-1,d).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});return 'https://wa.me/?text='+encodeURIComponent('💃 '+e.titulo+' en la Peña Flamenca La Sevillana\n📅 '+f+'\n'+e.horario.map(h=>'⏰ '+h[0]+' '+h[1]+(h[2]?' (gratis para socios)':'')).join('\n')+'\n📍 C/ Ámsterdam 25, Los Bermejales, Sevilla\n\nMás información y hazte socio: '+WEB)};
 const dparts=e=>{const [y,m,d]=e.fecha.split('-').map(Number);const dt=new Date(y,m-1,d);return {mes:meses[m-1],dia:d,sem:dias[dt.getDay()]}};
 if(proximos.length){
