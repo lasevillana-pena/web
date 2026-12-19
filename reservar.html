@@ -421,11 +421,7 @@ $('suggest').onclick=()=>{
 };
 calc();
 /* menú traído del configurador de la página principal */
-try{const m=JSON.parse(localStorage.getItem('lsMenu')||'null');if(m&&m.platos&&m.platos.length){
- $('pers').value=Math.max(4,+m.pers||20);$('presu').value=+m.bud||20;syncChips();$('cante').checked=!!m.cante;if(/Por Gusto/.test(m.arte||'')){$('porgusto').checked=true}if(m.arte&&!m.cante&&!/Por Gusto/.test(m.arte)&&!$('coment').value)$('coment').value='Me interesa contratar: '+m.arte+'.';if(+m.cel>0)$('celiacos').value=+m.cel;
- if(m.sg){$('onlySG').checked=true;$('onlySG').dispatchEvent(new Event('change'))}
- items.forEach(i=>{if(m.platos.includes(i.nom)){$(i.id).checked=true;if(i.unit){const u=$(i.id).closest('.dish').querySelector('.units');if(u)u.hidden=false;const q=$(i.id+'u');if(q)q.value=Math.max(4,+m.pers||20)}}});
- calc();const n=document.createElement('p');n.className='h';n.style.cssText='background:#fff7e8;border:1.5px solid var(--gold);border-radius:12px;padding:10px 14px;color:var(--ink)';n.textContent='✓ Hemos cargado el menú que configuraste en la página principal. Elige la fecha y revísalo.';$('paso0').querySelector('.h').after(n)}}catch(e){}
+try{const ar=new URLSearchParams(location.search).get('arte');if(ar){if(ar==='Grupo de cante'){$('cante').checked=true;$('cante').dispatchEvent(new Event('change',{bubbles:true}))}else if(/Por Gusto/.test(ar)){$('porgusto').checked=true;$('porgusto').dispatchEvent(new Event('change',{bubbles:true}))}else if(!$('coment').value)$('coment').value='Me interesa contratar: '+ar+'.';calc()}}catch(e){}
 
 
 /* ====== TARJETA PERSONALIZADA (imagen para compartir) ====== */

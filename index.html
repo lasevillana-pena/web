@@ -76,7 +76,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(92,7,10,.97);color:#fff7
   <a class="brand" href="#inicio" aria-label="Peña Flamenca La Sevillana, inicio"><img src="logo-s.jpg" alt=""><span>La Sevillana</span></a>
   <button id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
   <div class="links" id="links">
-    <a href="#agenda">Agenda</a><a href="#historia">Historia</a><a href="#instalaciones">Celebraciones</a><a href="#configurador">Menú</a><a href="#artistas">Artistas</a><a href="#actualizar">Socios</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a><a class="cta" href="#sform">Hazte socio</a>
+    <a href="#agenda">Agenda</a><a href="#historia">Historia</a><a href="#instalaciones">Celebraciones</a><a href="reservar.html">Menú</a><a href="#artistas">Artistas</a><a href="#actualizar">Socios</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a><a class="cta" href="#sform">Hazte socio</a>
   </div>
 </nav></header>
 
@@ -122,16 +122,16 @@ header{position:sticky;top:0;z-index:30;background:rgba(92,7,10,.97);color:#fff7
 .quick{background:#f1dfb8;border-bottom:1px solid var(--line)}
 .quick .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .qi{display:flex;align-items:center;gap:14px;padding:22px 18px;text-decoration:none;color:var(--ink);border-right:1px solid #dcc59a}.qi:last-child{border-right:0}
-.qi>span:first-child{font-size:30px}.qi strong{display:block;color:var(--red);font:800 18px "Playfair Display",serif}.qi small{color:var(--mute);font-size:14px}
+.qic{flex:none;width:50px;height:50px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 2px var(--gold)}.qic svg{width:26px;height:26px;fill:none;stroke:#f3d48a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.qi strong{display:block;color:var(--red);font:800 18px "Playfair Display",serif}.qi small{color:var(--mute);font-size:14px}
 .qi:hover strong{text-decoration:underline}
 @media(max-width:1000px){.quick .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.quick .wrap{grid-template-columns:1fr}.qi{border-right:0;border-bottom:1px solid #dcc59a;padding:14px 4px}.qi:last-child{border-bottom:0}}
 </style>
 <nav class="quick" aria-label="Accesos rápidos"><div class="wrap">
-  <a class="qi" href="#configurador"><span aria-hidden="true">🍽️</span><span><strong>Configura tu menú</strong><small>Calcula tu presupuesto al instante</small></span></a>
-  <a class="qi" href="#artistas"><span aria-hidden="true">🎶</span><span><strong>Artistas y espectáculos</strong><small>Ponle arte a tu celebración</small></span></a>
-  <a class="qi" href="#concurso"><span aria-hidden="true">📷</span><span><strong>Concurso de fotos</strong><small>Sube tu foto y gana un premio</small></span></a>
-  <a class="qi" href="#agenda"><span aria-hidden="true">📅</span><span><strong>Agenda de la peña</strong><small>Comparte nuestros eventos</small></span></a>
+  <a class="qi" href="reservar.html"><span class="qic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.2 1.2-3 3.6-3 6.5V13h3"/></svg></span><span><strong>Reserva tu celebración</strong><small>Elige tu menú con fotos y precios</small></span></a>
+  <a class="qi" href="#artistas"><span class="qic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 17.5V6l11-2.5v11.5"/><path d="M9 9.5l11-2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15" r="2.5"/></svg></span><span><strong>Artistas y espectáculos</strong><small>Ponle arte a tu celebración</small></span></a>
+  <a class="qi" href="#concurso"><span class="qic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></span><span><strong>Concurso de fotos</strong><small>Sube tu foto y gana un premio</small></span></a>
+  <a class="qi" href="#agenda"><span class="qic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4M8 14h2M14 14h2M8 17h2"/></svg></span><span><strong>Agenda de la peña</strong><small>Comparte nuestros eventos</small></span></a>
 </div></nav>
 
 
@@ -186,7 +186,6 @@ header{position:sticky;top:0;z-index:30;background:rgba(92,7,10,.97);color:#fff7
   <h2>Próximos eventos</h2>
   <p class="lead">Una web viva, como la peña. Aquí anunciamos lo que se cuece en La Sevillana.</p>
   <div id="events"></div>
-  <div class="pasados" id="pasados" hidden><h3>Encuentros que dejan huella</h3><div class="pgrid" id="pasadosL"></div></div>
   <p class="note">¿Quieres enterarte de todo? Al hacerte socio puedes pedir que te avisemos de cada evento.</p>
 </div></section>
 
@@ -335,53 +334,7 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
 .csum p.n{font-size:13px;color:#f6e4cc;margin:12px 0 0}
 .cstatus{font-size:14px;color:var(--gold2);min-height:1em;margin:8px 0 0}
 </style>
-<section class="band cream confs" id="configurador"><div class="wrap">
-  <span class="orn" aria-hidden="true"></span>
-  <h2>Configura tu celebración</h2>
-  <p class="lead">Elige lo que os apetece, ajusta tu presupuesto y añade una actuación. Calcula cuánto te sale antes de reservar, sin compromiso, sin elegir fecha y sin ser socio.</p>
-<details class="conf" id="confBox">
-  <summary><span>🍽️ Configura tu menú, pincha aquí<small>Se abre la carta con los precios y la calculadora.</small></span><span class="arw" aria-hidden="true">▾</span></summary>
-  <div class="cbody">
-   <div>
-    <div class="cfields">
-      <div><label for="cPers">Número de invitados <small>(mínimo 4)</small></label><div class="cstep"><button type="button" data-cp="-1" aria-label="Un invitado menos">−</button><input id="cPers" type="number" inputmode="numeric" min="4" max="300" value="20"><button type="button" data-cp="1" aria-label="Un invitado más">+</button></div></div>
-      <div><label for="cBud">Presupuesto de comida por persona (€)</label><input id="cBud" type="text" inputmode="decimal" value="20" placeholder="Por ejemplo 18"><div class="cchips" id="cChips"></div></div>
-      <div><label for="cCel">Invitados que necesitan sin gluten <small>(opcional)</small></label><input id="cCel" type="number" inputmode="numeric" min="0" value="0"></div>
-      <div><label for="cDrink">Bebida estimada por persona (€) <small>(opcional)</small></label><input id="cDrink" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="0"></div>
-    </div>
-    <div class="ctools">
-      <label class="ok" style="margin:0"><input type="checkbox" id="cSG"><span>Solo platos con opción sin gluten</span></label>
-      <button type="button" class="btn red" id="cSug">Propónme un menú</button>
-      <button type="button" class="btn ghostr" id="cClr">Limpiar</button>
-    </div>
-    <div><label for="cBus">Buscar plato</label><input id="cBus" type="search" placeholder="Por ejemplo, carrillada, tortilla…"></div>
-    <p class="cnote">Precios por persona en platos compartidos.</p>
-    <div id="cCarta"></div>
-    <details class="cbeb"><summary>Precios de la barra</summary><p id="cBebidas"></p><p>No se elige al reservar, el día del evento cada invitado pide lo que quiera y lo paga con tickets, si se acaban, en efectivo o con tarjeta.</p></details>
-    <div class="cart"><label for="cArt">Actuación o animación</label><select id="cArt"></select><p class="cnote" id="cArtN"></p></div>
-    <div class="cmini"><div><b id="cMpp">0,00 €</b> <small>por persona · <span id="cMtot">400 €</span> en total</small></div><a href="#cSum">Ver resumen ↓</a></div>
-   </div>
-   <aside class="csum" id="cSum" aria-live="polite">
-    <h3>Tu presupuesto estimado</h3>
-    <div class="big" id="cPP">0,00 €</div><small>de comida por persona</small>
-    <p class="st" id="cMsg"></p>
-    <div class="sel" id="cSel"></div>
-    <div class="ln"><span>Comida del grupo</span><b id="cFood">0,00 €</b></div>
-    <div class="ln"><span>Bebida estimada</span><b id="cDr">0,00 €</b></div>
-    <div class="ln"><span>Tickets <small>(packs de 100, mínimo 300 €)</small></span><b id="cTk">300 €</b></div>
-    <div class="ln"><span>Fianza <small>(se devuelve)</small></span><b>100 €</b></div>
-    <div class="ln"><span>Actuación <small>(aparte)</small></span><b id="cShow">No</b></div>
-    <div class="ln tot"><span>Desembolso estimado</span><b id="cTot">400 €</b></div>
-    <p class="n" id="cLeft"></p>
-    <a class="btn" id="cRes" href="reservar.html">Reservar con este menú →</a>
-    <a class="btn wab" id="cWa" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
-    <button type="button" class="btn ghost" id="cCopy">Copiar presupuesto</button>
-    <p class="cstatus" id="cStat" role="status"></p>
-    <p class="n">Es una estimación, no una reserva. Las celebraciones son para socios, y al reservar te llamamos para cerrar los detalles.</p>
-   </aside>
-  </div>
-</details>
-</div></section>
+
 
 
 
@@ -389,8 +342,8 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
 .arts{background:#f1dfb8}
 .arts .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:28px}
 .art{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 24px rgba(90,20,10,.08)}
-.aph{height:130px;position:relative;display:grid;place-content:center;background:linear-gradient(130deg,var(--red),#a3462e);font-size:52px}
-.art.feat .aph{height:auto;aspect-ratio:1/1;background:#fff}.aph img{width:100%;height:100%;object-fit:cover;display:block}
+.aph{height:150px;position:relative;background:#2a1210}
+.aph.pg img{object-position:center 18%}.aph img{width:100%;height:100%;object-fit:cover;display:block}
 .aph small{position:absolute;left:10px;bottom:8px;background:rgba(255,250,240,.92);color:var(--mute);font:700 11.5px Lato,sans-serif;border-radius:6px;padding:2px 8px}
 .abody{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .art h3{font-size:21px;color:var(--red);margin:0}.art p{margin:0;color:var(--mute);font-size:15px;flex:1}
@@ -401,7 +354,7 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
 <section class="band arts" id="artistas"><div class="wrap">
   <span class="orn" aria-hidden="true"></span>
   <h2>Artistas y espectáculos</h2>
-  <p class="lead">Elige el ambiente de tu celebración. Añade la modalidad a tu presupuesto o pregúntanos disponibilidad y precio.</p>
+  <p class="lead">Elige el ambiente de tu celebración. Resérvala junto a tu celebración o pregúntanos disponibilidad y precio.</p>
   <div class="grid" id="artGrid"></div>
   <p class="cnote" style="margin-top:18px">Si haces una reserva, indícalo también en los comentarios y lo cerramos todo junto.</p>
   <p style="margin-top:14px"><a class="btn ghostr" href="mailto:flamencalasevillana@gmail.com?subject=Propuesta%20art%C3%ADstica%20para%20La%20Sevillana">¿Eres artista? Colabora con nosotros</a></p>
@@ -470,7 +423,7 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
     <span class="orn" aria-hidden="true"></span>
     <h2>Solicitud de reserva</h2>
     <p class="lead">¿Tienes algo que celebrar? Monta tu menú a tu medida, con tu presupuesto por persona, y nosotros nos encargamos del resto.</p>
-    <p style="margin-top:24px" class="acts"><a class="btn" href="reservar.html">Comprobar fecha y reservar →</a><a class="btn ghost" href="#configurador">Preparar presupuesto</a></p>
+    <p style="margin-top:24px" class="acts"><a class="btn" href="reservar.html">Comprobar fecha y reservar →</a><a class="btn ghost" href="reservar.html">Ver la carta con fotos</a></p>
     <div class="conds"><h3>Condiciones de las celebraciones</h3><ul>
       <li>Las celebraciones son para socios.</li>
       <li>Todo lo que se consume se paga con <b>tickets de 1 €</b>, en packs de 100, con una <b>compra mínima de 300 €</b>.</li>
@@ -751,102 +704,29 @@ if(proximos.length){
 }
 
 const pasados=EVENTOS.filter(e=>e.fecha<iso(today)).sort((a,b)=>a.fecha<b.fecha?1:-1);
-if(pasados.length){$('pasados').hidden=false;$('pasadosL').innerHTML=pasados.slice(0,6).map(e=>{const p=dparts(e);return `<article><time>${p.dia} de ${p.mes.toLowerCase()} de ${e.fecha.slice(0,4)}</time><h4>${esc(e.titulo)}</h4><p>${esc(e.sub)}</p>${e.album?`<a href="${esc(e.album)}" target="_blank" rel="noopener">Ver fotos y vídeos →</a>`:''}</article>`}).join('')}
+
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-share]');if(!b)return;const ev=EVENTOS.find(x=>x.fecha===b.dataset.share);const txt=decodeURIComponent(wshare(ev).split('text=')[1]);
  if(navigator.share){try{await navigator.share({title:ev.titulo,text:txt});return}catch(err){if(err.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(txt);b.textContent='¡Copiado!'}catch(err){location.href=wshare(ev)}});
 
 /* ====== ARTISTAS: para añadir o cambiar, edita esta lista (precio null = a consultar) ====== */
 const ARTISTAS=[
- ["🎶","Por Gusto · Grupo musical","Sevillanas, rumbas, canciones, fiestas y celebraciones. Dos voces con guitarra y acompañamiento musical · 3 pases de 30 minutos",600,"porgusto.jpg"],
- ["🎤","Grupo de cante","Cante flamenco en directo · 3 pases de 30 minutos",200],
- ["🎸","Guitarra flamenca","Toque en directo para ambientar tu celebración",null],
- ["🎶","Dúo flamenco","Cante y guitarra, la pareja de siempre",null],
- ["👥","Grupo flamenco","Cante, guitarra, cajón y palmas",null],
- ["💃","Baile flamenco","Actuación de baile en nuestro escenario",null],
- ["🎧","DJ","Música para bailar hasta el final de la fiesta",null],
- ["🎉","Animación y karaoke","Pantalla grande, micrófono y alguien que anime",null]];
+ ["Por Gusto · Grupo musical","Sevillanas, rumbas, canciones, fiestas y celebraciones. Dos voces con guitarra y acompañamiento musical · 3 pases de 30 minutos",600,"porgusto.jpg"],
+ ["Grupo de cante","Cante flamenco en directo · 3 pases de 30 minutos",200,"https://images.unsplash.com/photo-1595422656857-ced3a4a0ce25?w=520&h=300&fit=crop&crop=entropy&fm=jpg&q=60"],
+ ["Guitarra flamenca","Toque en directo para ambientar tu celebración",null,"https://images.unsplash.com/photo-1567771736315-133752f63a69?w=520&h=300&fit=crop&crop=entropy&fm=jpg&q=60"],
+ ["Dúo flamenco","Cante y guitarra, la pareja de siempre",null,"https://images.unsplash.com/photo-1545224144-b38cd309ef69?w=520&h=300&fit=crop&crop=entropy&fm=jpg&q=60"],
+ ["Grupo flamenco","Cante, guitarra, cajón y palmas",null,"https://images.unsplash.com/photo-1722461079337-1775b8f61137?w=520&h=300&fit=crop&crop=entropy&fm=jpg&q=60"],
+ ["Baile flamenco","Actuación de baile en nuestro escenario",null,"https://images.unsplash.com/photo-1603187405780-3becb5aee688?w=520&h=300&fit=crop&crop=entropy&fm=jpg&q=60"],
+ ["DJ","Música para bailar hasta el final de la fiesta",null,"https://images.unsplash.com/photo-1594623930572-300a3011d9ae?w=520&h=300&fit=crop&crop=entropy&fm=jpg&q=60"],
+ ["Animación y karaoke","Pantalla grande, micrófono y alguien que anime",null,"https://images.unsplash.com/photo-1738156674456-97cdf7793bb7?w=520&h=300&fit=crop&crop=entropy&fm=jpg&q=60"]];
 const eur=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
-$('artGrid').innerHTML=ARTISTAS.map(([i,t,d,p,img],k)=>`<article class="art${img?' feat':''}"><div class="aph">${img?`<img src="${U(img)}" alt="${t}" loading="lazy">`:`<span aria-hidden="true">${i}</span><small>Foto próximamente</small>`}</div><div class="abody"><h3>${t}</h3><p>${d}</p><div class="pr">${p!==null?(img?'':'Desde ')+p+' €':'Precio a consultar'}</div><div class="aacts"><button type="button" class="btn red" data-art="${k}">Añadir al presupuesto</button><a class="btn wab" href="https://wa.me/34611458780?text=${encodeURIComponent('Hola, quisiera consultar disponibilidad y precio de '+t.toLowerCase()+' para una celebración en la Peña Flamenca La Sevillana.')}" target="_blank" rel="noopener">Consultar</a></div></div></article>`).join('');
+$('artGrid').innerHTML=ARTISTAS.map(([t,d,p,img])=>`<article class="art"><div class="aph${/porgusto/.test(img)?' pg':''}"><img src="${/^https/.test(img)?img:U(img)}" alt="${t}" loading="lazy"></div><div class="abody"><h3>${t}</h3><p>${d}</p><div class="pr">${p!==null?p+' €':'Precio a consultar'}</div><div class="aacts"><a class="btn red" href="reservar.html?arte=${encodeURIComponent(t)}">Reservar</a><a class="btn wab" href="https://wa.me/34611458780?text=${encodeURIComponent('Hola, quisiera consultar disponibilidad y precio de '+t.toLowerCase()+' para una celebración en la Peña Flamenca La Sevillana.')}" target="_blank" rel="noopener">Consultar</a></div></div></article>`).join('');
 
-/* ====== CONFIGURADOR DE MENÚ (la carta se copia de la página de reservas al publicar) ====== */
-{
-/*CARTA-INI*/
-const CARTA=[
- ["Aliños y platos fríos",[
-  ["Ensaladilla",2.5,2.5],["Patatas ali-oli",2.5,2.5],["Patatas aliñadas",2.5,2.5],["Ensaladilla de cangrejo",2.5,null],["Salpicón de marisco",2.5,2.5],
-  ["Gazpacho",1.5,null],["Salmorejo",1.5,null],["Pirriñaca",2.5,null],["Ensalada de pasta",2.5,2.5],["Pimentada",2.5,2.5]]],
- ["Tortillas y empanadas",[
-  ["Tortilla de patatas",2,2],["Tortilla con cebolla o pimiento",2,2],["Tortilla con cebolla y pimiento",2,2],["Empanada de pisto con atún",2.5,null],
-  ["Empanada serranito",2.5,null],["Empanada de york y queso",2.5,null],["Empanadillas argentinas",3.75,null,"Pollo, carne o carne picante"]]],
- ["Guisos y platos calientes",[
-  ["Espinacas con garbanzos",3.5,null],["Carne con tomate",3.5,3.5],["Sangre encebollada",3.5,3.5],["Albóndigas de choco y gambas",3.5,null],["Atún encebollado",3.5,3.5],
-  ["Merluza a la roteña",3.5,3.5],["Carrillada ibérica",4,4],["Pisto de verduras",3.5,3.5],["Lomo al whisky",3.5,3.5],["Albóndigas caseras",3.5,null],
-  ["Pollo al ajillo",3.5,null],["Salchichas al vino",3.5,null],["Pollo asado",4,4],["Filetes de pollo empanado",3.5,null],["Lágrimas de pollo empanado",3.5,null]]],
- ["Para picar",[
-  ["Plato de chacina ibérica con queso",2,null],["Plato de croquetas variadas caseras",2,null],["Plato de langostinos",2,null],["Montadito de filete",2,null,"Precio por unidad",true]]]
-];
-const TICKET={pack:100,minimo:300,fianza:100};
-const SUGERIDO=["Ensaladilla","Tortilla de patatas","Carrillada ibérica","Plato de chacina ibérica con queso","Salmorejo","Plato de croquetas variadas caseras","Patatas aliñadas","Pollo al ajillo","Empanada serranito","Lomo al whisky","Salpicón de marisco","Albóndigas caseras","Plato de langostinos","Pimentada","Merluza a la roteña","Pisto de verduras","Pollo asado","Ensalada de pasta","Atún encebollado","Carne con tomate","Gazpacho","Patatas ali-oli","Tortilla con cebolla y pimiento","Empanada de pisto con atún","Sangre encebollada"];
-const BEBIDAS=[["Lata de refresco","1,50 €"],["Lata de bebida energética","2,00 €"],["Botellín de cerveza","1,00 €"],["Zumo","1,50 €"],["Batido","1,50 €"],["Copa de vino","2,00 €"],["Agua","1,00 €"],["Agua con gas","1,50 €"],["Cubata","5,00 €"],["Cubata etiqueta negra","6,00 €"],["Cubata con bebida energética","+1,00 €"]];
-/*CARTA-FIN*/
-let k=0;const it=[];CARTA.forEach(([cat,list])=>list.forEach(([nom,p,sg,nota,unit])=>it.push({id:'c'+(k++),cat,nom,p,sg,unit})));
-const sel=new Set();
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const pers=()=>Math.max(4,Math.min(300,Math.floor(+$('cPers').value||4)));
-function pintar(){
- const o=$('cSG').checked,q=norm($('cBus').value.trim());
- const vis=it.filter(i=>(!o||i.sg!==null)&&norm(i.nom).includes(q));
- const cats=[...new Set(vis.map(i=>i.cat))];
- $('cCarta').innerHTML=cats.length?cats.map(c=>`<div class="ccat"><h4>${c}</h4>${vis.filter(i=>i.cat===c).map(i=>`<label class="cd" for="${i.id}"><input type="checkbox" id="${i.id}" data-id="${i.id}"${sel.has(i.id)?' checked':''}><span>${i.nom}<small class="${i.sg!==null?'sg':''}">${i.sg!==null?'Con opción sin gluten':'Sin versión sin gluten'}${i.unit?' · 1 por invitado':''}</small></span><b>${eur(i.p)}<small>${i.unit?'/ unidad':'/ persona'}</small></b></label>`).join('')}</div>`).join(''):'<p class="cnote">No hay platos con ese nombre.</p>';
-}
-const cbud=()=>{const n=parseFloat(String($('cBud').value).replace(',','.').replace(/[^0-9.]/g,''));return isFinite(n)&&n>0?Math.min(n,500):0};
-const B=[10,15,20,25,30];
-const chips=()=>{$('cChips').innerHTML=B.map(b=>`<button type="button" data-cb="${b}" aria-pressed="${b===cbud()}">${b} €</button>`).join('')};
-$('cBebidas').textContent=BEBIDAS.map(([n,p])=>n+' '+p).join(' · ');
-$('cArt').innerHTML='<option value="">Sin actuación</option>'+ARTISTAS.map(([i,t,d,p,img],k)=>`<option value="${k}">${t}${p!==null?' · '+(img?'':'desde ')+p+' €':' · a consultar'}</option>`).join('');
-let resumen='';
-function ccalc(){
- const n=pers(),bud=Math.max(0,cbud()||0),dr=Math.max(0,+$('cDrink').value||0)*n;
- const ch=it.filter(i=>sel.has(i.id));
- const food=ch.reduce((s,i)=>s+i.p*n,0),pp=food/n;
- const a=$('cArt').value===''?null:ARTISTAS[+$('cArt').value],show=a&&a[3]!==null?a[3]:0;
- const tk=Math.max(TICKET.minimo,Math.ceil((food+dr-1e-8)/TICKET.pack)*TICKET.pack);
- const tot=tk+TICKET.fianza+show;
- $('cPP').textContent=eur(pp);$('cMpp').textContent=eur(pp);$('cMtot').textContent=eur(tot);$('cFood').textContent=eur(food);$('cDr').textContent=eur(dr);$('cTk').textContent=tk+' €';
- $('cShow').textContent=a?(a[3]!==null?(a[4]?'':'desde ')+a[3]+' €':'a consultar'):'No';
- $('cTot').textContent=eur(tot)+(a&&a[3]===null?' + actuación':'');
- $('cArtN').textContent=a?(a[3]!==null?'Precio de partida, la peña te confirma el precio final.':'El precio de esta modalidad se consulta con la peña.'):'Elige una modalidad si quieres música o animación.';
- const over=pp>bud+0.005,m=$('cMsg');m.className='st'+(over?' over':'');
- m.textContent=!ch.length?'Marca platos o pulsa «Propónme un menú».':over?`Te pasas ${eur(pp-bud)} por persona de tu presupuesto.`:`Te quedan ${eur(bud-pp)} por persona de tu presupuesto.`;
- $('cSel').innerHTML=ch.map(i=>`<div class="ln"><span>${i.nom}</span><b>${eur(i.p*n)}</b></div>`).join('');
- $('cLeft').textContent=ch.length&&tk>food+dr?`Con ${tk} € en tickets te quedan ${eur(tk-food-dr)} para la barra el día del evento.`:'';
- const cel=Math.min(n,Math.max(0,+$('cCel').value||0));
- resumen=['🍽️ Presupuesto orientativo · Peña Flamenca La Sevillana','👥 '+n+' invitados'+(cel?' · '+cel+' sin gluten':'')+' · presupuesto '+bud+' €/persona',...(ch.length?ch.map(i=>'• '+i.nom+': '+eur(i.p*n)):['• Platos por elegir']),'Comida: '+eur(pp)+' por persona, '+eur(food)+' en total',dr?'Bebida estimada: '+eur(dr):null,'🎟️ Tickets: '+tk+' € · Fianza: 100 € (se devuelve)',a?'🎤 '+a[1]+': '+$('cShow').textContent:null,'Desembolso estimado: '+$('cTot').textContent,'',WEB].filter(x=>x!==null).join('\n');
- $('cWa').href='https://wa.me/?text='+encodeURIComponent(resumen);
- try{localStorage.setItem('lsMenu',JSON.stringify({pers:n,bud,platos:ch.map(i=>i.nom),cante:!!(a&&a[1]==='Grupo de cante'),arte:a?a[1]:'',sg:$('cSG').checked,cel}))}catch(e){}
-}
-$('cCarta').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?sel.add(id):sel.delete(id);ccalc()});
-$('cChips').onclick=e=>{const b=e.target.closest('[data-cb]');if(b){$('cBud').value=b.dataset.cb;chips();ccalc()}};
-$('cBud').addEventListener('input',()=>{chips();ccalc()});
-document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{$('cPers').value=Math.max(4,Math.min(300,pers()+ +b.dataset.cp));ccalc()});
-['cPers','cDrink','cCel','cArt'].forEach(id=>$(id).addEventListener('input',ccalc));
-$('cPers').addEventListener('change',()=>{$('cPers').value=pers();ccalc()});
-$('cSG').addEventListener('change',()=>{if($('cSG').checked)it.forEach(i=>{if(i.sg===null)sel.delete(i.id)});pintar();ccalc()});
-$('cBus').addEventListener('input',pintar);
-$('cClr').onclick=()=>{sel.clear();pintar();ccalc()};
-$('cSug').onclick=()=>{const o=$('cSG').checked;let left=cbud()||0;sel.clear();for(const nom of SUGERIDO){const x=it.find(i=>i.nom===nom);if(!x||x.unit||(o&&x.sg===null))continue;if(x.p<=left+0.001){sel.add(x.id);left-=x.p}}$('cBus').value='';pintar();ccalc();$('cStat').textContent='Menú propuesto, puedes cambiar los platos a tu gusto.'};
-$('cCopy').onclick=async()=>{ccalc();let ok=false;try{await navigator.clipboard.writeText(resumen);ok=true}catch(e){const a=document.createElement('textarea');a.value=resumen;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}$('cStat').textContent=ok?'Presupuesto copiado.':'No se pudo copiar, usa el botón de WhatsApp.'};
-chips();pintar();ccalc();
-const abrirConf=()=>{$('confBox').open=true;setTimeout(()=>$('configurador').scrollIntoView({behavior:'smooth',block:'start'}),60)};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href="#configurador"]');if(a){e.preventDefault();abrirConf()}
- const b=e.target.closest('[data-art]');if(b){$('cArt').value=b.dataset.art;ccalc();abrirConf();$('cStat').textContent=ARTISTAS[+b.dataset.art][1]+' añadido a tu presupuesto.'}});
-if(location.hash==='#configurador')abrirConf();
-}
+
 
 const FAQ=[
  ["¿Es obligatorio tener un padrino?","Sí, para hacerte socio necesitas un padrino que ya sea socio de la peña, e indicar su nombre y su número de socio en la ficha. Si aún no conoces a ningún socio, ven a vernos de viernes a domingo o llama a José María al <a href=\"tel:+34680643055\">680 64 30 55</a>."],
- ["¿Puedo preparar un presupuesto si no soy socio?","Sí, el configurador de menú es libre, sin fecha y sin datos. Para reservar la celebración sí hay que ser socio."],
+ ["¿Puedo preparar un presupuesto si no soy socio?","Sí. En la página de reservas puedes ver la carta con fotos y precios y calcular cuánto te sale, sin compromiso. Para confirmar la celebración sí hay que ser socio."],
  ["¿Puedo consultar artistas sin reservar?","Sí, en «Artistas y espectáculos» pulsa «Consultar» y nos escribes por WhatsApp para preguntar disponibilidad y precio."],
  ["¿Puedo visitar la peña antes de hacerme socio?","Claro. Si aún no eres socio y quieres conocer nuestras instalaciones, llama a José María, Presidente de la Peña, al <a href=\"tel:+34680643055\">680 64 30 55</a> y te organiza la visita a la peña, en calle Ámsterdam 25 (Los Bermejales). Así también puedes conocer a nuestra gente y encontrar un socio que te apadrine. Abrimos de viernes a domingo. También puedes escribirnos por <a href=\"https://wa.me/34611458780\" target=\"_blank\" rel=\"noopener\">WhatsApp al 611 45 87 80</a>."],
  ["¿Cómo se vería mi carnet de socio?","Así es el carnet de La Sevillana. Cuando te hagas socio, lo recoges en la peña con tu nombre, tu DNI y tu número de socio.<img class=\"faqimg\" src=\"carnet.jpg\" alt=\"Carnet de socio de la Peña Flamenca La Sevillana, sin datos\" width=\"1600\" height=\"1022\" loading=\"lazy\">"],
