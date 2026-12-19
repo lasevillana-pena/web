@@ -734,7 +734,7 @@ const meses=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','
 const dias=['DOMINGO','LUNES','MARTES','MIÉRCOLES','JUEVES','VIERNES','SÁBADO'];
 const proximos=EVENTOS.filter(e=>e.fecha>=iso(today)).sort((a,b)=>a.fecha<b.fecha?-1:1);
 const gcal=e=>{const d=e.fecha.replace(/-/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.titulo+' · Peña Flamenca La Sevillana')+'&dates='+d+'T'+e.ini+'/'+d+'T'+e.fin+'&ctz=Europe%2FMadrid&location='+encodeURIComponent('Calle Ámsterdam 25, 41012 Sevilla')+'&details='+encodeURIComponent(e.horario.map(h=>h[0]+' · '+h[1]).join('\n'))};
-const WEB='https://script.google.com/macros/s/AKfycbzSOX_4Z1Hvywev0RnFKFqvtX31qpsRmoXv6baeeqyaAhsgJKMU2e4RW2IRFfudo-R0/exec';
+const WEB='www.peñaflamencalasevillana.es';
 const wshare=e=>{const [y,m,d]=e.fecha.split('-').map(Number);const f=new Date(y,m-1,d).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});return 'https://wa.me/?text='+encodeURIComponent('💃 '+e.titulo+' en la Peña Flamenca La Sevillana\n📅 '+f+'\n'+e.horario.map(h=>'⏰ '+h[0]+' '+h[1]+(h[2]?' (gratis para socios)':'')).join('\n')+'\n📍 C/ Ámsterdam 25, Los Bermejales, Sevilla\n\nMás información y hazte socio: '+WEB)};
 const dparts=e=>{const [y,m,d]=e.fecha.split('-').map(Number);const dt=new Date(y,m-1,d);return {mes:meses[m-1],dia:d,sem:dias[dt.getDay()]}};
 if(proximos.length){

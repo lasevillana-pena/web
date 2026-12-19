@@ -458,7 +458,7 @@ async function dibujarTarjeta(d,sinLogo){
  y+=44;x.fillStyle='#6d5149';x.font='italic 400 28px Lato, sans-serif';for(const e of extras){x.fillText(e,W/2,y);y+=40}
  x.fillStyle=G;x.beginPath();x.roundRect(110,pie,W-220,120,18);x.fill();
  x.fillStyle='#f1d18a';x.font='italic 800 36px "Playfair Display", serif';x.fillText('¡Os esperamos para celebrarlo a lo grande!',W/2,pie+52);
- x.fillStyle='#fbe9d6';x.font='400 23px Lato, sans-serif';x.fillText('C/ Ámsterdam 25 · Los Bermejales · Sevilla · peñaflamencalasevillana.es',W/2,pie+92);
+ x.fillStyle='#fbe9d6';x.font='400 23px Lato, sans-serif';x.fillText('C/ Ámsterdam 25 · Los Bermejales · Sevilla · www.peñaflamencalasevillana.es',W/2,pie+92);
  let url;try{url=c.toDataURL('image/png')}catch(e){if(!sinLogo)return dibujarTarjeta(d,true);return}$('cartaImg').src=url;$('cartaDl').href=url;
  window.__cartaBlob=await new Promise(r=>c.toBlob(r,'image/png'));
 }
@@ -505,7 +505,7 @@ form.addEventListener('submit',async e=>{
   const tipo=v('tipo')||'Celebración',hom=v('homenaje'),titulo=hom?tipo+' de '+hom:tipo;
   const cante=$('cante').checked,pg=$('porgusto').checked;
   const extras=[celi?'Opción sin gluten para '+celi+(celi===1?' invitado':' invitados'):null,pg?'Con la actuación de Por Gusto, grupo musical':null,cante?'Con cante flamenco en directo':null].filter(Boolean);
-  const txt=['💃 *'+titulo+'*','📅 '+dia+' · '+v('hora')+' h','📍 Peña Flamenca La Sevillana, C/ Ámsterdam 25, Los Bermejales (Sevilla)','','🍽️ *Menú*',...(platos.length?platos.map(p=>'• '+p):['• Por concretar']),...extras.map(x=>'✨ '+x),'','¡Os esperamos para celebrarlo a lo grande!'].join('\n');
+  const txt=['💃 *'+titulo+'*','📅 '+dia+' · '+v('hora')+' h','📍 Peña Flamenca La Sevillana, C/ Ámsterdam 25, Los Bermejales (Sevilla)','','🍽️ *Menú*',...(platos.length?platos.map(p=>'• '+p):['• Por concretar']),...extras.map(x=>'✨ '+x),'','¡Os esperamos para celebrarlo a lo grande!','www.peñaflamencalasevillana.es'].join('\n');
   window.__cartaTxt=txt;$('cartaW').hidden=false;$('cartaNota').textContent='';
   dibujarTarjeta({tipo,hom,nombre:v('nombre'),dia:dia.charAt(0).toUpperCase()+dia.slice(1)+' · '+v('hora')+' h · '+pers+' invitados',platos:platos.length?platos:['Menú por concretar con la peña'],extras});
   $('doneP').textContent+=' Aquí tienes tu tarjeta personalizada con el menú para compartirla con tus invitados.'}
