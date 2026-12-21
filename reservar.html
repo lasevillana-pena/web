@@ -13,6 +13,9 @@
 <meta property="og:locale" content="es_ES">
 <meta name="theme-color" content="#6a080b">
 <link rel="icon" href="logo-s.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="La Sevillana">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Great+Vibes&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -267,6 +270,7 @@ textarea{min-height:90px;resize:vertical}
     <div class="full"><label class="ok"><input type="checkbox" id="priv"><span>He leído la <a href="index.html#privacidad">información de privacidad</a> y acepto que la peña use mis datos para gestionar esta reserva. <i>*</i></span></label><div class="msg"></div></div>
   </div>
   <input type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+  <button class="btn ghost submit" id="printBtn" type="button">Imprimir o guardar en PDF mi presupuesto</button>
   <button class="btn red submit" id="sendBtn" type="submit">Enviar solicitud de reserva</button>
   <div class="sendErr" id="resErr" role="alert"></div>
   <p class="note">La reserva no es definitiva hasta que la peña la confirme. No se paga nada por internet.</p>
@@ -359,7 +363,7 @@ async function comprobarFecha(){
  }catch(e){desbloquear('info','No hemos podido consultar el calendario ahora. Puedes seguir, confirmaremos la fecha al revisar tu solicitud.')}
  $('checkBtn').disabled=false;
 }
-$('checkBtn').onclick=comprobarFecha;$('fecha').addEventListener('change',comprobarFecha);
+window.__R={calc:()=>calc(),selected:()=>selected(),showSel:()=>showSel()};$('checkBtn').onclick=comprobarFecha;$('fecha').addEventListener('change',comprobarFecha);
 $('bar').style.display='none';
 $('pers').addEventListener('change',e=>{if((+e.target.value||0)<4){e.target.value=4;calc()}});
 
@@ -515,7 +519,7 @@ form.addEventListener('submit',async e=>{
   window.__cartaTxt=txt;$('cartaW').hidden=false;$('cartaNota').textContent='';
   dibujarTarjeta({tipo,hom,nombre:v('nombre'),dia:dia.charAt(0).toUpperCase()+dia.slice(1)+' · '+v('hora')+' h · '+pers+' invitados',platos:platos.length?platos:['Menú por concretar con la peña'],extras});
   $('doneP').textContent+=' Aquí tienes tu tarjeta personalizada con el menú para compartirla con tus invitados.'}
-$('sum').textContent=sum;form.style.display='none';$('bar').style.display='none';$('done').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
+$('sum').textContent=sum;try{localStorage.removeItem('lsPresu')}catch(e){}form.style.display='none';$('bar').style.display='none';$('done').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
 });
 $('cartaShare').onclick=compartirTarjeta;
 $('again').onclick=()=>{$('cartaW').hidden=true;form.reset();$('presu').value=20;syncChips();document.querySelectorAll('.units').forEach(u=>u.hidden=true);$('done').style.display='none';form.style.display='';$('resto').hidden=true;$('bar').style.display='none';$('disp').className='disp';$('disp').textContent='';window.scrollTo({top:0})};
@@ -562,6 +566,62 @@ form.addEventListener('change',e=>{if(e.target.closest('.err'))setErr(e.target,'
  document.getElementById('popSi').onclick=()=>{try{sessionStorage.setItem('esSocio','1')}catch(e){}hide()};
  document.getElementById('popBack').onclick=()=>{try{sessionStorage.setItem('esSocio','1')}catch(e){}hide()};
  document.querySelectorAll('[data-nosocio]').forEach(b=>b.addEventListener('click',()=>show('no')));
+})();
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+<div id="printBox" aria-hidden="true"></div>
+<style>
+.draftBn{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:#fff4d6;border:2px solid #e0b84f;border-radius:16px;padding:14px 16px;margin:0 0 18px;font-weight:700;color:#5a3d00}
+.draftBn .bx{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.draftBn button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--red);background:var(--red);color:#fff;font:900 15px Lato,sans-serif;cursor:pointer}
+.draftBn button.no{background:transparent;color:var(--red)}
+#printBox{display:none}
+@media print{
+ body.pp>*:not(#printBox){display:none!important}
+ body.pp #printBox,body.pp #printBox *{visibility:visible!important}
+ body.pp #printBox{display:block!important;font:13pt/1.5 Lato,Arial,sans-serif;color:#000;padding:0 6mm}
+ #printBox h1{font:800 22pt "Playfair Display",Georgia,serif;color:#7a0c10;margin:0 0 2mm}
+ #printBox .sub{color:#444;margin:0 0 6mm}
+ #printBox table{width:100%;border-collapse:collapse;margin:3mm 0}
+ #printBox td,#printBox th{border-bottom:1px solid #ccc;padding:2mm 1mm;text-align:left}
+ #printBox td:last-child,#printBox th:last-child{text-align:right}
+ #printBox .tot td{font-weight:900;border-top:2px solid #7a0c10;border-bottom:0}
+ #printBox .pie{margin-top:8mm;font-size:10.5pt;color:#555}
+ @page{margin:14mm}
+}
+</style>
+<script>
+/* ====== GUARDAR / RECUPERAR / IMPRIMIR EL PRESUPUESTO ====== */
+(()=>{const KEY='lsPresu',$$=id=>document.getElementById(id);const form=document.querySelector('form')||document.body;
+ const campos=()=>[...document.querySelectorAll('input,select,textarea')].filter(e=>e.id&&!['web','priv','cond','fecha'].includes(e.id)&&e.type!=='file');
+ const guardar=()=>{try{const d={t:Date.now(),fecha:$$('fecha')?$$('fecha').value:'',v:{}};campos().forEach(e=>{d.v[e.id]=(e.type==='checkbox'||e.type==='radio')?e.checked:e.value});
+  if(Object.entries(d.v).some(([k,x])=>x===true&&/^d\d+$/.test(k))||d.fecha)localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+ let tm;document.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(guardar,600)});document.addEventListener('change',()=>{clearTimeout(tm);tm=setTimeout(guardar,300)});
+ let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+ const q=new URLSearchParams(location.search);
+ if(d&&d.v&&!q.get('arte')&&Date.now()-d.t<1000*3600*24*60){
+  const cuando=new Date(d.t).toLocaleDateString('es-ES',{day:'numeric',month:'long'});const bn=document.createElement('div');bn.className='draftBn';
+  bn.innerHTML=`<span>Tienes un presupuesto guardado en este móvil del ${cuando}.</span><span class="bx"><button type="button" id="dRec">Recuperarlo</button><button type="button" class="no" id="dNo">Empezar de cero</button></span>`;
+  const anc=$$('paso0')||document.querySelector('main')||document.body;anc.parentNode.insertBefore(bn,anc);
+  $$('dNo').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}bn.remove()};
+  $$('dRec').onclick=async()=>{bn.querySelector('span').textContent='Recuperando tu presupuesto…';
+   if(d.fecha&&$$('fecha')){$$('fecha').value=d.fecha;$$('checkBtn').click();for(let i=0;i<60&&$$('resto').hidden&&!/no/.test($$('disp').className);i++)await new Promise(r=>setTimeout(r,250))}
+   for(const [id,val] of Object.entries(d.v)){const e=$$(id);if(!e)continue;if(e.type==='checkbox'||e.type==='radio'){if(e.checked!==val){e.checked=val;e.dispatchEvent(new Event('change',{bubbles:true}))}}else{e.value=val}}
+   for(const [id,val] of Object.entries(d.v)){const e=$$(id);if(e&&id.endsWith('u')&&typeof val==='string')e.value=val}
+   try{__R.calc()}catch(e){}bn.remove()}}
+ const eurf=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €',escp=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ $$('printBtn').addEventListener('click',()=>{const c=__R.calc(),sel=__R.selected(),val=id=>($$(id)?$$(id).value:'').trim();
+  let fechaTxt='Fecha por elegir';if(val('fecha')){const [y,m,dd]=val('fecha').split('-').map(Number);fechaTxt=new Date(y,m-1,dd).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+  const filas=sel.map(i=>{const u=i.unit?Math.max(1,+$$(i.id+'u').value||1):c.pers;const imp=i.p*u;return `<tr><td>${escp(i.nom)}</td><td>${i.unit?u+' uds.':c.pers+' pers.'} × ${eurf(i.p)}</td><td>${eurf(imp)}</td></tr>`}).join('');
+  const sh=__R.showSel();
+  $$('printBox').innerHTML=`<h1>Presupuesto · Peña Flamenca La Sevillana</h1><p class="sub">${escp(val('tipo')||'Celebración')}${val('homenaje')?' de '+escp(val('homenaje')):''} · ${fechaTxt}${val('hora')?', '+escp(val('hora'))+' h':''} · ${c.pers} personas · presupuesto ${eurf(c.budget)} por persona</p>
+   <table><thead><tr><th>Plato</th><th>Cantidad</th><th>Importe</th></tr></thead><tbody>${filas||'<tr><td colspan="3">Menú por concretar con la peña</td></tr>'}
+   ${sh?`<tr><td>Actuación: ${escp(sh.n)}</td><td>${sh.p===200?'desde ':''}</td><td>${eurf(sh.p)}</td></tr>`:''}
+   <tr class="tot"><td>Comida por persona</td><td></td><td>${eurf(c.pp)}</td></tr><tr class="tot"><td>Total ${sh?'(comida + actuación)':'comida'} para el grupo</td><td></td><td>${eurf(c.total+(sh?sh.p:0))}</td></tr></tbody></table>
+   <p class="pie">Presupuesto orientativo, sin compromiso. La reserva no es definitiva hasta que la peña la confirme. Las bebidas se piden aparte en la barra.<br>Peña Flamenca La Sevillana · C/ Ámsterdam 25, Los Bermejales (Sevilla) · WhatsApp 611 45 87 80 · www.peñaflamencalasevillana.es</p>`;
+  document.body.classList.add('pp');window.print();setTimeout(()=>document.body.classList.remove('pp'),1500)});
+ addEventListener('afterprint',()=>document.body.classList.remove('pp'));
 })();
 </script>
 </body>

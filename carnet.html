@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi carnet de socio · Peña Flamenca La Sevillana</title>
+<meta name="description" content="Carnet digital de socio de la Peña Flamenca La Sevillana: llévalo en el móvil con tu número de socio y código QR.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6a080b">
+<link rel="icon" href="logo-s.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Great+Vibes&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{color-scheme:light;--red:#7a0c10;--red2:#5c070a;--cream:#fbf3e2;--paper:#fffaf0;--gold:#c79a3e;--gold2:#ecca7f;--ink:#23110e;--mute:#4f3630;--line:#e3cfa6}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Lato,system-ui,sans-serif}
+h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0}
+header{background:var(--red2);border-bottom:1px solid #8a3a22;padding:10px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;color:#f3d48a;text-decoration:none;font:400 30px "Great Vibes",cursive}
+.brand img{width:42px;height:42px;border-radius:50%;border:2px solid var(--gold)}
+.back{color:#fff7ea;font-weight:900;text-decoration:none;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:32px max(5vw,16px) 60px}
+h1{color:var(--red);font-size:clamp(30px,6vw,40px)}
+.lead{color:var(--mute);margin:10px 0 22px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(60,20,10,.08)}
+label{display:block;font-weight:900;margin:0 0 6px}
+input{width:100%;min-height:54px;border:2px solid var(--line);border-radius:14px;padding:0 16px;font:700 19px Lato,sans-serif;background:#fff;color:var(--ink)}
+input:focus{outline:3px solid var(--gold2);border-color:var(--gold)}
+.f{margin-bottom:16px}.help{font-size:14px;color:var(--mute);margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:#2a1406;font:900 17px Lato,sans-serif;text-decoration:none;cursor:pointer;width:100%}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn.ghost{background:transparent;color:var(--red);border-color:var(--red)}
+.btn.wab{background:#25D366;border-color:#25D366;color:#fff}
+.acts{display:grid;gap:10px;margin-top:16px}
+.msg{margin-top:14px;font-weight:700;color:#9b1c13;min-height:1.2em}
+#cardImg{width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px rgba(60,20,10,.28);display:block}
+.nota{font-size:14px;color:var(--mute);margin-top:12px;text-align:center}
+.ver{text-align:center;padding:30px 22px;border-radius:22px;color:#fff}
+.ver.ok{background:#1c6b3a}.ver.no{background:#8f1d16}
+.ver .big{font:800 30px "Playfair Display",serif;margin:8px 0}
+.ver svg{width:64px;height:64px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="logo-s.jpg" alt="">La Sevillana</a>
+  <a class="back" href="index.html">← Inicio</a>
+</header>
+<main>
+
+<section id="verificar" hidden>
+  <h1>Comprobación de carnet</h1>
+  <p class="lead">Resultado de escanear el código QR de un carnet de socio.</p>
+  <div id="verRes" class="ver"><div class="big">Comprobando…</div></div>
+  <div class="acts"><a class="btn ghost" href="carnet.html">Ver mi propio carnet</a></div>
+</section>
+
+<section id="pedir">
+  <h1>Mi carnet de socio</h1>
+  <p class="lead">Lleva tu carnet de la peña siempre en el móvil. Escribe tu número de socio y el móvil que nos diste al apuntarte.</p>
+  <form class="box" id="fCarnet" novalidate>
+    <div class="f"><label for="cNum">Número de socio</label><input id="cNum" inputmode="numeric" autocomplete="off" placeholder="Ej.: 125" maxlength="5"><div class="help">Viene en tu carnet de papel.</div></div>
+    <div class="f"><label for="cMov">Tu móvil</label><input id="cMov" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej.: 600 12 34 56"></div>
+    <button class="btn red" type="submit" id="cBtn">Ver mi carnet</button>
+    <div class="msg" id="cMsg" role="alert"></div>
+    <p class="help" id="cAyuda" hidden>¿No te aparece? Puede que tu móvil no esté en nuestra ficha. Escríbenos y lo arreglamos, o <a href="index.html#actualizar">actualiza tus datos</a>.</p>
+    <a class="btn wab" id="cWa" href="https://wa.me/34611458780?text=Hola%2C%20quisiera%20mi%20carnet%20digital%20de%20socio.%20Mi%20n%C3%BAmero%20de%20socio%20es%3A%20" target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a>
+  </form>
+</section>
+
+<section id="ver" hidden>
+  <h1>Tu carnet</h1>
+  <p class="lead">Enséñalo en la puerta de la peña o cuando te lo pidan. El código QR sirve para comprobar que es auténtico.</p>
+  <img id="cardImg" alt="Carnet de socio de la Peña Flamenca La Sevillana">
+  <div class="acts">
+    <button class="btn red" type="button" id="cDl">Descargar carnet</button>
+    <button class="btn ghost" type="button" id="cOtro">Ver otro carnet</button>
+  </div>
+  <p class="nota">Consejo: descárgalo y guárdalo en tus fotos para tenerlo a mano sin internet. Para tenerlo siempre a un toque, añade esta web a tu pantalla de inicio.</p>
+</section>
+<div id="qrTmp" hidden></div>
+</main>
+<script>
+const CONFIG={scriptUrl:"https://script.google.com/macros/s/AKfycbzSOX_4Z1Hvywev0RnFKFqvtX31qpsRmoXv6baeeqyaAhsgJKMU2e4RW2IRFfudo-R0/exec"};
+const WEB='https://www.xn--peaflamencalasevillana-lec.es/';
+const $=id=>document.getElementById(id);
+async function post(p){
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),25000);
+  try{const r=await fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),signal:ctl.signal});return await r.json()}
+  catch(e){return null}finally{clearTimeout(tm)}
+}
+function cargarImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+function qrCanvas(texto,tam){
+  const box=$('qrTmp');box.innerHTML='';
+  if(typeof QRCode==='undefined')return null;
+  new QRCode(box,{text:texto,width:tam,height:tam,colorDark:'#23110e',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  return box.querySelector('canvas');
+}
+function rr(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+async function dibujar(c){
+  try{await document.fonts.ready}catch(e){}
+  const W=1012,H=638,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#8a1014');g.addColorStop(1,'#4e0507');
+  rr(x,0,0,W,H,36);x.fillStyle=g;x.fill();
+  x.save();rr(x,0,0,W,H,36);x.clip();x.globalAlpha=.07;x.fillStyle='#f3d48a';
+  for(let i=-H;i<W;i+=46){x.beginPath();x.moveTo(i,H);x.lineTo(i+H,0);x.lineTo(i+H+14,0);x.lineTo(i+14,H);x.fill()}x.restore();
+  x.strokeStyle='#c79a3e';x.lineWidth=4;rr(x,18,18,W-36,H-36,26);x.stroke();
+  const logo=await cargarImg('logo.jpg');
+  if(logo){x.save();x.beginPath();x.arc(104,104,58,0,Math.PI*2);x.clip();x.drawImage(logo,46,46,116,116);x.restore();x.strokeStyle='#c79a3e';x.lineWidth=4;x.beginPath();x.arc(104,104,58,0,Math.PI*2);x.stroke()}
+  x.fillStyle='#ecca7f';x.font='700 20px Lato, sans-serif';x.fillText('P E Ñ A   F L A M E N C A',186,84);
+  x.fillStyle='#fff7ea';x.font='64px "Great Vibes", cursive';x.fillText('La Sevillana',182,146);
+  x.fillStyle='#ecca7f';x.font='900 18px Lato, sans-serif';x.fillText('CARNET DE SOCIO',W-262,84);
+  x.fillStyle='#fff7ea';x.font='800 66px "Playfair Display", serif';x.textAlign='right';x.fillText('Nº '+c.socio,W-56,150);x.textAlign='left';
+  const nom=(c.nombre+' '+c.apellidos).trim();let fs=52;x.font='800 '+fs+'px "Playfair Display", serif';
+  while(x.measureText(nom).width>560&&fs>30){fs-=2;x.font='800 '+fs+'px "Playfair Display", serif'}
+  x.fillStyle='#fff7ea';x.fillText(nom,56,286);
+  const fila=(et,val,y)=>{x.fillStyle='#ecca7f';x.font='900 17px Lato, sans-serif';x.fillText(et.toUpperCase(),56,y);x.fillStyle='#fff7ea';x.font='700 28px Lato, sans-serif';x.fillText(val,56,y+36)};
+  fila('Socio desde',c.alta||'—',350);fila('Renovación',c.renovacion||'—',446);
+  const al=c.cuota==='Al día';rr(x,56,500,al?232:330,56,28);x.fillStyle=al?'#1c6b3a':'#b5651d';x.fill();
+  x.fillStyle='#fff';x.font='900 22px Lato, sans-serif';x.fillText(al?'✓ Cuota al día':'Cuota pendiente de pago',80,536);
+  const qr=qrCanvas(WEB+'carnet.html?v='+encodeURIComponent(c.socio)+'&k='+c.k,236);
+  rr(x,W-322,226,266,266,20);x.fillStyle='#fff';x.fill();
+  if(qr)x.drawImage(qr,W-307,241,236,236);
+  x.fillStyle='#ecca7f';x.font='700 16px Lato, sans-serif';x.textAlign='center';x.fillText('Escanea para comprobar',W-189,522);
+  x.fillStyle='rgba(255,247,234,.75)';x.font='700 15px Lato, sans-serif';x.fillText('C/ Ámsterdam 25 · Los Bermejales · Sevilla',W-189,560);x.textAlign='left';
+  return cv;
+}
+let actual=null;
+async function mostrar(c){
+  actual=c;const cv=await dibujar(c);$('cardImg').src=cv.toDataURL('image/png');
+  $('pedir').hidden=true;$('ver').hidden=false;window.scrollTo(0,0);
+  try{localStorage.setItem('lsCarnet',JSON.stringify(c))}catch(e){}
+}
+$('fCarnet').addEventListener('submit',async e=>{
+  e.preventDefault();const n=$('cNum').value.replace(/\D/g,''),m=$('cMov').value.replace(/\D/g,'');
+  $('cAyuda').hidden=$('cWa').hidden=true;
+  if(!n){$('cMsg').textContent='Escribe tu número de socio.';$('cNum').focus();return}
+  if(m.length<9){$('cMsg').textContent='Escribe tu móvil completo (9 cifras).';$('cMov').focus();return}
+  $('cMsg').textContent='';$('cBtn').disabled=true;$('cBtn').textContent='Buscando tu carnet…';
+  const j=await post({formulario:'carnet',socio:n,movil:m});
+  $('cBtn').disabled=false;$('cBtn').textContent='Ver mi carnet';
+  if(j&&j.ok&&j.carnet){mostrar(j.carnet);return}
+  if(j&&j.noEncontrado){$('cMsg').textContent='No encontramos ese número de socio con ese móvil.';$('cAyuda').hidden=false;$('cWa').hidden=false;$('cWa').href+=encodeURIComponent(n);return}
+  $('cMsg').textContent='No hemos podido conectar. Inténtalo de nuevo en un momento.';
+});
+$('cDl').addEventListener('click',()=>{const a=document.createElement('a');a.href=$('cardImg').src;a.download='Carnet-socio-'+(actual?actual.socio:'')+'-La-Sevillana.png';document.body.appendChild(a);a.click();a.remove()});
+$('cOtro').addEventListener('click',()=>{try{localStorage.removeItem('lsCarnet')}catch(e){}$('ver').hidden=true;$('pedir').hidden=false;$('cNum').value='';$('cMov').value=''});
+(async()=>{
+  const q=new URLSearchParams(location.search);
+  if(q.get('v')&&q.get('k')){
+    $('pedir').hidden=true;$('verificar').hidden=false;
+    const j=await post({formulario:'verificar',socio:q.get('v'),k:q.get('k')});const r=$('verRes');
+    const ok='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>';
+    const no='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 8.5 7 7m0-7-7 7"/></svg>';
+    if(j&&j.valido){r.className='ver ok';r.innerHTML=ok+'<div class="big">Socio válido</div><div style="font-size:20px;font-weight:700">'+j.nombre.replace(/</g,'')+' · Nº '+j.socio+'</div><div>Cuota: '+j.cuota+(j.renovacion?' · Renovación: '+j.renovacion:'')+'</div>'}
+    else if(j){r.className='ver no';r.innerHTML=no+'<div class="big">Carnet no válido</div><div>Este código no corresponde a ningún socio de la peña.</div>'}
+    else{r.className='ver no';r.innerHTML='<div class="big">Sin conexión</div><div>No hemos podido comprobarlo. Inténtalo de nuevo.</div>'}
+    return;
+  }
+  try{const c=JSON.parse(localStorage.getItem('lsCarnet')||'null');if(c&&c.socio)mostrar(c)}catch(e){}
+})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

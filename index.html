@@ -20,6 +20,9 @@
 <meta name="geo.region" content="ES-SE"><meta name="geo.placename" content="Sevilla">
 <meta name="theme-color" content="#6a080b">
 <link rel="icon" href="logo-s.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="La Sevillana">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Great+Vibes&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
@@ -130,6 +133,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(92,7,10,.97);color:#fff7
 .quick{background:#f1dfb8;border-bottom:1px solid var(--line)}
 .quick .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .qi{display:flex;align-items:center;gap:14px;padding:22px 18px;text-decoration:none;color:var(--ink);border-right:1px solid #dcc59a}.qi:last-child{border-right:0}
+.carnetcta{display:flex;align-items:center;gap:14px;max-width:560px;margin:18px 0 6px;padding:14px 18px;border-radius:18px;background:var(--red);color:#fff7ea;text-decoration:none;border:2px solid var(--gold);box-shadow:0 10px 24px rgba(90,20,10,.18)}.carnetcta b{display:block;font:800 19px "Playfair Display",serif;color:#f3d48a}.carnetcta small{font-size:14.5px}.carnetcta .arr{margin-left:auto;font:900 22px Lato,sans-serif;color:#f3d48a}.carnetcta .qic{box-shadow:0 0 0 2px #f3d48a}
 .qic{flex:none;width:50px;height:50px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 2px var(--gold)}.qic svg{width:26px;height:26px;fill:none;stroke:#f3d48a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.qi strong{display:block;color:var(--red);font:800 18px "Playfair Display",serif}.qi small{color:var(--mute);font-size:14px}
 .qi:hover strong{text-decoration:underline}
 @media(max-width:1000px){.quick .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -189,11 +193,29 @@ header{position:sticky;top:0;z-index:30;background:rgba(92,7,10,.97);color:#fff7
 .pasados{margin-top:30px;padding-top:20px;border-top:1px solid rgba(236,202,127,.35)}.pasados h3{color:var(--gold2);font-size:22px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:14px}.pgrid article{background:rgba(255,255,255,.07);border:1px solid rgba(236,202,127,.35);border-radius:16px;padding:16px 18px}.pgrid time{color:var(--gold2);font-weight:800;font-size:13.5px}.pgrid h4{color:#fff;font:800 19px "Playfair Display",serif;margin:4px 0}.pgrid p{margin:0;color:#f6e4cc;font-size:15px}.pgrid a{color:var(--gold2);font-weight:700;font-size:14.5px}
 </style>
+<style>
+.calbox{margin:28px auto 0;max-width:520px;background:#fff7ea;color:var(--ink);border-radius:20px;padding:18px;border:2px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.calhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.calhd b{font:800 22px "Playfair Display",serif;color:var(--red);text-transform:capitalize}
+.calhd button{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:#fff;color:var(--red);font:900 20px Lato,sans-serif;cursor:pointer}
+.calgr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.calgr .dw{font:900 12px Lato,sans-serif;color:var(--mute);padding:4px 0}
+.calgr .d{aspect-ratio:1;display:grid;place-items:center;border-radius:12px;font:700 16px Lato,sans-serif;position:relative;border:0;background:transparent;color:var(--ink)}
+.calgr .d.hoy{outline:2px solid var(--gold)}
+.calgr .d.ev{background:var(--red);color:#fff7ea;cursor:pointer}
+.calgr .d.ev.pas{background:#d9c3a0;color:var(--ink)}
+.calgr .d.ev::after{content:"";position:absolute;bottom:5px;width:6px;height:6px;border-radius:50%;background:var(--gold2)}
+.calinfo{margin-top:12px;min-height:1.4em;font-size:15.5px;color:var(--mute)}
+.calinfo b{color:var(--red)}
+.callg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--mute)}
+.callg i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px}
+</style>
 <section class="band garnet agenda" id="agenda"><div class="wrap">
   <span class="orn" aria-hidden="true"></span>
   <h2>Próximos eventos</h2>
   <p class="lead">Una web viva, como la peña. Aquí anunciamos lo que se cuece en La Sevillana.</p>
   <div id="events"></div>
+  <div class="calbox" id="cal" aria-label="Calendario de eventos"></div>
   <p class="note">¿Quieres enterarte de todo? Al hacerte socio puedes pedir que te avisemos de cada evento.</p>
 </div></section>
 
@@ -539,6 +561,7 @@ textarea{min-height:96px;resize:vertical}
   <h2>¿Ya eres socio? Actualiza tus datos</h2>
   <p class="lead">Si has cambiado de teléfono, de correo o de dirección, cuéntanoslo aquí. Este formulario es solo para quienes ya son socios.</p>
   <p class="yalink">¿Todavía no eres socio? <a href="#sform">Hazte socio aquí</a></p>
+  <a class="carnetcta" href="carnet.html"><span class="qic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.5-1.6 1.6-2.4 3-2.4s2.5.8 3 2.4M14 10h4M14 13.5h3"/></svg></span><span><b>Mi carnet digital de socio</b><small>Llévalo en el móvil, con código QR</small></span><span class="arr">→</span></a>
   <div id="panelYa">
   <form class="card" id="uform" novalidate>
     <div class="socio"><div><b>Actualizar mis datos</b><br><span>Para socios de La Sevillana</span></div><strong>✎</strong></div>
@@ -624,7 +647,7 @@ footer .motto{font:italic 600 18px "Playfair Display",serif;color:#fff7ea}
 footer details{border-top:1px solid rgba(236,202,127,.25);padding-top:14px}
 footer summary{cursor:pointer;font-weight:900;color:var(--gold2)}
 footer .legal p,footer .legal li{color:#dcc3a6;max-width:60em}footer .legal b{color:#fff7ea}
-footer a{color:var(--gold2)}
+footer a{color:var(--gold2)}.flinks{font-weight:700}.flinks a{display:inline-block;padding:6px 0}
 footer .copy{color:#a88d74;font-size:13.5px}
 </style>
 <footer id="legal"><div class="wrap">
@@ -639,6 +662,8 @@ footer .copy{color:#a88d74;font-size:13.5px}
     <p><b>Cuánto tiempo:</b> mientras seas socio o mientras sea necesario para gestionar tu solicitud, y después el tiempo que exija la ley.</p>
     <p><b>Tus derechos:</b> puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a flamencalasevillana@gmail.com. Si crees que no hemos tratado bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
   </details>
+  <div class="flinks"><a href="carnet.html">Mi carnet de socio</a> · <a href="reservar.html">Reservar celebración</a> · <a href="#" id="instalar">Instalar la app en el móvil</a></div>
+  <p class="note" id="instalarIos" hidden>En iPhone: pulsa el botón Compartir <b>⇧</b> de Safari y elige <b>«Añadir a pantalla de inicio»</b>.</p>
   <div class="copy">© <span id="yr"></span> Peña Flamenca La Sevillana · Peña flamenca en Sevilla · Flamenco en Los Bermejales</div>
 </div></footer>
 
@@ -723,6 +748,18 @@ if(proximos.length){
 }
 
 const pasados=EVENTOS.filter(e=>e.fecha<iso(today)).sort((a,b)=>a.fecha<b.fecha?1:-1);
+/* ====== CALENDARIO MENSUAL (sale de la lista EVENTOS) ====== */
+(()=>{const box=$('cal');if(!box)return;const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+ const prox=proximos[0];let y=prox?+prox.fecha.slice(0,4):today.getFullYear(),m=prox?+prox.fecha.slice(5,7)-1:today.getMonth();
+ const pinta=()=>{const first=new Date(y,m,1),off=(first.getDay()+6)%7,dias=new Date(y,m+1,0).getDate();let h='';
+  for(const d of ['L','M','X','J','V','S','D'])h+=`<div class="dw">${d}</div>`;for(let i=0;i<off;i++)h+='<div></div>';
+  for(let d=1;d<=dias;d++){const f=`${y}-${pad(m+1)}-${pad(d)}`,ev=EVENTOS.find(e=>e.fecha===f);
+   h+=ev?`<button type="button" class="d ev${f<iso(today)?' pas':''}${f===iso(today)?' hoy':''}" data-f="${f}" aria-label="${d} de ${MES[m]}: ${esc(ev.titulo)}">${d}</button>`:`<div class="d${f===iso(today)?' hoy':''}">${d}</div>`}
+  box.innerHTML=`<div class="calhd"><button type="button" data-mv="-1" aria-label="Mes anterior">‹</button><b>${MES[m]} ${y}</b><button type="button" data-mv="1" aria-label="Mes siguiente">›</button></div><div class="calgr">${h}</div><div class="calinfo" id="calinfo">Toca un día marcado para ver el evento.</div><div class="callg"><span><i style="background:var(--red)"></i>Próximo evento</span><span><i style="background:#d9c3a0"></i>Ya celebrado</span></div>`};
+ box.addEventListener('click',e=>{const mv=e.target.closest('[data-mv]');if(mv){m+=+mv.dataset.mv;if(m<0){m=11;y--}if(m>11){m=0;y++}pinta();return}
+  const d=e.target.closest('[data-f]');if(!d)return;const ev=EVENTOS.find(x=>x.fecha===d.dataset.f);const hr=(ev.horario||[]).map(x=>x[0]+' h').join(' y ');
+  $('calinfo').innerHTML=`<b>${esc(ev.titulo)}</b> · ${esc(ev.sub||'')}${hr?' · '+hr:''}${d.dataset.f<iso(today)?' <em>(ya celebrado)</em>':''}`});
+ pinta()})();
 
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-share]');if(!b)return;const ev=EVENTOS.find(x=>x.fecha===b.dataset.share);const txt=decodeURIComponent(wshare(ev).split('text=')[1]);
  if(navigator.share){try{await navigator.share({title:ev.titulo,text:txt});return}catch(err){if(err.name==='AbortError')return}}
@@ -846,6 +883,14 @@ $('sagain').onclick=()=>{sform.reset();$('sdone').style.display='none';sform.sty
 sform.addEventListener('input',e=>{if(e.target.closest('.err'))setErr(e.target,'')});
 sform.addEventListener('change',e=>{if(e.target.closest('.err'))setErr(e.target,'')});
 }
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ====== INSTALAR COMO APP ====== */
+let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e});
+document.getElementById('instalar').addEventListener('click',async e=>{e.preventDefault();
+ if(instEv){instEv.prompt();await instEv.userChoice;instEv=null;return}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);const n=document.getElementById('instalarIos');
+ n.innerHTML=ios?'En iPhone: pulsa el botón Compartir <b>⇧</b> de Safari y elige <b>«Añadir a pantalla de inicio»</b>.':'En el menú del navegador (⋮), elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.';n.hidden=false});
 </script>
 </body>
 </html>
