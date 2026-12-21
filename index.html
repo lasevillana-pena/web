@@ -510,7 +510,7 @@ textarea{min-height:96px;resize:vertical}
   <p class="yalink">¿Ya eres socio y quieres cambiar tu teléfono, correo o dirección? <a href="#actualizar">Actualiza tus datos aquí</a></p>
   <div id="panelNuevo">
   <div class="steps2">
-    <div><b><i>1</i>Tu ficha, aquí y online</b><p>Rellenas tus datos y el nombre y número de socio de tu padrino, para entrar en la peña te tiene que presentar un socio.</p></div>
+    <div><b><i>1</i>Tu ficha, aquí y online</b><p>Rellenas tus datos y los de tu padrino, que es el socio que te invita a la peña: su nombre y su número de socio.</p></div>
     <div><b><i>2</i>En la peña, solo para recoger</b><p>Te pasas a abonar los 10 € en efectivo o con tarjeta y recoges tu carnet con tu número de socio.</p></div>
   </div>
   <form class="card" id="sform" novalidate>
@@ -521,8 +521,8 @@ textarea{min-height:96px;resize:vertical}
       <div><label for="s_email">Correo electrónico <i>*</i></label><input id="s_email" type="email" autocomplete="email"><div class="msg"></div></div>
       <div><label for="s_dni">DNI / NIE <i>*</i></label><input id="s_dni" autocomplete="off" autocapitalize="characters" maxlength="12" placeholder="12345678Z o X1234567L" style="text-transform:uppercase"><div class="msg"></div></div>
       <div><label for="s_dir">Dirección <i>*</i></label><input id="s_dir" autocomplete="street-address" placeholder="Calle, número, ciudad"><div class="msg"></div></div>
-      <div><label for="s_padrinoNom">Nombre de tu padrino <i>*</i></label><input id="s_padrinoNom" autocomplete="off" placeholder="El socio que te presenta"><div class="msg"></div></div>
-      <div><label for="s_padrino">Nº de socio de tu padrino <i>*</i></label><input id="s_padrino" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="Ej.: 125"><div class="msg"></div></div>
+      <div><label for="s_padrinoNom">Nombre de tu padrino <i>*</i></label><input id="s_padrinoNom" autocomplete="off" placeholder="Ej.: José María Lobo"><div class="help" style="font-size:14px;color:var(--mute);margin-top:4px">Tu padrino es <b>el socio que te invita a la peña</b>: un amigo o familiar que ya es socio.</div><div class="msg"></div></div>
+      <div><label for="s_padrino">Nº de socio de tu padrino <i>*</i></label><input id="s_padrino" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="Ej.: 125"><div class="help" style="font-size:14px;color:var(--mute);margin-top:4px">Es el número que aparece en el carnet de la persona que te invita. Pregúntaselo a ella.</div><div class="msg"></div></div>
       <div class="full"><small class="hint" style="margin-top:-4px">¿Aún no conoces a ningún socio? Pásate por la peña, en calle Ámsterdam 25, de viernes a domingo, y conoce a nuestra gente. También puedes llamar a José María, Presidente de la Peña, al <a href="tel:+34680643055">680 64 30 55</a>, o escribirnos por <a href="https://wa.me/34611458780" target="_blank" rel="noopener">WhatsApp al 611 45 87 80</a>.</small></div>
       <div class="full"><label for="s_arte">¿Qué te gusta más? <small>(opcional)</small></label><select id="s_arte"><option value="">Disfrutar y dar palmas</option><option>Cantar</option><option>Bailar</option><option>Tocar la guitarra</option><option>El karaoke</option><option>Un poco de todo</option></select></div>
     </div>
@@ -539,6 +539,8 @@ textarea{min-height:96px;resize:vertical}
   <div class="card done" id="sdone" aria-live="polite">
     <h3>¡Bienvenido/a a la familia!</h3>
     <p id="sdoneP">Hemos recibido tu solicitud. Te escribiremos para que pases por la peña a completar tu alta.</p>
+    <a class="btn wab" style="margin:6px 0 14px" href="https://chat.whatsapp.com/KO5QjS5bGO4Hlx2RwnBb4Q" target="_blank" rel="noopener">Únete a nuestra comunidad de WhatsApp</a>
+    <p class="note" style="margin-top:0">Ahí avisamos de actuaciones, zambombas, convivencias y todas las novedades de la peña.</p>
     <figure class="carnet-escena" aria-label="Así será tu carnet de socio">
       <div class="carnet">
         <img src="carnet.jpg" alt="Carnet de socio de la Peña Flamenca La Sevillana" width="1600" height="1022">
@@ -781,7 +783,7 @@ $('artGrid').innerHTML=ARTISTAS.map(([t,d,p,img])=>`<article class="art"><div cl
 
 
 const FAQ=[
- ["¿Es obligatorio tener un padrino?","Sí, para hacerte socio necesitas un padrino que ya sea socio de la peña, e indicar su nombre y su número de socio en la ficha. Si aún no conoces a ningún socio, ven a vernos de viernes a domingo o llama a José María al <a href=\"tel:+34680643055\">680 64 30 55</a>."],
+ ["¿Es obligatorio tener un padrino?","Sí. El padrino es el socio que te invita a la peña: un amigo o familiar que ya es socio. Para hacerte socio necesitas uno, e indicar su nombre y su número de socio en la ficha. Si aún no conoces a ningún socio, ven a vernos de viernes a domingo o llama a José María al <a href=\"tel:+34680643055\">680 64 30 55</a>."],
  ["¿Puedo preparar un presupuesto si no soy socio?","Sí. En la página de reservas puedes ver la carta con fotos y precios y calcular cuánto te sale, sin compromiso. Para confirmar la celebración sí hay que ser socio."],
  ["¿Puedo consultar artistas sin reservar?","Sí, en «Artistas y espectáculos» pulsa «Consultar» y nos escribes por WhatsApp para preguntar disponibilidad y precio."],
  ["¿Puedo visitar la peña antes de hacerme socio?","Claro. Si aún no eres socio y quieres conocer nuestras instalaciones, llama a José María, Presidente de la Peña, al <a href=\"tel:+34680643055\">680 64 30 55</a> y te organiza la visita a la peña, en calle Ámsterdam 25 (Los Bermejales). Así también puedes conocer a nuestra gente y encontrar un socio que te apadrine. Abrimos de viernes a domingo. También puedes escribirnos por <a href=\"https://wa.me/34611458780\" target=\"_blank\" rel=\"noopener\">WhatsApp al 611 45 87 80</a>."],
