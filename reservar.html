@@ -175,7 +175,7 @@ textarea{min-height:90px;resize:vertical}
 </style>
 <section class="step" id="paso2">
   <h2><i>2</i>Tu presupuesto</h2>
-  <p class="h">¿Cuánto quieres gastar por persona en comida? Te avisamos si te pasas. La bebida va aparte, con tickets.</p>
+  <p class="h">¿Cuánto quieres gastar por persona en comida? Te avisamos si te pasas. La bebida va aparte.</p>
   <div class="box budget">
     <div class="chips" id="bchips"></div>
     <div class="own"><label for="presu">O escribe tu importe exacto</label><div class="pstep"><button type="button" data-pb="-1" aria-label="Un euro menos">−</button><input id="presu" type="text" inputmode="decimal" value="20" aria-describedby="presuH"><button type="button" data-pb="1" aria-label="Un euro más">+</button></div><small id="presuH" class="h" style="display:block;margin-top:4px">Por ejemplo 14, 18, 22 o 23 €.</small></div>
@@ -241,15 +241,7 @@ textarea{min-height:90px;resize:vertical}
 @media(max-width:600px){.drk{grid-template-columns:1fr}}
 .dnote{margin-top:14px;background:var(--cream,#fbf3e6);border-left:4px solid var(--red);border-radius:8px;padding:10px 14px;font-size:15px}
 </style>
-<section class="step" id="paso4">
-  <h2><i>4</i>Bebidas</h2>
-  <p class="h">Estos son los precios de la barra. No hace falta elegir nada, el día del evento cada invitado pide lo que quiera y lo paga con tickets.</p>
-  <div class="box">
-    <div class="drk" id="drinks"></div>
-    <div class="dnote">🎟️ La bebida no se paga con la reserva, el día del evento se paga con los tickets que se os entregan (1 ticket = 1 €). Si se acaban, se puede pagar en efectivo o con tarjeta.</div>
-    <div style="margin-top:14px"><label for="bebNota">¿Algo especial sobre la bebida? <small>(opcional)</small></label><input id="bebNota" placeholder="Por ejemplo, refrescos para los niños"></div>
-  </div>
-</section>
+<input type="hidden" id="bebNota" value="">
 
 <style>
 .ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15.5px;margin:0}.ok input{-webkit-appearance:none;appearance:none;width:22px;height:22px;min-height:0;margin-top:2px;padding:0;flex:none;background:#fff;border:2px solid #000;border-radius:4px;cursor:pointer;display:grid;place-content:center}.ok input::after{content:"";width:6px;height:11px;border:solid #000;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}.ok input:checked::after{opacity:1}.ok input:focus-visible{outline:3px solid var(--gold,#d9a441);outline-offset:2px}
@@ -258,7 +250,7 @@ textarea{min-height:90px;resize:vertical}
 .sendErr{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#fdecea;border:1px solid #f1b7b3;color:#8a1116;font-size:15px}
 </style>
 <section class="step" id="paso5">
-  <h2><i>5</i>Tus datos</h2>
+  <h2><i>4</i>Tus datos</h2>
   <p class="h">Para poder llamarte y confirmar.</p>
   <div class="box fg">
     <div class="full"><label for="nombre">Nombre y apellidos <i>*</i></label><input id="nombre" autocomplete="name"><div class="msg"></div></div>
@@ -401,7 +393,7 @@ $('menu').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!
 $('onlySG').addEventListener('change',()=>{const only=$('onlySG').checked;document.querySelectorAll('.dish').forEach(d=>{const has=d.dataset.sg==='true';d.style.display=only&&!has?'none':'';if(only&&!has)d.querySelector('input').checked=false});calc()});
 
 /* bebidas */
-$('drinks').innerHTML=BEBIDAS.map(([n,p])=>`<div class="dp"><span>${n}</span><b>${p}</b></div>`).join('');
+if($('drinks'))$('drinks').innerHTML=BEBIDAS.map(([n,p])=>`<div class="dp"><span>${n}</span><b>${p}</b></div>`).join('');
 
 function selected(){return items.filter(i=>$(i.id).checked)}
 function calc(){
