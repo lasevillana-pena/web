@@ -193,6 +193,10 @@ textarea{min-height:90px;resize:vertical}
 .dish .th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.dish .th:hover img{transform:scale(1.06)}
 .dish .th.none{display:grid;place-content:center;color:#c9a96a;cursor:default;box-shadow:none;border:1px dashed #dcc59a;background:#fbf3e4}
 @media(max-width:480px){.dish{grid-template-columns:24px 56px minmax(0,1fr) auto;gap:9px;padding:11px 2px}.dish .th{width:56px;height:44px;border-radius:10px}.dish .n{font-size:15px}.dish .p{font-size:16px}.dish .p small{font-size:10.5px}}
+.galn{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:var(--red);color:#fff;font:900 15px Lato,sans-serif;vertical-align:2px;margin-left:4px}
+.gal-platos.mios button,.gal-platos .sinfoto{outline:3px solid var(--red);outline-offset:-3px}
+.gal-platos .sinfoto{background:#fbf3e4;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.gal-platos .sinfoto i{aspect-ratio:4/3;display:grid;place-items:center;color:#c9a96a}
 .gal-platos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:4px 2px 6px;margin:0 0 18px}
 .gal-platos button{border:0;padding:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(80,20,10,.16);cursor:zoom-in;text-align:left;transition:transform .25s ease,box-shadow .25s ease;position:relative;z-index:0}
 .gal-platos button:hover,.gal-platos button:focus-visible{transform:scale(1.06);box-shadow:0 12px 28px rgba(80,20,10,.28);z-index:2}
@@ -227,7 +231,7 @@ textarea{min-height:90px;resize:vertical}
       <div><label for="celiacos">Personas que necesitan sin gluten <small>(opcional)</small></label><input id="celiacos" type="number" inputmode="numeric" min="0" value="0"></div>
     </div>
 <div id="menu"></div>
-    <p class="h" style="margin:22px 0 8px;font-weight:700;color:var(--red)">Algunos platos de nuestra cocina <small style="font-weight:400;color:var(--mute)">· toca una foto para verla en grande</small></p>
+    <p class="h galt" id="galT" style="margin:22px 0 8px;font-weight:700;color:var(--red)">Algunos platos de nuestra cocina <small style="font-weight:400;color:var(--mute)">· toca una foto para verla en grande</small></p>
 <div class="gal-platos" id="galPlatos"></div>
     <p class="mnote">El precio sin gluten es el mismo que el normal en los platos que lo tienen. Los platos marcados «con gluten» no podemos prepararlos sin gluten.</p>
   </div>
@@ -380,7 +384,13 @@ let n=0;const items=[];
 $('menu').innerHTML=CARTA.map(([cat,list])=>`<div class="cat"><h3>${cat}<small>€/persona</small></h3>${list.map(([nom,p,sg,nota,unit])=>{const id='d'+(n++);items.push({id,nom,p,sg,unit});
  const f=FOTO[nom];const th=f?`<button type="button" class="th" data-foto="${f}" data-nom="${nom}" aria-label="Ver foto de ${nom}"><img src="${U('platos__'+f+'.jpg')}" alt="" loading="lazy" width="720" height="540"></button>`:`<span class="th none" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M2.5 4v5.5M4 4v5.5M2.5 7.5h1.5M3.25 9.5V20M21 4c-1.5 1-2 3-2 6h2v10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>`;
  return `<label class="dish" data-sg="${sg!==null}" for="${id}"><input type="checkbox" id="${id}">${th}<span class="n">${nom}${sg!==null?'<span class="tag y">sin gluten</span>':'<span class="tag ng">con gluten</span>'}${nota?`<small>${nota}</small>`:''}${unit?`<span class="units" hidden><button type="button" data-u="-5" aria-label="Menos montaditos">−</button><input type="number" id="${id}u" min="1" value="${20}" aria-label="Número de montaditos"><button type="button" data-u="5" aria-label="Más montaditos">+</button><small>unidades en total</small></span>`:''}</span><span class="p">${eur(p)}${unit?'<small>la unidad</small>':''}</span></label>`}).join('')}</div>`).join('');
-$('galPlatos').innerHTML=Object.entries(FOTO).filter(([n,f],i,a)=>a.findIndex(x=>x[1]===f)===i).map(([nom,f])=>`<button type="button" data-foto="${f}" data-nom="${nom}"><img src="${U('platos__'+f+'.jpg')}" alt="${nom}" loading="lazy" width="720" height="540"><span>${nom}</span></button>`).join('');
+const galTodos=()=>Object.entries(FOTO).filter(([n,f],i,a)=>a.findIndex(x=>x[1]===f)===i).map(([nom,f])=>`<button type="button" data-foto="${f}" data-nom="${nom}"><img src="${U('platos__'+f+'.jpg')}" alt="${nom}" loading="lazy" width="720" height="540"><span>${nom}</span></button>`).join('');
+let galSel='';
+function pintaGal(){const sel=selected();const key=sel.map(i=>i.id).join(',');if(key===galSel&&$('galPlatos').innerHTML)return;galSel=key;
+ const g=$('galPlatos'),t=$('galT');
+ if(!sel.length){t.innerHTML='Algunos platos de nuestra cocina <small style="font-weight:400;color:var(--mute)">· toca una foto para verla en grande</small>';g.classList.remove('mios');g.innerHTML=galTodos();return}
+ t.innerHTML='Estos son tus platos <span class="galn">'+sel.length+'</span> <small style="font-weight:400;color:var(--mute)">· toca una foto para verla en grande</small>';g.classList.add('mios');
+ g.innerHTML=sel.map(i=>{const f=FOTO[i.nom];return f?`<button type="button" data-foto="${f}" data-nom="${i.nom}"><img src="${U('platos__'+f+'.jpg')}" alt="${i.nom}" loading="lazy" width="720" height="540"><span>${i.nom}</span></button>`:`<div class="sinfoto"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 12h10M12 7v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg></i><span>${i.nom}</span></div>`}).join('')}
 function verFoto(f,nom){$('lbImg').src=U('platos__'+f+'.jpg');$('lbImg').alt=nom;$('lbT').textContent=nom;$('lb').hidden=false;document.body.style.overflow='hidden'}
 function cerrarFoto(){$('lb').hidden=true;document.body.style.overflow=''}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-foto]');if(b){e.preventDefault();e.stopPropagation();verFoto(b.dataset.foto,b.dataset.nom)}},true);
@@ -398,6 +408,7 @@ function calc(){
  const pers=Math.max(4,+$('pers').value||4),budget=Math.max(0,bud());
  let food=0;for(const i of selected()){food+=i.unit?i.p*Math.max(1,+$(i.id+'u').value||1):i.p*pers}
  const total=food,pp=total/pers;
+ try{pintaGal()}catch(e){}
  const tickets=Math.max(TICKET.minimo,Math.ceil(total/TICKET.pack)*TICKET.pack);
  $('pp').textContent=eur(pp);$('pb').textContent=nf(budget)+' €';const sh=showSel();$('tg').textContent='Comida estimada '+eur(total)+' para el grupo'+(sh?' + '+sh.n+' '+(sh.p===200?'desde ':'')+sh.p+' € = '+eur(total+sh.p):'');
  
