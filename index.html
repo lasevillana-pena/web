@@ -196,6 +196,16 @@ header{position:sticky;top:0;z-index:30;background:rgba(92,7,10,.97);color:#fff7
 .ev .acts{margin-top:20px}
 .agenda .ev.hasimg{overflow:hidden;padding-top:0}
 .evimg{grid-column:1/-1;height:clamp(150px,22vw,220px);margin:0 calc(-1*clamp(20px,3.5vw,34px));background:#3a0a0c center/cover no-repeat;border-bottom:1.5px solid rgba(236,202,127,.55)}
+.fsenal{grid-column:1/-1;margin-top:18px;background:var(--cream);color:var(--ink);border:2px solid var(--gold);border-radius:18px;padding:clamp(16px,3vw,24px)}
+.fsenal h4{margin:0;font:800 22px "Playfair Display",serif;color:var(--red)}.fsn{margin:8px 0 14px;color:var(--mute)}
+.fsg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fsg .full{grid-column:1/-1}@media(max-width:560px){.fsg{grid-template-columns:1fr}}
+.fsg label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:16px}
+.fsg input,.fsg select{min-height:50px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);font:17px Lato,sans-serif;background:#fff;color:var(--ink)}
+.fstot{font-size:19px;margin:14px 0}.fstot b{color:var(--red)}
+.fsenal .btn.gold.big{width:100%;background:var(--red);color:#fff7ea;border-color:var(--red)}
+.fsmsg{margin:10px 0 0;font-weight:700;color:var(--red)}
+.pagoaviso{margin:24px 0 0;padding:18px 20px;border-radius:16px;font-weight:800;font-size:18px;background:var(--cream);color:var(--ink);border:2px solid var(--gold)}
+.pagoaviso.ok{background:#1f9e55;color:#fff;border-color:#1f9e55}
 .plazas{margin:16px 0 0;background:rgba(0,0,0,.22);border:1.5px solid rgba(236,202,127,.5);border-radius:14px;padding:14px 16px;max-width:520px}
 .pltop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .pln{font-size:19px;color:#fff}.plq{color:var(--gold2);font-weight:900;font-size:16px}
@@ -744,18 +754,22 @@ footer .copy{color:#a88d74;font-size:13.5px}
 {
 /* ====== CONFIGURACIÓN ======
    scriptUrl: dirección de la aplicación web de Google Apps Script (termina en /exec). */
-const CONFIG={scriptUrl:"https://script.google.com/macros/s/AKfycbzSOX_4Z1Hvywev0RnFKFqvtX31qpsRmoXv6baeeqyaAhsgJKMU2e4RW2IRFfudo-R0/exec"};
+const CONFIG={scriptUrl:"https://script.google.com/macros/s/AKfycbzSOX_4Z1Hvywev0RnFKFqvtX31qpsRmoXv6baeeqyaAhsgJKMU2e4RW2IRFfudo-R0/exec",
+ /* Pago de la señal con tarjeta (Stripe). Poner en true cuando esté la clave real en STRIPE_SECRET.
+    Mientras tanto se puede probar abriendo la web con ?pruebapago=1 */
+ pagoSenal:false, senal:10, maxPersonas:6};
+try{if(/[?&]pruebapago=1/.test(location.search))sessionStorage.setItem('pruebapago','1');if(sessionStorage.getItem('pruebapago')==='1')CONFIG.pagoSenal=true}catch(e){}
 
 /* ====== AGENDA: para añadir un evento, copia un bloque y cambia los datos ====== */
 const EVENTOS=[
  {fecha:"2026-12-24",titulo:"Nochebuena en la peña",sub:"Que nadie se quede solo esta noche",
   horario:[["20:00","Cena para compartir, con bebidas incluidas",false],["Luego","Grupo flamenco en directo y karaoke",false]],
-  precio:"30 € por persona · Solo para socios e invitados",max:50,clave:"Nochebuena",foto:"https://images.unsplash.com/photo-1601118964938-228a89955311?w=900&h=420&fit=crop&q=70",
+  precio:"30 € por persona · Solo para socios e invitados",max:50,clave:"Nochebuena",pagoId:"ev643caa6968",foto:"https://images.unsplash.com/photo-1601118964938-228a89955311?w=900&h=420&fit=crop&q=70",
   reservar:"https://docs.google.com/forms/d/e/1FAIpQLSceUypZwp4dYDoLaxREitByJD4DUtoCp3Lm3MQ4Md_w3wKZBg/viewform?usp=pp_url&entry.503835563=Nochebuena+%C2%B7+jueves+24+de+diciembre+%C2%B7+20:00+%C2%B7+Cena,+flamenco+en+directo+y+karaoke+(30+%E2%82%AC+por+persona)",
   lugar:"Peña Flamenca La Sevillana · Calle Ámsterdam, 25", ini:"200000", fin:"235900"},
  {fecha:"2026-12-31",titulo:"Nochevieja y Año Nuevo",sub:"Despedimos el año juntos, con cena y cotillón",
   horario:[["20:00","Cena de Nochevieja",false],["Luego","Cotillón con grupo en directo para recibir el Año Nuevo",false]],
-  precio:"Plazas limitadas · Solo para socios e invitados",max:50,clave:"Nochevieja",foto:"https://images.unsplash.com/photo-1608416026650-66b4e0c0c301?w=900&h=420&fit=crop&q=70",
+  precio:"Plazas limitadas · Solo para socios e invitados",max:50,clave:"Nochevieja",pagoId:"ev0bb0ade6ad",foto:"https://images.unsplash.com/photo-1608416026650-66b4e0c0c301?w=900&h=420&fit=crop&q=70",
   reservar:"https://docs.google.com/forms/d/e/1FAIpQLSceUypZwp4dYDoLaxREitByJD4DUtoCp3Lm3MQ4Md_w3wKZBg/viewform?usp=pp_url&entry.503835563=Nochevieja+%C2%B7+jueves+31+de+diciembre+%C2%B7+20:00+%C2%B7+Cena+y+cotill%C3%B3n+con+grupo+en+directo",
   lugar:"Peña Flamenca La Sevillana · Calle Ámsterdam, 25", ini:"200000", fin:"235900"},
  {fecha:"2026-12-19",titulo:"Gran Zambomba Peñista",sub:"Música en directo y convivencia navideña",
@@ -813,8 +827,8 @@ if(proximos.length){
   <div class="bigdate"><small>${p.mes}</small><b>${p.dia}</b><i>${p.sem}</i></div>
   <div><h3>${esc(e.titulo)}</h3><p class="sub">${esc(e.sub)}</p>
    <ul class="sched">${e.horario.map(h=>`<li><time>${h[0]}</time><span>${esc(h[1])}${h[2]?'<span class="free">Gratis para socios</span>':''}</span></li>`).join('')}</ul>
-   ${e.precio?`<p class="precio">${esc(e.precio)}</p>`:''}${e.max?`<div class="plazas" data-clave="${esc(e.clave)}" data-max="${e.max}"><div class="pltop"><b class="pln">Apuntados: …</b><span class="plq">Máximo ${e.max} personas</span></div><div class="plbar"><i style="width:0"></i></div></div>`:''}<p class="place">${esc(e.lugar)}</p>
-   <div class="acts">${e.reservar?`<a class="btn gold big plbtn" href="${e.reservar}" target="_blank" rel="noopener">Reservar plaza</a>`:''}<a class="btn" href="${gcal(e)}" target="_blank" rel="noopener">Añadir a mi calendario</a><a class="btn wab" href="${wshare(e)}" target="_blank" rel="noopener">Compartir por WhatsApp</a><button type="button" class="btn ghost" data-share="${esc(e.fecha)}">Compartir</button>${e.reservar?'':'<a class="btn ghost" href="#sform">Hazte socio y disfrútala</a>'}</div></div></article>`}).join('');
+   ${e.precio?`<p class="precio">${esc(e.precio)}</p>`:''}${e.max?`<div class="plazas" data-clave="${esc(e.clave)}" data-pago="${esc(e.pagoId||'')}" data-max="${e.max}"><div class="pltop"><b class="pln">Apuntados: …</b><span class="plq">Máximo ${e.max} personas</span></div><div class="plbar"><i style="width:0"></i></div></div>`:''}<p class="place">${esc(e.lugar)}</p>
+   <div class="acts">${e.reservar?(CONFIG.pagoSenal&&e.pagoId?`<button type="button" class="btn gold big plbtn" data-senal="${esc(e.pagoId)}">Reservar plaza</button>`:`<a class="btn gold big plbtn" href="${e.reservar}" target="_blank" rel="noopener">Reservar plaza</a>`):''}<a class="btn" href="${gcal(e)}" target="_blank" rel="noopener">Añadir a mi calendario</a><a class="btn wab" href="${wshare(e)}" target="_blank" rel="noopener">Compartir por WhatsApp</a><button type="button" class="btn ghost" data-share="${esc(e.fecha)}">Compartir</button>${e.reservar?'':'<a class="btn ghost" href="#sform">Hazte socio y disfrútala</a>'}</div>${CONFIG.pagoSenal&&e.pagoId?formSenal(e):''}</div></article>`}).join('');
  const e=proximos[0],p=dparts(e);
  $('heroEvent').innerHTML=`<a class="ticket" href="#agenda" style="display:block;text-decoration:none"><div class="t"><div class="cal"><small>${p.mes}</small><b>${p.dia}</b><i>${p.sem}</i></div><div><h3>${esc(e.titulo)}</h3><p>${e.horario.filter(h=>/\d/.test(h[0])).map(h=>h[0]).join(' y ')} · ${esc(e.sub)}</p></div></div><span style="display:inline-block;margin-top:12px;font-weight:900;color:var(--red)">Ver detalles →</span></a>`;
 }else{
@@ -945,15 +959,52 @@ async function send(payload){
  try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&s.socio&&s.k){ses=s;entra({formulario:'galeria',socio:s.socio,k:s.k})}}catch(e){}
 })();
 (async()=>{const cajas=document.querySelectorAll('.plazas');if(!cajas.length||!CONFIG.scriptUrl.startsWith('https://'))return;
- let pl=null;try{const c=new AbortController();setTimeout(()=>c.abort(),10000);const j=await fetch(CONFIG.scriptUrl+'?plazas=1',{signal:c.signal}).then(r=>r.json());if(j&&j.ok)pl=j.plazas||{}}catch(e){}
- cajas.forEach(b=>{const max=+b.dataset.max;if(!pl){b.querySelector('.pln').textContent='Plazas limitadas';return}
-  const n=Math.min(pl[b.dataset.clave]||0,max),q=max-n;
+ let pl=null,pv=null;try{const c=new AbortController();setTimeout(()=>c.abort(),10000);
+  if(CONFIG.pagoSenal){const j=await fetch(CONFIG.scriptUrl+'?eventos=1',{signal:c.signal}).then(r=>r.json());if(j&&j.ok){pv={};(j.eventos||[]).forEach(x=>pv[x.id]=x)}}
+  else{const j=await fetch(CONFIG.scriptUrl+'?plazas=1',{signal:c.signal}).then(r=>r.json());if(j&&j.ok)pl=j.plazas||{}}}catch(e){}
+ cajas.forEach(b=>{let max=+b.dataset.max,n;
+  if(pv&&b.dataset.pago&&pv[b.dataset.pago]){const x=pv[b.dataset.pago];max=x.plazas;n=max-x.libres}else if(pl){n=pl[b.dataset.clave]||0}else{b.querySelector('.pln').textContent='Plazas limitadas';return}
+  n=Math.min(n,max);const q=max-n;
   b.querySelector('.pln').textContent=n===1?'Ya hay 1 persona apuntada':'Ya hay '+n+' personas apuntadas';
   b.querySelector('.plq').textContent=q<=0?'¡Completo!':q===1?'¡Queda 1 plaza!':'Quedan '+q+' de '+max+' plazas';
   b.querySelector('.plbar i').style.width=Math.max(n?4:0,Math.round(n*100/max))+'%';
   b.classList.toggle('casi',q>0&&q<=10);b.classList.toggle('lleno',q<=0);
   if(q<=0){const bt=b.closest('.ev').querySelector('.plbtn');if(bt){bt.removeAttribute('href');bt.textContent='Completo';bt.style.opacity='.6';bt.style.pointerEvents='none'}}
  })})();
+/* Reserva con pago de la señal (Stripe): formulario dentro de la tarjeta del evento */
+function formSenal(e){const op=[];for(let i=1;i<=CONFIG.maxPersonas;i++)op.push(`<option value="${i}">${i===1?'1 persona (solo yo)':i+' personas'}</option>`);
+ return `<form class="fsenal" data-ev="${esc(e.pagoId)}" hidden novalidate><h4>Reserva tu plaza para ${esc(e.titulo)}</h4>
+ <p class="fsn">Para guardar tu plaza se paga una señal de <b>${CONFIG.senal} € por persona</b> con tarjeta. El resto se paga el día del evento.</p>
+ <div class="fsg"><label>Nombre<input name="nombre" autocomplete="given-name"></label><label>Apellidos<input name="apellidos" autocomplete="family-name"></label>
+ <label>Nº de socio<input name="socio" inputmode="numeric" placeholder="Viene en tu carnet"></label><label>Teléfono móvil<input name="telefono" type="tel" autocomplete="tel"></label>
+ <label class="full">Correo electrónico<input name="email" type="email" autocomplete="email" placeholder="Te enviamos la confirmación"></label>
+ <label class="full">¿Cuántas personas sois, contándote a ti?<select name="personas">${op.join('')}</select></label></div>
+ <p class="fstot">Señal a pagar: <b>${CONFIG.senal} €</b></p>
+ <button type="submit" class="btn gold big">Continuar al pago con tarjeta</button><p class="fsmsg" role="status"></p></form>`}
+(()=>{
+ const post=async b=>{try{const c=new AbortController();setTimeout(()=>c.abort(),30000);const r=await fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b),signal:c.signal});return await r.json()}catch(x){return null}};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-senal]');if(!b)return;const f=document.querySelector(`.fsenal[data-ev="${b.dataset.senal}"]`);if(!f)return;f.hidden=!f.hidden;if(!f.hidden){f.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{try{f.querySelector('input').focus({preventScroll:true})}catch(x){}},400)}});
+ document.addEventListener('change',e=>{const f=e.target.closest('.fsenal');if(f&&e.target.name==='personas')f.querySelector('.fstot b').textContent=(CONFIG.senal*(+e.target.value||1))+' €'});
+ document.addEventListener('submit',async e=>{const f=e.target.closest('.fsenal');if(!f)return;e.preventDefault();
+  const v=n=>f.elements[n].value.trim(),msg=f.querySelector('.fsmsg'),btn=f.querySelector('button[type=submit]');
+  if(!v('nombre')||!v('apellidos')){msg.textContent='Escribe tu nombre y apellidos.';return}
+  if(!v('socio').replace(/\D/g,'')){msg.textContent='Escribe tu número de socio.';return}
+  if(v('telefono').replace(/\D/g,'').length<9){msg.textContent='Escribe un teléfono de 9 cifras.';return}
+  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v('email'))){msg.textContent='Escribe un correo válido para enviarte la confirmación.';return}
+  btn.disabled=true;btn.textContent='Preparando el pago…';msg.textContent='';
+  const r=await post({formulario:'inscribir',evento:f.dataset.ev,nombre:v('nombre'),apellidos:v('apellidos'),socio:v('socio'),telefono:v('telefono'),email:v('email'),personas:v('personas'),volver:location.origin+location.pathname});
+  if(r&&r.ok&&r.url){msg.textContent='Te guardamos la plaza 30 minutos mientras pagas. Abriendo el pago…';location.href=r.url;return}
+  btn.disabled=false;btn.textContent='Continuar al pago con tarjeta';msg.textContent=(r&&r.error)||'No hemos podido conectar. Inténtalo de nuevo o escríbenos por WhatsApp al 611 45 87 80.'});
+ const m=location.search.match(/[?&]pago=([a-z0-9]+)/i);if(!m)return;
+ const av=document.createElement('div');av.className='pagoaviso';av.setAttribute('role','status');const ag=$('events');if(ag)ag.parentNode.insertBefore(av,ag);
+ const pinta=(t,ok)=>{av.className='pagoaviso'+(ok?' ok':'');av.textContent=t};
+ setTimeout(()=>av.scrollIntoView({behavior:'smooth',block:'center'}),500);
+ if(m[1]==='cancelado'){pinta('Has cancelado el pago. Tu plaza no se ha reservado; puedes intentarlo otra vez cuando quieras.',false);return}
+ pinta('Comprobando tu pago…',false);
+ (async()=>{let r=null;for(let i=0;i<3;i++){r=await post({formulario:'confirmarpago',id:m[1]});if(r&&(r.ok||!r.pendiente))break;await new Promise(z=>setTimeout(z,4000))}
+  if(r&&r.ok)pinta('¡Plaza confirmada para «'+r.evento+'»'+(r.personas>1?' para '+r.personas+' personas':'')+'! Te hemos enviado un correo. ¡Te esperamos!',true);
+  else pinta(r&&r.pendiente?'Tu pago todavía no aparece. Si has pagado, en unos minutos te llegará el correo de confirmación.':'No hemos podido confirmar tu pago. Escríbenos por WhatsApp al 611 45 87 80 y lo revisamos.',false)})();
+})();
 const setErr=(el,m)=>{const box=el.closest('div');box.classList.toggle('err',!!m);const g=box.querySelector('.msg');if(g)g.textContent=m||''};
 
 /* ====== CONCURSO DE FOTOS ====== */
