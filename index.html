@@ -187,6 +187,10 @@ header{position:sticky;top:0;z-index:30;background:rgba(92,7,10,.97);color:#fff7
 .sched span{color:#fff7ea}.sched .free{display:inline-block;background:var(--gold);color:#2a1406;font:900 12px Lato,sans-serif;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
 .ev .place{margin:16px 0 0;color:#f6e4cc}
 .ev .acts{margin-top:20px}
+.agenda .ev.hasimg{overflow:hidden;padding-top:0}
+.evimg{grid-column:1/-1;height:clamp(150px,22vw,220px);margin:0 calc(-1*clamp(20px,3.5vw,34px));background:#3a0a0c center/cover no-repeat;border-bottom:1.5px solid rgba(236,202,127,.55)}
+.ev .precio{margin:16px 0 0;display:inline-block;background:var(--gold2);color:#2a1406;font-weight:900;padding:8px 14px;border-radius:12px}
+.btn.gold.big{background:#fff7ea;color:var(--red);border-color:#fff7ea;font-size:19px;min-height:56px;padding:0 30px;box-shadow:0 8px 20px rgba(0,0,0,.3)}.btn.gold.big:hover{background:#fff}
 .agenda .note{margin:18px 0 0;color:#f6e4cc;font-size:15px}
 @media(max-width:560px){.agenda .ev{grid-template-columns:1fr}}
 .btn.wab{background:#25D366;color:#fff;border-color:#25D366;text-shadow:0 1px 1px rgba(0,0,0,.25)}.btn.wab:hover{background:#1ebe5d}
@@ -320,7 +324,7 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
       <h3>Celebra con nosotros</h3>
       <ul class="types"><li>Cumpleaños</li><li>Comuniones y bautizos</li><li>Comidas de empresa</li><li>Despedidas</li><li>Noches de karaoke</li><li>Actuación flamenca</li></ul>
       <div class="idea"><i aria-hidden="true">💡</i><div><b>¿Tienes otra idea?</b><span>Tu celebración la diseñas tú. Cuéntanos qué te imaginas, una sorpresa, una temática, un aniversario… y lo preparamos juntos. Puedes escribírnoslo en los comentarios de la reserva.</span></div></div>
-      <p class="pnote">Las celebraciones privadas son solo para socios, elige el menú según tu presupuesto por persona y la bebida se pide en la barra y se paga con los tickets de la celebración, si se acaban, en efectivo o con tarjeta (TPV).</p>
+      <p class="pnote">Las celebraciones privadas son solo para socios. Elige el menú según tu presupuesto por persona; la bebida se pide en la barra. Todo se paga en efectivo, con tarjeta o por transferencia inmediata.</p>
       <a class="btn" href="reservar.html">Solicitar una reserva</a>
     </div>
     <div class="pic"><img src="d-salon-celebraciones.jpg" alt="El salón preparado para una celebración, con el escenario y la pista" loading="lazy"></div>
@@ -393,6 +397,34 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
 
 <style>
 .concurso .wrap{max-width:1040px}
+.galeria{margin-top:40px;border-top:2px solid var(--line);padding-top:30px}
+.galeria h3{font:800 clamp(24px,3vw,30px) "Playfair Display",serif;color:var(--red);margin:0}
+.galeria h3 span{font:900 14px Lato,sans-serif;color:var(--mute);letter-spacing:.04em;margin-left:6px}
+.glead{margin:10px 0 18px;color:var(--mute);font-size:17px;max-width:760px}
+.glogin{max-width:620px}.glogin .btn{margin-top:14px;width:100%;justify-content:center}
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;color:var(--ink);font-size:17px}
+.gsal{padding:8px 16px;min-height:auto}
+.gaviso{background:#fff;border:2px solid var(--gold);border-radius:12px;padding:12px 16px;font-weight:700;color:var(--red);margin:14px 0 0}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:16px}
+.gfoto{background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 20px rgba(60,20,10,.08)}
+.gfoto.mio{border-color:var(--red);box-shadow:0 0 0 3px rgba(122,12,16,.18)}
+.gimg{position:relative;aspect-ratio:4/3;background:#efe3cc;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.gimg canvas{width:100%;height:100%;display:block;object-fit:cover}
+.gimg .cargando{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-weight:700}
+.gtxt{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gtxt b{font-size:17px;color:var(--ink)}.gtxt small{color:var(--mute);font-size:14px}
+.gbar{height:12px;border-radius:999px;background:#f1e6d2;overflow:hidden}.gbar i{display:block;height:100%;background:var(--gold);border-radius:999px;transition:width .6s}
+.gfoto.mio .gbar i{background:var(--red)}
+.gnum{font-size:14px;color:var(--mute);font-weight:700}
+.gvot{margin-top:auto;justify-content:center;width:100%}
+.gvot[disabled]{opacity:.55;cursor:default}
+.gtu{margin-top:auto;text-align:center;background:var(--red);color:#fff7ea;border-radius:999px;padding:10px;font-weight:900}
+.gstats{margin-top:22px}.gstats h4{font:800 20px "Playfair Display",serif;color:var(--red);margin:0 0 12px}
+.gstats ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.gstats li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:10px;align-items:center;font-size:15px}
+.gstats li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.gstats p{margin:12px 0 0;color:var(--mute);font-size:14px}
+@media(max-width:560px){.gstats li{grid-template-columns:1fr auto}.gstats li .gbar{grid-column:1/-1;grid-row:2}}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;margin-top:26px;align-items:start}
 @media(max-width:860px){.cgrid{grid-template-columns:1fr}}
 .cbases{background:#fff7e8;border:1.5px solid var(--gold);border-radius:18px;padding:20px 22px}
@@ -418,7 +450,7 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
         <li>Hazte una foto en la peña, en un evento, una celebración o un día cualquiera.</li>
         <li>Súbela con este formulario, con tu nombre y un teléfono o correo para avisarte si ganas.</li>
         <li>Puedes participar con varias fotos.</li>
-        <li>La peña elige la foto ganadora cada dos meses y la anuncia en sus redes y en la peña.</li>
+        <li>Los socios votan su foto favorita en la galería de abajo: un voto por socio en cada concurso, y el voto es secreto. La foto más votada gana y la anunciamos en la peña y en sus redes.</li>
         <li>Al participar, autorizas a la peña a publicar tu foto, siempre citando tu nombre. Asegúrate de que las personas que salen están de acuerdo.</li>
       </ol></div>
     </div>
@@ -436,6 +468,24 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
       <button class="btn red" id="fBtn" type="submit" style="margin-top:16px;width:100%;justify-content:center">Enviar mi foto al concurso</button></div>
       <div id="fdone"><div style="font-size:48px">🎉</div><h3 style="font:800 24px 'Playfair Display',serif;color:var(--red)">¡Foto recibida!</h3><p>Gracias por participar. Si tu foto gana, te avisaremos. ¡Mucha suerte!</p><button type="button" class="btn ghostr" id="fagain">Enviar otra foto</button></div>
     </form>
+  </div>
+  <div class="galeria" id="votacion">
+    <h3>Galería y votación del concurso <span id="gConc"></span></h3>
+    <p class="glead">Aquí puedes ver las fotos que han subido los socios y votar tu favorita. <b>Solo para socios</b>: cada socio tiene <b>un voto por concurso</b> y el voto es <b>secreto</b>, nadie sabe a quién has votado.</p>
+    <form class="card glogin" id="gLogin" novalidate>
+      <div class="fg">
+        <div><label for="g_socio">Nº de socio</label><input id="g_socio" inputmode="numeric" autocomplete="off" placeholder="Viene en tu carnet"></div>
+        <div><label for="g_movil">Tu móvil</label><input id="g_movil" inputmode="tel" autocomplete="tel" placeholder="El que diste al hacerte socio"></div>
+      </div>
+      <p class="formerr" id="gErr" style="display:none"></p>
+      <button class="btn red" id="gBtn" type="submit">Entrar para ver las fotos y votar</button>
+    </form>
+    <div id="gZona" hidden>
+      <div class="gtop"><span id="gHola"></span><button type="button" class="btn ghost gsal" id="gSalir">Salir</button></div>
+      <p class="gaviso" id="gAviso" hidden></p>
+      <div class="ggrid" id="gGrid"></div>
+      <div class="gstats card" id="gStats"></div>
+    </div>
   </div>
 </div></section>
 
@@ -456,9 +506,7 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
     <p style="margin-top:24px" class="acts"><a class="btn" href="reservar.html">Comprobar fecha y reservar →</a><a class="btn ghost" href="reservar.html">Ver la carta con fotos</a></p>
     <div class="conds"><h3>Condiciones de las celebraciones</h3><ul>
       <li>Las celebraciones son para socios.</li>
-      <li>Todo lo que se consume se paga con <b>tickets de 1 €</b>, en packs de 100, con una <b>compra mínima de 300 €</b>.</li>
-      <li>Si los tickets se acaban, se puede seguir pagando en efectivo o con tarjeta. Los tickets que sobren no se devuelven.</li>
-      <li><b>Fianza de 100 €</b> para reservar el local, se devuelve al terminar si todo queda en orden.</li>
+      <li>Se paga en <b>efectivo, con tarjeta o por transferencia inmediata</b>.</li>
       <li>A partir de las 21:00 todos los socios pueden entrar al local. Para otros horarios, habla con José María (680&nbsp;64&nbsp;30&nbsp;55).</li>
     </ul></div>
   </div>
@@ -672,10 +720,10 @@ footer .copy{color:#a88d74;font-size:13.5px}
 
 <style>
 .socios-cnt{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 18px 6px 8px;border-radius:999px;background:var(--red);color:#fff7ea;border:2px solid var(--gold);box-shadow:0 10px 26px rgba(0,0,0,.3);text-decoration:none;font:700 13px Lato,sans-serif;line-height:1.15}.socios-cnt .ci{width:38px;height:38px;border-radius:50%;background:#f3d48a;display:grid;place-items:center;flex:none}.socios-cnt .ci svg{width:22px;height:22px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.socios-cnt b{display:block;font:800 22px "Playfair Display",serif;color:#f3d48a}@media(max-width:600px){.socios-cnt{min-height:0;height:44px;left:12px;bottom:14px;padding:0 12px 0 5px;gap:7px;font-size:12px}.socios-cnt b{display:inline;font-size:17px;margin-right:3px}.socios-cnt .ci{width:32px;height:32px}.socios-cnt .ci svg{width:18px;height:18px}.socios-cnt .cl{display:none}footer{padding-bottom:84px}}
-.wa{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border-radius:999px;background:#25D366;color:#fff;border:2px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.3);font:900 15px Lato,sans-serif;text-decoration:none}
-.wa svg{width:24px;height:24px}
+.wa{position:fixed;right:16px;bottom:16px;z-index:50;display:grid;place-items:center;width:62px;height:62px;padding:0;border-radius:50%;background:#25D366;color:#fff;border:3px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.3);text-decoration:none}.wa:hover{background:#1ebe5b}
+.wa svg{width:32px;height:32px}.wa span{display:none}
 .cinfo svg.wai{color:#25D366!important}
-@media(max-width:600px){.wa span{display:none}.wa{padding:0 14px}}
+@media(max-width:600px){.wa{width:56px;height:56px;right:12px;bottom:14px}.wa svg{width:29px;height:29px}}
 </style>
 <a class="socios-cnt" href="#sform" aria-label="Socios de la peña. Hazte socio"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c2.6-.2 4.6 1.4 5 4.8"/></svg></span><span><b id="sociosN">800</b>socios<span class="cl"> y creciendo</span></span></a>
 <a class="wa" href="https://wa.me/34611458780" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 611 45 87 80"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>WhatsApp</span></a>
@@ -687,6 +735,16 @@ const CONFIG={scriptUrl:"https://script.google.com/macros/s/AKfycbzSOX_4Z1Hvywev
 
 /* ====== AGENDA: para añadir un evento, copia un bloque y cambia los datos ====== */
 const EVENTOS=[
+ {fecha:"2026-12-24",titulo:"Nochebuena en la peña",sub:"Que nadie se quede solo esta noche",
+  horario:[["20:00","Cena para compartir, con bebidas incluidas",false],["Luego","Grupo flamenco en directo y karaoke",false]],
+  precio:"30 € por persona · Solo para socios e invitados",foto:"https://images.unsplash.com/photo-1601118964938-228a89955311?w=900&h=420&fit=crop&q=70",
+  reservar:"https://docs.google.com/forms/d/e/1FAIpQLSceUypZwp4dYDoLaxREitByJD4DUtoCp3Lm3MQ4Md_w3wKZBg/viewform?usp=pp_url&entry.503835563=Nochebuena+%C2%B7+jueves+24+de+diciembre+%C2%B7+20:00+%C2%B7+Cena,+flamenco+en+directo+y+karaoke+(30+%E2%82%AC+por+persona)",
+  lugar:"Peña Flamenca La Sevillana · Calle Ámsterdam, 25", ini:"200000", fin:"235900"},
+ {fecha:"2026-12-31",titulo:"Nochevieja y Año Nuevo",sub:"Despedimos el año juntos, con cena y cotillón",
+  horario:[["20:00","Cena de Nochevieja",false],["Luego","Cotillón con grupo en directo para recibir el Año Nuevo",false]],
+  precio:"Plazas limitadas · Solo para socios e invitados",foto:"https://images.unsplash.com/photo-1608416026650-66b4e0c0c301?w=900&h=420&fit=crop&q=70",
+  reservar:"https://docs.google.com/forms/d/e/1FAIpQLSceUypZwp4dYDoLaxREitByJD4DUtoCp3Lm3MQ4Md_w3wKZBg/viewform?usp=pp_url&entry.503835563=Nochevieja+%C2%B7+jueves+31+de+diciembre+%C2%B7+20:00+%C2%B7+Cena+y+cotill%C3%B3n+con+grupo+en+directo",
+  lugar:"Peña Flamenca La Sevillana · Calle Ámsterdam, 25", ini:"200000", fin:"235900"},
  {fecha:"2026-12-19",titulo:"Gran Zambomba Peñista",sub:"Música en directo y convivencia navideña",
   horario:[["14:00","Arroz y dos cervecitas",true],["16:00","Zambomba con actuación musical en directo",false]],
   lugar:"Peña Flamenca La Sevillana · Calle Ámsterdam, 25", ini:"140000", fin:"200000"},
@@ -738,14 +796,14 @@ const WEB='www.peñaflamencalasevillana.es';
 const wshare=e=>{const [y,m,d]=e.fecha.split('-').map(Number);const f=new Date(y,m-1,d).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});return 'https://wa.me/?text='+encodeURIComponent('💃 '+e.titulo+' en la Peña Flamenca La Sevillana\n📅 '+f+'\n'+e.horario.map(h=>'⏰ '+h[0]+' '+h[1]+(h[2]?' (gratis para socios)':'')).join('\n')+'\n📍 C/ Ámsterdam 25, Los Bermejales, Sevilla\n\nMás información y hazte socio: '+WEB)};
 const dparts=e=>{const [y,m,d]=e.fecha.split('-').map(Number);const dt=new Date(y,m-1,d);return {mes:meses[m-1],dia:d,sem:dias[dt.getDay()]}};
 if(proximos.length){
- $('events').innerHTML=proximos.map(e=>{const p=dparts(e);return `<article class="ev">
+ $('events').innerHTML=proximos.map(e=>{const p=dparts(e);return `<article class="ev${e.foto?' hasimg':''}">${e.foto?`<div class="evimg" style="background-image:url('${e.foto}')" role="img" aria-label="${esc(e.titulo)}"></div>`:''}
   <div class="bigdate"><small>${p.mes}</small><b>${p.dia}</b><i>${p.sem}</i></div>
   <div><h3>${esc(e.titulo)}</h3><p class="sub">${esc(e.sub)}</p>
    <ul class="sched">${e.horario.map(h=>`<li><time>${h[0]}</time><span>${esc(h[1])}${h[2]?'<span class="free">Gratis para socios</span>':''}</span></li>`).join('')}</ul>
-   <p class="place">${esc(e.lugar)}</p>
-   <div class="acts"><a class="btn" href="${gcal(e)}" target="_blank" rel="noopener">Añadir a mi calendario</a><a class="btn wab" href="${wshare(e)}" target="_blank" rel="noopener">Compartir por WhatsApp</a><button type="button" class="btn ghost" data-share="${esc(e.fecha)}">Compartir</button><a class="btn ghost" href="#sform">Hazte socio y disfrútala</a></div></div></article>`}).join('');
+   ${e.precio?`<p class="precio">${esc(e.precio)}</p>`:''}<p class="place">${esc(e.lugar)}</p>
+   <div class="acts">${e.reservar?`<a class="btn gold big" href="${e.reservar}" target="_blank" rel="noopener">Reservar plaza</a>`:''}<a class="btn" href="${gcal(e)}" target="_blank" rel="noopener">Añadir a mi calendario</a><a class="btn wab" href="${wshare(e)}" target="_blank" rel="noopener">Compartir por WhatsApp</a><button type="button" class="btn ghost" data-share="${esc(e.fecha)}">Compartir</button>${e.reservar?'':'<a class="btn ghost" href="#sform">Hazte socio y disfrútala</a>'}</div></div></article>`}).join('');
  const e=proximos[0],p=dparts(e);
- $('heroEvent').innerHTML=`<a class="ticket" href="#agenda" style="display:block;text-decoration:none"><div class="t"><div class="cal"><small>${p.mes}</small><b>${p.dia}</b><i>${p.sem}</i></div><div><h3>${esc(e.titulo)}</h3><p>${e.horario.map(h=>h[0]).join(' y ')} · ${esc(e.sub)}</p></div></div><span style="display:inline-block;margin-top:12px;font-weight:900;color:var(--red)">Ver detalles →</span></a>`;
+ $('heroEvent').innerHTML=`<a class="ticket" href="#agenda" style="display:block;text-decoration:none"><div class="t"><div class="cal"><small>${p.mes}</small><b>${p.dia}</b><i>${p.sem}</i></div><div><h3>${esc(e.titulo)}</h3><p>${e.horario.filter(h=>/\d/.test(h[0])).map(h=>h[0]).join(' y ')} · ${esc(e.sub)}</p></div></div><span style="display:inline-block;margin-top:12px;font-weight:900;color:var(--red)">Ver detalles →</span></a>`;
 }else{
  $('events').innerHTML='<p class="lead" style="margin-top:24px">Muy pronto anunciaremos nuestros próximos eventos. ¡Hazte socio y te avisamos!</p>';
 }
@@ -794,7 +852,7 @@ const FAQ=[
  ["¿Cómo me hago socio?","Todo se hace online, para entrar en la peña te tiene que presentar un socio, que será tu padrino, rellena tu ficha en esta página con tus datos, y el nombre y número de socio de tu padrino, después solo tienes que pasarte por la peña para abonar los 10 € en efectivo o con tarjeta y recoger tu carnet, si aún no conoces a ningún socio, ven a vernos, puedes conocer el local y a nuestra gente."],
  ["¿Puedo reservar la peña para una celebración?","Sí, las celebraciones privadas son para socios, desde la página de reserva puedes elegir tu menú de nuestra carta según tu presupuesto por persona, te llamamos para confirmar la disponibilidad y los detalles."],
  ["¿Cómo se paga una celebración?","Se paga en efectivo, con tarjeta o por transferencia inmediata."],
- ["¿Qué bebidas hay?","Refrescos, bebidas energéticas, cerveza, zumos, batidos, vino, agua, agua con gas, cubatas y cubatas etiqueta negra. No hay que elegirlas al reservar, el día del evento cada invitado pide lo que quiera y lo paga con tickets, efectivo o tarjeta."],
+ ["¿Qué bebidas hay?","Refrescos, bebidas energéticas, cerveza, zumos, batidos, vino, agua, agua con gas, cubatas y cubatas etiqueta negra. No hay que elegirlas al reservar, el día del evento cada invitado pide lo que quiera en la barra y lo paga en efectivo, con tarjeta o por transferencia inmediata."],
  ["¿Tenéis opciones sin gluten?","Sí, buena parte de nuestra carta tiene versión sin gluten."],
  ["¿Es obligatorio aceptar que salga en fotos?","No, es opcional y no influye en tu alta como socio. En la peña se graban y fotografían muchos de nuestros momentos, si lo autorizas podremos publicar los que salgas. Si no quieres que salga tu imagen en las fotos o vídeos que se hagan, avísanos por escrito al correo <a href=\"mailto:flamencalasevillana@gmail.com\">flamencalasevillana@gmail.com</a> y lo tendremos en cuenta."],
  ["¿Dónde estáis?","En la calle Ámsterdam, 25, en el barrio de Los Bermejales (41012 Sevilla)."],
@@ -825,6 +883,52 @@ async function send(payload){
   const res=await fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:ctl.signal});
   clearTimeout(tm);const j=await res.json();return !!j.ok}catch(e){return false}
 }
+/* Galería y votación del concurso: solo socios, un voto por concurso, voto secreto */
+(()=>{
+ const LS='lsGaleria';let ses=null,datos=null;const cache={};
+ const api=async b=>{if(!CONFIG.scriptUrl.startsWith('https://'))return null;try{const c=new AbortController();const t=setTimeout(()=>c.abort(),30000);const r=await fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b),signal:c.signal});clearTimeout(t);return await r.json()}catch(e){return null}};
+ const err=m=>{const e=$('gErr');e.textContent=m||'';e.style.display=m?'':'none'};
+ const guarda=()=>{try{localStorage.setItem(LS,JSON.stringify(ses))}catch(e){}};
+ const pinta=()=>{
+  const d=datos;$('gLogin').hidden=true;$('gZona').hidden=false;$('gConc').textContent='· '+d.concurso;
+  $('gHola').textContent='Socio nº '+d.socio+(d.miVoto?' · Ya has votado en este concurso':' · Elige tu foto favorita');
+  if(!d.fotos.length){$('gGrid').innerHTML='<p class="glead">Todavía no hay fotos en este concurso. ¡Sube la tuya con el formulario de arriba!</p>';$('gStats').hidden=true;return}
+  const max=Math.max(1,...d.fotos.map(f=>f.votos));
+  $('gGrid').innerHTML=d.fotos.map(f=>{const pct=d.total?Math.round(f.votos*100/d.total):0;const mio=d.miVoto===f.id;
+   return `<article class="gfoto${mio?' mio':''}"><div class="gimg" data-id="${esc(f.id)}"><span class="cargando">Cargando foto…</span><canvas width="640" height="480" aria-label="${esc(f.titulo||'Foto del concurso')}"></canvas></div>
+   <div class="gtxt"><b>${esc(f.titulo||'Sin título')}</b><small>Foto de ${esc(f.autor)}</small>
+   <div class="gbar" aria-hidden="true"><i style="width:${Math.round(f.votos*100/max)}%"></i></div><span class="gnum">${f.votos} ${f.votos===1?'voto':'votos'}${d.total?' · '+pct+' %':''}</span>
+   ${mio?'<span class="gtu">Tu voto</span>':f.propia?'<button class="btn ghost gvot" disabled>Es tu foto</button>':(d.miVoto?'':`<button class="btn red gvot" data-v="${esc(f.id)}">Votar esta foto</button>`)}</div></article>`}).join('');
+  const orden=[...d.fotos].sort((a,b)=>b.votos-a.votos);
+  $('gStats').hidden=false;
+  $('gStats').innerHTML=`<h4>Cómo va la votación</h4><ol>${orden.map(f=>{const pct=d.total?Math.round(f.votos*100/d.total):0;return `<li><span>${esc(f.titulo||'Sin título')}</span><div class="gbar"><i style="width:${pct}%"></i></div><span class="gnum">${pct} %</span></li>`}).join('')}</ol><p>${d.total} ${d.total===1?'voto':'votos'} en total. Solo se ve el número de votos de cada foto, nunca quién ha votado.</p>`;
+  document.querySelectorAll('.gimg').forEach(cargaFoto);
+ };
+ const dibuja=(cv,src)=>{const im=new Image();im.onload=()=>{const x=cv.getContext('2d');const W=cv.width,H=cv.height;const s=Math.max(W/im.width,H/im.height);const w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+   x.save();x.globalAlpha=.22;x.fillStyle='#fff';x.font='700 30px Lato,sans-serif';x.translate(W/2,H/2);x.rotate(-.42);for(let yy=-H;yy<H;yy+=110)for(let xx=-W;xx<W;xx+=440)x.fillText('La Sevillana · solo socios',xx,yy);x.restore();
+   cv.previousElementSibling&&cv.previousElementSibling.remove()};im.src=src};
+ const cargaFoto=async el=>{const id=el.dataset.id,cv=el.querySelector('canvas');if(cache[id])return dibuja(cv,cache[id]);
+  const r=await api({formulario:'fotogaleria',socio:ses.socio,k:ses.k,id});if(r&&r.ok&&r.img){cache[id]=r.img;dibuja(cv,r.img)}else{const c=el.querySelector('.cargando');if(c)c.textContent='No se pudo cargar la foto'}};
+ const entra=async(b,btn)=>{if(btn){btn.disabled=true;btn.textContent='Comprobando…'}err('');
+  const r=await api(b);if(btn){btn.disabled=false;btn.textContent='Entrar para ver las fotos y votar'}
+  if(r===null&&!CONFIG.scriptUrl.startsWith('https://')){err('La galería solo funciona en la página publicada.');return false}
+  if(!r){err('No hemos podido conectar. Revisa tu conexión e inténtalo de nuevo.');return false}
+  if(!r.ok){if(b.k){ses=null;try{localStorage.removeItem(LS)}catch(e){};return false}err('No encontramos ese número de socio con ese móvil. Escribe el móvil que diste al hacerte socio o escríbenos por WhatsApp al 611 45 87 80.');return false}
+  ses={socio:r.socio,k:r.k};guarda();datos=r;pinta();return true};
+ $('gLogin').addEventListener('submit',e=>{e.preventDefault();const s=$('g_socio').value.replace(/\D/g,''),m=$('g_movil').value.replace(/\D/g,'').slice(-9);
+  if(!s){err('Escribe tu número de socio.');return}if(m.length<9){err('Escribe tu móvil de 9 cifras.');return}entra({formulario:'galeria',socio:s,movil:m},$('gBtn'))});
+ $('gGrid').addEventListener('click',async e=>{const b=e.target.closest('[data-v]');if(!b||b.disabled)return;
+  const f=datos.fotos.find(x=>x.id===b.dataset.v);if(!confirmar(f))return;
+  document.querySelectorAll('.gvot').forEach(x=>x.disabled=true);b.textContent='Guardando tu voto…';
+  const r=await api({formulario:'votar',socio:ses.socio,k:ses.k,id:b.dataset.v});
+  const av=$('gAviso');
+  if(r&&r.ok){datos=r;pinta();av.hidden=false;av.textContent=r.votado?'¡Gracias! Tu voto se ha guardado. Es secreto y ya no se puede cambiar.':r.aviso==='yaVotado'?'Ya habías votado en este concurso. Solo se admite un voto por socio.':r.aviso==='propia'?'No puedes votar tu propia foto.':'';av.scrollIntoView({behavior:'smooth',block:'center'})}
+  else{av.hidden=false;av.textContent='No se ha podido guardar el voto. Inténtalo de nuevo en un momento.';pinta()}});
+ const confirmar=f=>{return window.confirm('¿Quieres votar la foto «'+(f.titulo||'Sin título')+'»?\n\nSolo tienes un voto en este concurso y no se puede cambiar.')};
+ $('gSalir').onclick=()=>{ses=null;datos=null;try{localStorage.removeItem(LS)}catch(e){};$('gZona').hidden=true;$('gLogin').hidden=false;$('g_movil').value=''};
+ const g=$('votacion');['contextmenu','dragstart'].forEach(t=>g.addEventListener(t,e=>{if(e.target.closest('.gimg'))e.preventDefault()}));
+ try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&s.socio&&s.k){ses=s;entra({formulario:'galeria',socio:s.socio,k:s.k})}}catch(e){}
+})();
 const setErr=(el,m)=>{const box=el.closest('div');box.classList.toggle('err',!!m);const g=box.querySelector('.msg');if(g)g.textContent=m||''};
 
 /* ====== CONCURSO DE FOTOS ====== */
