@@ -77,17 +77,24 @@ header{position:sticky;top:0;z-index:30;background:rgba(92,7,10,.97);color:#fff7
 .brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;margin-right:auto}
 .brand img{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold)}
 .brand span{font:400 26px/1 "Great Vibes",cursive;color:var(--gold2)}
-.links{display:flex;gap:2px;flex-wrap:wrap}.links a{color:#fff7ea;text-decoration:none;padding:9px 11px;border-radius:8px;font-weight:700;font-size:15px}
-.links a:hover{background:rgba(255,255,255,.1)}.links a.cta{background:var(--gold);color:#2a1406;margin-left:4px}
+.links{display:flex;gap:2px;align-items:center}.links>a,.ddb{color:#fff7ea;text-decoration:none;padding:9px 12px;border-radius:8px;font-weight:700;font-size:16px;white-space:nowrap}
+.links a:hover,.ddb:hover,.dd.open .ddb{background:rgba(255,255,255,.1)}.links a.cta{background:var(--gold);color:#2a1406;margin-left:6px}.links a.cta:hover{background:var(--gold2)}
+.dd{position:relative}.ddb{background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:Lato,sans-serif}
+.ddb svg{width:11px;height:8px;transition:transform .2s}.dd.open .ddb svg{transform:rotate(180deg)}
+.sub{display:none;position:absolute;left:0;top:calc(100% + 6px);min-width:230px;background:var(--cream);border:2px solid var(--gold);border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:40}
+.sub::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.sub a{display:block;color:var(--red);text-decoration:none;font-weight:700;font-size:16px;padding:11px 14px;border-radius:9px}.sub a:hover{background:#f1e2c4}
+.dd.open .sub{display:block}
+@media(hover:hover) and (min-width:1001px){.dd:hover .sub{display:block}.dd:hover .ddb svg{transform:rotate(180deg)}}
 #menuBtn{display:none;background:none;border:1px solid var(--gold);color:#fff7ea;border-radius:8px;width:44px;height:40px;font-size:20px;cursor:pointer}
-@media(max-width:1360px) and (min-width:1001px){.links{flex-wrap:nowrap}.links a{padding:8px 7px;font-size:14px;white-space:nowrap}}
-@media(max-width:1000px){#menuBtn{display:block}.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--red2);flex-direction:column;padding:6px max(5vw,16px) 14px}.links.open{display:flex}.links a{padding:13px 10px}.links a.cta{margin:6px 0 0;text-align:center}}
+
+@media(max-width:1000px){#menuBtn{display:block}.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--red2);flex-direction:column;padding:6px max(5vw,16px) 14px}.links.open{display:flex;align-items:stretch;max-height:calc(100vh - 70px);overflow-y:auto}.links>a,.ddb{padding:14px 10px;font-size:17px;width:100%;justify-content:space-between;text-align:left}.links a.cta{margin:8px 0 0;text-align:center;justify-content:center}.sub{position:static;box-shadow:none;margin:0 0 6px;min-width:0}}
 </style>
 <header><nav class="nav" aria-label="Principal">
   <a class="brand" href="#inicio" aria-label="Peña Flamenca La Sevillana, inicio"><img src="logo-s.jpg" alt=""><span>La Sevillana</span></a>
   <button id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
   <div class="links" id="links">
-    <a href="#inicio">Inicio</a><a href="#agenda">Agenda</a><a href="#historia">Historia</a><a href="#instalaciones">Celebraciones</a><a href="reservar.html">Menú</a><a href="#artistas">Artistas</a><a href="#actualizar">Socios</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a><a class="cta" href="#sform">Hazte socio</a>
+    <a href="#inicio">Inicio</a><div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="dd0">La peña<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="sub" id="dd0"><a href="#historia">Nuestra historia</a><a href="#filosofia">Nuestra forma de vivirlo</a><a href="#galeria">La peña por dentro</a></div></div><div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="dd1">Agenda<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="sub" id="dd1"><a href="#agenda">Próximos eventos</a><a href="#cal">Calendario del mes</a><a href="#concurso">Concurso de fotos</a></div></div><div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="dd2">Celebraciones<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="sub" id="dd2"><a href="#instalaciones">Instalaciones</a><a href="reservar.html">Menú y presupuesto</a><a href="#artistas">Artistas</a><a href="#reserva">Pedir una reserva</a></div></div><div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="dd3">Socios<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="sub" id="dd3"><a href="#sform">Hazte socio</a><a href="carnet.html">Mi carnet digital</a><a href="#votacion">Votar en el concurso</a><a href="#actualizar">Actualizar mis datos</a></div></div><div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="dd4">Ayuda<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="sub" id="dd4"><a href="#faq">Preguntas frecuentes</a><a href="#contacto">Contacto y cómo llegar</a></div></div><a class="cta" href="#sform">Hazte socio</a>
   </div>
 </nav></header>
 
@@ -871,7 +878,9 @@ track.innerHTML=fotos.map(([s,c])=>`<figure><img src="${U(''+s+'.jpg')}" alt="${
 
 const mb=$('menuBtn'),links=$('links');
 mb.onclick=()=>{const o=links.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
-links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+const cierraDD=x=>document.querySelectorAll('.dd.open').forEach(d=>{if(d!==x){d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false')}});
+links.addEventListener('click',e=>{const b=e.target.closest('.ddb');if(b){const d=b.parentElement;cierraDD(d);const o=d.classList.toggle('open');b.setAttribute('aria-expanded',o);return}if(e.target.closest('a')){cierraDD();links.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))cierraDD()});document.addEventListener('keydown',e=>{if(e.key==='Escape')cierraDD()});
 document.querySelectorAll('a[href="#privacidad"]').forEach(a=>a.addEventListener('click',()=>{$('privacidad').open=true}));
 
 function dniOk(s){s=String(s).toUpperCase().replace(/[^0-9A-Z]/g,'');return /^\d{8}[A-Z]$/.test(s)||/^[XYZ]\d{7}[A-Z]$/.test(s)}
