@@ -63,7 +63,7 @@ input:focus{outline:3px solid var(--gold2);border-color:var(--gold)}
   <h1>Mi carnet de socio</h1>
   <p class="lead">Lleva tu carnet de la peña siempre en el móvil. Escribe tu número de socio y el móvil que nos diste al apuntarte.</p>
   <form class="box" id="fCarnet" novalidate>
-    <div class="f"><label for="cNum">Número de socio</label><input id="cNum" inputmode="numeric" autocomplete="off" placeholder="Ej.: 125" maxlength="5"><div class="help">Viene en tu carnet de papel.</div></div>
+    <div class="f"><label for="cNum">Número de socio</label><input id="cNum" inputmode="numeric" autocomplete="off" placeholder="Ej.: 125" maxlength="5"><div class="help">Viene en el correo de bienvenida o en tu carnet de papel. Si no lo sabes, escríbenos por WhatsApp al 611 45 87 80.</div></div>
     <div class="f"><label for="cMov">Tu móvil</label><input id="cMov" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej.: 600 12 34 56"></div>
     <button class="btn red" type="submit" id="cBtn">Ver mi carnet</button>
     <div class="msg" id="cMsg" role="alert"></div>
@@ -151,6 +151,7 @@ $('cDl').addEventListener('click',()=>{const a=document.createElement('a');a.hre
 $('cOtro').addEventListener('click',()=>{try{localStorage.removeItem('lsCarnet')}catch(e){}$('ver').hidden=true;$('pedir').hidden=false;$('cNum').value='';$('cMov').value=''});
 (async()=>{
   const q=new URLSearchParams(location.search);
+  if(q.get('n')&&/^\d{1,5}$/.test(q.get('n'))){$('cNum').value=q.get('n');setTimeout(()=>{try{$('cMov').focus()}catch(e){}},300)}
   if(q.get('v')&&q.get('k')){
     $('pedir').hidden=true;$('verificar').hidden=false;
     const j=await post({formulario:'verificar',socio:q.get('v'),k:q.get('k')});const r=$('verRes');
