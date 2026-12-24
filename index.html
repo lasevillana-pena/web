@@ -474,7 +474,7 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
         <li>Hazte una foto en la peña, en un evento, una celebración o un día cualquiera.</li>
         <li><b>Solo para socios:</b> súbela con tu número de socio y el móvil que diste al hacerte socio. Así nadie puede subir fotos en nombre de otro.</li>
         <li>Puedes participar con varias fotos.</li>
-        <li>Los socios votan su foto favorita en la galería de abajo: un voto por socio en cada concurso, y el voto es secreto. La foto más votada gana y la anunciamos en la peña y en sus redes.</li>
+        <li>Los socios votan sus fotos favoritas en la galería de abajo: cada socio puede votar hasta 10 fotos distintas en cada concurso, y los votos son secretos. La foto más votada gana y la anunciamos en la peña y en sus redes.</li>
         <li>Al participar, autorizas a la peña a publicar tu foto, siempre citando tu nombre. Asegúrate de que las personas que salen están de acuerdo.</li>
       </ol></div>
     </div>
@@ -494,7 +494,7 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
   </div>
   <div class="galeria" id="votacion">
     <h3>Galería y votación del concurso <span id="gConc"></span></h3>
-    <p class="glead">Aquí puedes ver las fotos que han subido los socios y votar tu favorita. <b>Solo para socios</b>: cada socio tiene <b>un voto por concurso</b> y el voto es <b>secreto</b>, nadie sabe a quién has votado.</p>
+    <p class="glead">Aquí puedes ver las fotos que han subido los socios y votar tu favorita. <b>Solo para socios</b>: cada socio puede votar <b>hasta 10 fotos distintas</b> en cada concurso, y los votos son <b>secretos</b>, nadie sabe a quién has votado.</p>
     <form class="card glogin" id="gLogin" novalidate>
       <div class="fg">
         <div><label for="g_socio">Nº de socio</label><input id="g_socio" inputmode="numeric" autocomplete="off" placeholder="Viene en tu carnet"></div>
@@ -921,14 +921,14 @@ async function send(payload){
  const guarda=()=>{try{localStorage.setItem(LS,JSON.stringify(ses))}catch(e){}};
  const pinta=()=>{
   const d=datos;$('gLogin').hidden=true;$('gZona').hidden=false;$('gConc').textContent='· '+d.concurso;
-  $('gHola').textContent='Socio nº '+d.socio+(d.miVoto?' · Ya has votado en este concurso':' · Elige tu foto favorita');
+  const mv=d.misVotos||[],qd=d.quedan||0;$('gHola').textContent='Socio nº '+d.socio+' · '+(qd?'Te quedan '+qd+' de '+(d.maxVotos||10)+' votos':'Ya has usado tus '+(d.maxVotos||10)+' votos');
   if(!d.fotos.length){$('gGrid').innerHTML='<p class="glead">Todavía no hay fotos en este concurso. ¡Sube la tuya con el formulario de arriba!</p>';$('gStats').hidden=true;return}
   const max=Math.max(1,...d.fotos.map(f=>f.votos));
-  $('gGrid').innerHTML=d.fotos.map(f=>{const pct=d.total?Math.round(f.votos*100/d.total):0;const mio=d.miVoto===f.id;
+  $('gGrid').innerHTML=d.fotos.map(f=>{const pct=d.total?Math.round(f.votos*100/d.total):0;const mio=mv.includes(f.id);
    return `<article class="gfoto${mio?' mio':''}"><div class="gimg" data-id="${esc(f.id)}"><span class="cargando">Cargando foto…</span><canvas width="640" height="480" aria-label="${esc(f.titulo||'Foto del concurso')}"></canvas></div>
    <div class="gtxt"><b>${esc(f.titulo||'Sin título')}</b><small>Foto de ${esc(f.autor)}</small>
    <div class="gbar" aria-hidden="true"><i style="width:${Math.round(f.votos*100/max)}%"></i></div><span class="gnum">${f.votos} ${f.votos===1?'voto':'votos'}${d.total?' · '+pct+' %':''}</span>
-   ${mio?'<span class="gtu">Tu voto</span>':f.propia?'<button class="btn ghost gvot" disabled>Es tu foto</button>':(d.miVoto?'':`<button class="btn red gvot" data-v="${esc(f.id)}">Votar esta foto</button>`)}</div></article>`}).join('');
+   ${mio?'<span class="gtu">Tu voto</span>':f.propia?'<button class="btn ghost gvot" disabled>Es tu foto</button>':(qd?`<button class="btn red gvot" data-v="${esc(f.id)}">Votar esta foto</button>`:'')}</div></article>`}).join('');
   const orden=[...d.fotos].sort((a,b)=>b.votos-a.votos);
   $('gStats').hidden=false;
   $('gStats').innerHTML=`<h4>Cómo va la votación</h4><ol>${orden.map(f=>{const pct=d.total?Math.round(f.votos*100/d.total):0;return `<li><span>${esc(f.titulo||'Sin título')}</span><div class="gbar"><i style="width:${pct}%"></i></div><span class="gnum">${pct} %</span></li>`}).join('')}</ol><p>${d.total} ${d.total===1?'voto':'votos'} en total. Solo se ve el número de votos de cada foto, nunca quién ha votado.</p>`;
@@ -952,9 +952,9 @@ async function send(payload){
   document.querySelectorAll('.gvot').forEach(x=>x.disabled=true);b.textContent='Guardando tu voto…';
   const r=await api({formulario:'votar',socio:ses.socio,k:ses.k,id:b.dataset.v});
   const av=$('gAviso');
-  if(r&&r.ok){datos=r;pinta();av.hidden=false;av.textContent=r.votado?'¡Gracias! Tu voto se ha guardado. Es secreto y ya no se puede cambiar.':r.aviso==='yaVotado'?'Ya habías votado en este concurso. Solo se admite un voto por socio.':r.aviso==='propia'?'No puedes votar tu propia foto.':'';av.scrollIntoView({behavior:'smooth',block:'center'})}
+  if(r&&r.ok){datos=r;pinta();av.hidden=false;av.textContent=r.votado?'¡Gracias! Tu voto se ha guardado y es secreto. '+(r.quedan?'Te quedan '+r.quedan+' votos para otras fotos.':'Ya has usado todos tus votos de este concurso.'):r.aviso==='yaEsta'?'Ya habías votado esta foto. Puedes votar otras distintas.':r.aviso==='sinVotos'?'Ya has usado tus '+(r.maxVotos||10)+' votos de este concurso.':r.aviso==='propia'?'No puedes votar tu propia foto.':'';av.scrollIntoView({behavior:'smooth',block:'center'})}
   else{av.hidden=false;av.textContent='No se ha podido guardar el voto. Inténtalo de nuevo en un momento.';pinta()}});
- const confirmar=f=>{return window.confirm('¿Quieres votar la foto «'+(f.titulo||'Sin título')+'»?\n\nSolo tienes un voto en este concurso y no se puede cambiar.')};
+ const confirmar=f=>{return window.confirm('¿Quieres votar la foto «'+(f.titulo||'Sin título')+'»?\n\nTe quedan '+(datos.quedan||0)+' votos en este concurso. Una vez dado, el voto no se puede quitar.')};
  $('gSalir').onclick=()=>{ses=null;datos=null;try{localStorage.removeItem(LS)}catch(e){};$('gZona').hidden=true;$('gLogin').hidden=false;$('g_movil').value=''};
  const g=$('votacion');['contextmenu','dragstart'].forEach(t=>g.addEventListener(t,e=>{if(e.target.closest('.gimg'))e.preventDefault()}));
  try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&s.socio&&s.k){ses=s;entra({formulario:'galeria',socio:s.socio,k:s.k})}}catch(e){}
