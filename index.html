@@ -750,7 +750,7 @@ footer .copy{color:#a88d74;font-size:13.5px}
 .cinfo svg.wai{color:#25D366!important}
 @media(max-width:600px){.wa{width:56px;height:56px;right:12px;bottom:14px}.wa svg{width:29px;height:29px}}
 </style>
-<div class="visitas" id="visitas" hidden aria-live="polite"><i aria-hidden="true"></i><span><b id="vOn">1</b> en línea ahora</span><span class="vs"> · <b id="vTot">0</b> visitas</span></div>
+<div class="visitas" id="visitas" hidden aria-live="polite"><i aria-hidden="true"></i><span><b id="vOn">1</b> en línea ahora</span><span class="vs"> · <b id="vTot">0</b> visitantes</span></div>
 <a class="socios-cnt" href="#sform" aria-label="Socios de la peña. Hazte socio"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c2.6-.2 4.6 1.4 5 4.8"/></svg></span><span><b id="sociosN">800</b>socios<span class="cl"> y creciendo</span></span></a>
 <a class="wa" href="https://wa.me/34611458780" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 611 45 87 80"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>WhatsApp</span></a>
 <script>
@@ -817,7 +817,7 @@ const gcal=e=>{const d=e.fecha.replace(/-/g,'');return 'https://calendar.google.
 const WEB='www.peñaflamencalasevillana.es';
 /* ====== CONTADOR DE SOCIOS (lo da el programa de Google: 800 + altas nuevas de la web) ====== */
 (()=>{if(!CONFIG.scriptUrl.startsWith('https://'))return;let sid='';try{sid=sessionStorage.getItem('vSid')||'';if(!sid){sid=Math.random().toString(36).slice(2,12)+Date.now().toString(36);sessionStorage.setItem('vSid',sid)}}catch(e){sid=Math.random().toString(36).slice(2,12)}
- const hoy=new Date().toISOString().slice(0,10);let nueva='0';try{if(localStorage.getItem('vDia')!==hoy){nueva='1';localStorage.setItem('vDia',hoy)}}catch(e){}
+ let nueva='0';try{if(!localStorage.getItem('vVisto')&&!localStorage.getItem('vDia')){nueva='1'}localStorage.setItem('vVisto','1')}catch(e){}
  const ping=async()=>{if(document.visibilityState==='hidden')return;try{const c=new AbortController();setTimeout(()=>c.abort(),8000);const j=await fetch(CONFIG.scriptUrl+'?visita=1&s='+sid+'&n='+nueva,{signal:c.signal}).then(r=>r.json());nueva='0';if(j&&j.ok){$('vOn').textContent=j.enLinea;$('vTot').textContent=(+j.visitas).toLocaleString('es-ES');$('visitas').hidden=false}}catch(e){}};
  ping();setInterval(ping,75000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')ping()})})();
 (async()=>{const el=document.getElementById('sociosN');if(!el)return;let n=800;
