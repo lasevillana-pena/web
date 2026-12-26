@@ -68,6 +68,7 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,text
 .faqimg{display:block;width:100%;height:auto;max-width:440px;margin:14px auto 4px;border-radius:14px;box-shadow:0 10px 26px rgba(60,10,10,.25)}
 </style>
 <script>function U(p){return (window.IMG&&IMG[p])||p}</script>
+<link rel="preload" as="image" href="d-escenario-amplio.jpg" fetchpriority="high">
 </head>
 <body>
 
@@ -91,12 +92,13 @@ header{position:sticky;top:0;z-index:30;background:rgba(92,7,10,.97);color:#fff7
 @media(max-width:1000px){#menuBtn{display:block}.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--red2);flex-direction:column;padding:6px max(5vw,16px) 14px}.links.open{display:flex;align-items:stretch;max-height:calc(100vh - 70px);overflow-y:auto}.links>a,.ddb{padding:14px 10px;font-size:17px;width:100%;justify-content:space-between;text-align:left}.links a.cta{margin:8px 0 0;text-align:center;justify-content:center}.sub{position:static;box-shadow:none;margin:0 0 6px;min-width:0}}
 </style>
 <header><nav class="nav" aria-label="Principal">
-  <a class="brand" href="#inicio" aria-label="Peña Flamenca La Sevillana, inicio"><img src="logo-s.jpg" alt=""><span>La Sevillana</span></a>
+  <a class="brand" href="#inicio" aria-label="Peña Flamenca La Sevillana, inicio"><img src="logo-s.jpg" alt="" width="160" height="160"><span>La Sevillana</span></a>
   <button id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
   <div class="links" id="links">
     <a href="#inicio">Inicio</a><div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="dd0">La peña<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="sub" id="dd0"><a href="#historia">Nuestra historia</a><a href="#filosofia">Nuestra forma de vivirlo</a><a href="#galeria">La peña por dentro</a></div></div><div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="dd1">Agenda<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="sub" id="dd1"><a href="#agenda">Próximos eventos</a><a href="#cal">Calendario del mes</a><a href="#concurso">Concurso de fotos</a></div></div><div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="dd2">Celebraciones<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="sub" id="dd2"><a href="#instalaciones">Instalaciones</a><a href="reservar.html">Menú y presupuesto</a><a href="#artistas">Artistas</a><a href="#reserva">Pedir una reserva</a></div></div><div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="dd3">Socios<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="sub" id="dd3"><a href="#sform">Hazte socio</a><a href="carnet.html">Mi carnet digital</a><a href="#votacion">Votar en el concurso</a><a href="#actualizar">Actualizar mis datos</a></div></div><div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="dd4">Ayuda<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="sub" id="dd4"><a href="#faq">Preguntas frecuentes</a><a href="#contacto">Contacto y cómo llegar</a></div></div><a class="cta" href="#sform">Hazte socio</a>
   </div>
 </nav></header>
+<main id="contenido">
 
 <style>
 .hero{position:relative;color:#fff7ea;background:#2a0405;overflow:hidden;padding-top:clamp(40px,7vw,90px);padding-bottom:clamp(40px,7vw,90px)}
@@ -119,7 +121,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(92,7,10,.97);color:#fff7
 .cal small{display:block;background:var(--red);color:#fff;font:900 11px Lato,sans-serif;padding:4px 0;letter-spacing:.06em}
 .cal b{display:block;font:800 36px/1.1 "Playfair Display",serif;color:var(--red);padding:2px 0}
 .cal i{display:block;font:700 12px Lato,sans-serif;font-style:normal;color:var(--mute);padding-bottom:4px}
-.ticket h3{font-size:22px;color:var(--red)}.ticket p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.ticket h3,.ticket .th{font-size:22px;color:var(--red)}.ticket p{margin:4px 0 0;font-size:15px;color:var(--mute)}
 .ticket a{display:inline-block;margin-top:14px;font-weight:900;color:var(--red)}
 @media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero .bg::after{background:linear-gradient(180deg,rgba(45,3,5,.9),rgba(92,7,10,.8))}}
 </style>
@@ -260,7 +262,7 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
 </style>
 <section class="band cream historia" id="historia">
   <div class="wrap">
-  <figure><img src="d-salon-escenario.jpg" alt="El salón de la peña con el escenario al fondo y los farolillos de lunares" loading="lazy"><div class="since"><small>Desde</small><b>diciembre<br>2024</b></div></figure>
+  <figure><img src="d-salon-escenario.jpg" alt="El salón de la peña con el escenario al fondo y los farolillos de lunares" loading="lazy" width="1400" height="1050"><div class="since"><small>Desde</small><b>diciembre<br>2024</b></div></figure>
   <div class="txt">
     <span class="orn" aria-hidden="true"></span>
     <h2>Nuestra historia</h2>
@@ -330,7 +332,7 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
   <span class="orn" aria-hidden="true"></span>
   <h2>Instalaciones y celebraciones privadas</h2>
   <div class="irow">
-    <div class="pic"><img src="d-salon-barra.jpg" alt="El salón y la barra de la peña" loading="lazy"></div>
+    <div class="pic"><img src="d-salon-barra.jpg" alt="El salón y la barra de la peña" loading="lazy" width="1400" height="1050"></div>
     <div>
       <h3>Nuestras instalaciones</h3>
       <ul class="feat">
@@ -351,7 +353,7 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
       <p class="pnote">Las celebraciones privadas son solo para socios. Elige el menú según tu presupuesto por persona; la bebida se pide en la barra. Todo se paga en efectivo, con tarjeta o por transferencia inmediata.</p>
       <a class="btn" href="reservar.html">Solicitar una reserva</a>
     </div>
-    <div class="pic"><img src="d-salon-celebraciones.jpg" alt="El salón preparado para una celebración, con el escenario y la pista" loading="lazy"></div>
+    <div class="pic"><img src="d-salon-celebraciones.jpg" alt="El salón preparado para una celebración, con el escenario y la pista" loading="lazy" width="1400" height="1050"></div>
   </div>
 </div></section>
 <style>
@@ -725,6 +727,7 @@ footer .legal p,footer .legal li{color:#dcc3a6;max-width:60em}footer .legal b{co
 footer a{color:var(--gold2)}.flinks{font-weight:700}.flinks a{display:inline-block;padding:6px 0}
 footer .copy{color:#a88d74;font-size:13.5px}
 </style>
+</main>
 <footer id="legal"><div class="wrap">
   <div><span class="script">La Sevillana</span><div class="motto">Tu peña, tu gente, tu casa.</div></div>
   <div>Asociación Peña Cultural Flamenca «La Sevillana» · CIF G-26.696.013<br>C/ Ámsterdam, nº 25 · Los Bermejales · 41012 Sevilla · <a href="mailto:flamencalasevillana@gmail.com">flamencalasevillana@gmail.com</a> · <a href="https://wa.me/34611458780" target="_blank" rel="noopener">WhatsApp 611 45 87 80</a></div>
@@ -843,7 +846,7 @@ if(proximos.length){
    ${e.precio?`<p class="precio">${esc(e.precio)}</p>`:''}${e.max?`<div class="plazas" data-clave="${esc(e.clave)}" data-pago="${esc(e.pagoId||'')}" data-max="${e.max}"><div class="pltop"><b class="pln">Apuntados: …</b><span class="plq">Máximo ${e.max} personas</span></div><div class="plbar"><i style="width:0"></i></div></div>`:''}<p class="place">${esc(e.lugar)}</p>
    <div class="acts">${e.reservar?(CONFIG.pagoSenal&&e.pagoId?`<button type="button" class="btn gold big plbtn" data-senal="${esc(e.pagoId)}">Reservar plaza</button>`:`<a class="btn gold big plbtn" href="${e.reservar}" target="_blank" rel="noopener">Reservar plaza</a>`):''}<a class="btn" href="${gcal(e)}" target="_blank" rel="noopener">Añadir a mi calendario</a><a class="btn wab" href="${wshare(e)}" target="_blank" rel="noopener">Compartir por WhatsApp</a><button type="button" class="btn ghost" data-share="${esc(e.fecha)}">Compartir</button>${e.reservar?'':'<a class="btn ghost" href="#sform">Hazte socio y disfrútala</a>'}</div>${CONFIG.pagoSenal&&e.pagoId?formSenal(e):''}</div></article>`}).join('');
  const e=proximos[0],p=dparts(e);
- $('heroEvent').innerHTML=`<a class="ticket" href="#agenda" style="display:block;text-decoration:none"><div class="t"><div class="cal"><small>${p.mes}</small><b>${p.dia}</b><i>${p.sem}</i></div><div><h3>${esc(e.titulo)}</h3><p>${e.horario.filter(h=>/\d/.test(h[0])).map(h=>h[0]).join(' y ')} · ${esc(e.sub)}</p></div></div><span style="display:inline-block;margin-top:12px;font-weight:900;color:var(--red)">Ver detalles →</span></a>`;
+ $('heroEvent').innerHTML=`<a class="ticket" href="#agenda" style="display:block;text-decoration:none"><div class="t"><div class="cal"><small>${p.mes}</small><b>${p.dia}</b><i>${p.sem}</i></div><div><h2 class="th">${esc(e.titulo)}</h2><p>${e.horario.filter(h=>/\d/.test(h[0])).map(h=>h[0]).join(' y ')} · ${esc(e.sub)}</p></div></div><span style="display:inline-block;margin-top:12px;font-weight:900;color:var(--red)">Ver detalles →</span></a>`;
 }else{
  $('events').innerHTML='<p class="lead" style="margin-top:24px">Muy pronto anunciaremos nuestros próximos eventos. ¡Hazte socio y te avisamos!</p>';
 }
