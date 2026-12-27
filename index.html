@@ -752,10 +752,32 @@ footer .copy{color:#a88d74;font-size:13.5px}
 .wa{position:fixed;right:16px;bottom:16px;z-index:50;display:grid;place-items:center;width:62px;height:62px;padding:0;border-radius:50%;background:#25D366;color:#fff;border:3px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.3);text-decoration:none}.wa:hover{background:#1ebe5b}
 .wa svg{width:32px;height:32px}.wa span{display:none}
 .cinfo svg.wai{color:#25D366!important}
+.ayu{position:fixed;right:16px;bottom:92px;z-index:51;display:flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 6px;border-radius:999px;background:#fff7ea;color:var(--red);border:2px solid var(--gold);box-shadow:0 10px 26px rgba(0,0,0,.25);font:800 14px Lato,sans-serif;cursor:pointer}
+.ayu .q{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff7ea;font:800 18px Lato,sans-serif}
+.ayuP{position:fixed;right:16px;bottom:150px;z-index:121;width:min(360px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 170px));display:flex;flex-direction:column;background:#fffaf2;border:2px solid var(--gold);border-radius:20px;box-shadow:0 22px 50px rgba(40,5,5,.35);overflow:hidden;font-family:Lato,sans-serif}
+.ayuP[hidden]{display:none}
+.ayuH{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--red);color:#fff7ea}.ayuH b{flex:1;font-size:15px}.ayuH small{display:block;font-weight:400;opacity:.85;font-size:12px}
+.ayuH button{background:none;border:0;color:#fff7ea;font-size:24px;line-height:1;cursor:pointer;padding:2px 6px}
+.ayuM{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.ayuM p{margin:0;max-width:88%;padding:9px 12px;border-radius:14px;font-size:15px;line-height:1.4}
+.ayuM .bot{background:#f3e6d3;color:#3a1a12;border-bottom-left-radius:4px;align-self:flex-start}
+.ayuM .yo{background:var(--red);color:#fff7ea;border-bottom-right-radius:4px;align-self:flex-end}
+.ayuM .bot a{color:var(--red);font-weight:800}
+.ayuF{display:flex;gap:8px;padding:10px;border-top:1px solid #ead9bf;background:#fff}
+.ayuF input{flex:1;min-width:0;height:44px;border:1.5px solid #d9c3a0;border-radius:12px;padding:0 12px;font:16px Lato,sans-serif}
+.ayuF button{height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--red);color:#fff7ea;font:800 15px Lato,sans-serif;cursor:pointer}
+.ayuF button:disabled{opacity:.5}.ayuF[hidden]{display:none}
+@media(max-width:600px){.ayu{right:12px;bottom:80px;height:42px;font-size:13px;padding:0 12px 0 5px}.ayu .q{width:30px;height:30px;font-size:16px}.ayuP{right:12px;bottom:132px;max-height:calc(100vh - 150px)}}
 @media(max-width:600px){.wa{width:56px;height:56px;right:12px;bottom:14px}.wa svg{width:29px;height:29px}}
 </style>
 <div class="visitas" id="visitas" hidden aria-live="polite"><i aria-hidden="true"></i><span><b id="vOn">1</b> en línea ahora</span><span class="vs"> · <b id="vTot">0</b> visitantes</span></div>
 <a class="socios-cnt" href="#sform" aria-label="Socios de la peña. Hazte socio"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c2.6-.2 4.6 1.4 5 4.8"/></svg></span><span><b id="sociosN">800</b>socios<span class="cl"> y creciendo</span></span></a>
+<button type="button" class="ayu" id="ayuBtn" aria-controls="ayuP" aria-expanded="false"><span class="q" aria-hidden="true">?</span>¿Tu nº de socio?</button>
+<div class="ayuP" id="ayuP" hidden role="dialog" aria-label="Asistente: recupera tu número de socio">
+ <div class="ayuH"><b>Asistente de La Sevillana<small>Te ayudo a recuperar tu nº de socio</small></b><button type="button" id="ayuX" aria-label="Cerrar">×</button></div>
+ <div class="ayuM" id="ayuM" aria-live="polite"></div>
+ <form class="ayuF" id="ayuF" autocomplete="off"><input id="ayuI" aria-label="Tu respuesta"><button id="ayuS">Enviar</button></form>
+</div>
 <a class="wa" href="https://wa.me/34611458780" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 611 45 87 80"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>WhatsApp</span></a>
 <script>
 {
@@ -796,6 +818,30 @@ const EVENTOS=[
 try{(()=>{const WEB='https://www.xn--peaflamencalasevillana-lec.es/';const mp=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value])),ahora=mp.year+'-'+mp.month+'-'+mp.day+'T'+mp.hour+mp.minute;const e=EVENTOS.filter(x=>x.ini&&((x.finDia||x.fecha)+'T'+x.fin.slice(0,4))>ahora).sort((a,b)=>a.fecha<b.fecha?-1:1)[0];const sc=document.querySelector('script[type="application/ld+json"]');if(!e||!sc)return;const j=JSON.parse(sc.textContent);const g=j['@graph']||[];const i=g.findIndex(x=>x['@type']==='Event');if(i<0)return;const t=h=>h.slice(0,2)+':'+h.slice(2,4)+':00+01:00';const o={'@type':'Event',name:e.titulo+' · Peña Flamenca La Sevillana',startDate:e.fecha+'T'+t(e.ini),endDate:(e.finDia||e.fecha)+'T'+t(e.fin),eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',description:(e.sub||'')+'. '+e.horario.map(h=>h[1]).join('. ')+'.',location:g[i].location,url:WEB+'#agenda',image:[WEB+'d-escenario-amplio.jpg'],organizer:{'@type':'Organization',name:'Peña Flamenca La Sevillana',url:WEB},performer:{'@type':'PerformingGroup',name:'Artistas en directo de la Peña Flamenca La Sevillana'}};const pm=(e.precio||'').match(/(\d+)\s*€/);const gratis=/gratis/i.test(e.sub+' '+e.horario.map(h=>h[1]).join(' '));if(pm||gratis)o.offers={'@type':'Offer',price:pm?pm[1]:'0',priceCurrency:'EUR',url:WEB+'#agenda',availability:'https://schema.org/InStock',validFrom:'2026-12-01T00:00:00+01:00'};g[i]=o;sc.textContent=JSON.stringify(j)})()}catch(x){}
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Asistente: recuperar el nº de socio con nombre, DNI/NIE y fecha de nacimiento */
+(()=>{const B=$('ayuBtn'),P=$('ayuP'),M=$('ayuM'),F=$('ayuF'),I=$('ayuI'),S=$('ayuS');if(!B)return;
+ const JM='<a href="https://wa.me/34680643055" target="_blank" rel="noopener">José María (680 64 30 55)</a>';
+ let paso=0,dat={},abierto=false;
+ const di=(t,c='bot')=>{const p=document.createElement('p');p.className=c;if(c==='bot')p.innerHTML=t;else p.textContent=t;M.appendChild(p);M.scrollTop=M.scrollHeight};
+ const pon=(tipo,ph)=>{I.type=tipo;I.value='';I.placeholder=ph||'';I.inputMode=tipo==='text'?'text':'';I.disabled=false;S.disabled=false;setTimeout(()=>I.focus(),50)};
+ const empezar=()=>{M.innerHTML='';dat={};paso=1;F.hidden=false;di('¡Hola! 👋 Si no recuerdas tu número de socio, te lo busco en un momento.');di('Para proteger tus datos te pediré tres cosas. Primero: <b>¿cómo te llamas?</b> (nombre y apellidos)');pon('text','Nombre y apellidos')};
+ const abrir=o=>{abierto=o;P.hidden=!o;B.setAttribute('aria-expanded',o);if(o&&!paso)empezar();if(o)setTimeout(()=>I.focus(),50)};
+ B.onclick=()=>abrir(!abierto);$('ayuX').onclick=()=>abrir(false);
+ M.addEventListener('click',e=>{if(e.target.id==='ayuOtra'){e.preventDefault();empezar()}});
+ F.onsubmit=async e=>{e.preventDefault();const v=I.value.trim();if(!v)return;
+  if(paso===1){if(v.length<3){di('Escribe tu nombre y al menos un apellido, por favor.');return}dat.nombre=v;di(v,'yo');di('Gracias, '+esc(v.split(/\s+/)[0])+'. Ahora tu <b>DNI o NIE</b>, con la letra:');paso=2;pon('text','Ej.: 12345678A');return}
+  if(paso===2){const d=v.toUpperCase().replace(/[^0-9A-Z]/g,'');if(d.length<6){di('Ese DNI/NIE parece incompleto. Escríbelo con números y letra, por favor.');return}dat.dni=d;di(d.slice(0,2)+'•••••'+d.slice(-2),'yo');di('Perfecto. Por último, tu <b>fecha de nacimiento</b>:');paso=3;pon('date');return}
+  if(paso===3){if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){di('Elige la fecha en el calendario, por favor.');return}dat.nacimiento=v;const [y,m,d]=v.split('-');di(d+'/'+m+'/'+y,'yo');paso=4;I.disabled=true;S.disabled=true;I.value='';di('Un segundo, lo estoy buscando… 🔎');
+   let r=null;try{const c=new AbortController();setTimeout(()=>c.abort(),30000);r=await fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({formulario:'minumero'},dat)),signal:c.signal}).then(x=>x.json())}catch(x){}
+   if(r&&r.ok){di('¡Ya está, '+esc(r.nombre)+'! 🎉 Tu número de socio es el <b style="font-size:20px">'+esc(r.numero)+'</b>.');di('<a href="carnet.html?n='+encodeURIComponent(r.numero)+'">Ver mi carnet digital →</a>');di('Apúntalo en el móvil para la próxima vez. <a href="#" id="ayuOtra">Buscar otro número</a>')}
+   else if(r&&r.error==='espera'){di('Has hecho varios intentos seguidos. Por seguridad, espera una hora o escribe a '+JM+' y te lo dice él.')}
+   else if(r&&r.error==='sinfecha'){di('Te he encontrado, pero tu ficha no tiene guardada la fecha de nacimiento y no puedo comprobar que eres tú. Escribe a '+JM+' y te dice tu número.')}
+   else if(r){di('No he encontrado ningún socio con esos datos. Revisa que el DNI y la fecha estén bien, o puede que tu ficha esté incompleta.');di('<a href="#" id="ayuOtra">Probar otra vez</a> · o escribe a '+JM)}
+   else{di('Ahora mismo no puedo conectar. Prueba en un rato o escribe a '+JM+'.')}
+   paso=5;F.hidden=true;return}
+ };
+})();
 const pad=n=>String(n).padStart(2,'0');
 const today=new Date();const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 $('yr').textContent=today.getFullYear();
