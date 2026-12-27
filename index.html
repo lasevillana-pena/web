@@ -486,7 +486,7 @@ blockquote.big{margin:24px 0 0;padding:4px 0 4px 20px;border-left:4px solid var(
         <div class="full"><label class="fdrop" for="f_file"><span class="big" aria-hidden="true">📷</span><b>Pulsa aquí para elegir tu foto</b><small class="hint">Desde la galería o la cámara del móvil</small><input id="f_file" type="file" accept="image/*"><img id="fprev" alt="Vista previa de tu foto"></label><span class="msg"></span></div>
                 <div><label for="f_socio">Nº de socio <i>*</i></label><input id="f_socio" inputmode="numeric" autocomplete="off" placeholder="Viene en tu carnet"><span class="msg"></span></div>
         <div><label for="f_contacto">Tu móvil <i>*</i></label><input id="f_contacto" inputmode="tel" autocomplete="tel" placeholder="El que diste al hacerte socio"><span class="msg"></span></div>
-        <div><label for="f_titulo">Título o momento <small>(opcional)</small></label><input id="f_titulo" placeholder="Por ejemplo, Zambomba 2026"></div>
+        <div><label for="f_titulo">Título o momento <i>*</i></label><input id="f_titulo" maxlength="80" placeholder="Por ejemplo, Zambomba 2026"><span class="msg"></span></div>
         <div class="full"><label class="ok"><input type="checkbox" id="f_ok"><span>Acepto las bases del concurso y autorizo a la peña a publicar mi foto citando mi nombre. Las personas que salen en la foto están de acuerdo. <i>*</i></span></label><span class="msg"></span></div>
         <input type="text" id="f_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px" aria-hidden="true">
       </div>
@@ -1076,7 +1076,7 @@ const setErr=(el,m)=>{const box=el.closest('div');box.classList.toggle('err',!!m
  $('f_file').addEventListener('change',async e=>{const f=e.target.files[0];setErr(e.target,'');if(!f)return;try{fotoData=await reducir(f);$('fprev').src=fotoData;$('fprev').style.display='block'}catch(_){fotoData='';setErr(e.target,'No hemos podido leer esa imagen, prueba con otra.')}});
  $('fform').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).value.trim();
   const c=v('f_contacto').replace(/[\s-]/g,''),cOk=/^(\+?34)?[6789]\d{8}$/.test(c);
-  const rules=[['f_file',!!fotoData,'Elige una foto'],['f_socio',/^\d{1,5}$/.test(v('f_socio')),'Escribe tu número de socio'],['f_contacto',cOk,'Escribe tu móvil de 9 cifras'],['f_ok',$('f_ok').checked,'Debes aceptar las bases para participar']];
+  const rules=[['f_file',!!fotoData,'Elige una foto'],['f_socio',/^\d{1,5}$/.test(v('f_socio')),'Escribe tu número de socio'],['f_contacto',cOk,'Escribe tu móvil de 9 cifras'],['f_titulo',v('f_titulo').length>=3,'Escribe el título o el momento de la foto'],['f_ok',$('f_ok').checked,'Debes aceptar las bases para participar']];
   let first=null;for(const [id,ok,m] of rules){setErr($(id),ok?'':m);if(!ok)first=first||$(id)}
   if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return}
   const b=$('fBtn');b.disabled=true;b.textContent='Enviando tu foto…';$('fErr').style.display='none';
