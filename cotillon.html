@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiesta Cotillón de Año Nuevo · Peña Flamenca La Sevillana</title>
-<meta name="description" content="Reserva tu plaza para la Fiesta Cotillón de Año Nuevo en la Peña Flamenca La Sevillana: viernes 1 de enero de 2027 a las 00:30. Entrada gratuita para socios e invitados.">
+<meta name="description" content="Reserva tu plaza para la Fiesta Cotillón de Año Nuevo en la Peña Flamenca La Sevillana: noche del jueves 31 de diciembre, a partir de las 00:30. Entrada gratuita para socios e invitados.">
 <meta property="og:title" content="🎉 Fiesta Cotillón de Año Nuevo · La Sevillana">
-<meta property="og:description" content="Viernes 1 de enero de 2027 · 00:30 · Entrada gratuita para socios e invitados. Apúntate aquí.">
+<meta property="og:description" content="Jueves 31 de diciembre · a partir de las 00:30 · Entrada gratuita para socios e invitados. Apúntate aquí.">
 <meta name="theme-color" content="#6a080b">
 <link rel="icon" href="logo-s.jpg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -68,7 +68,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold2);border-co
 </header>
 <section class="hero">
   <h1>🎉 Fiesta Cotillón de Año Nuevo</h1>
-  <span class="when">Viernes 1 de enero de 2027 · a partir de las 00:30</span>
+  <span class="when">Jueves 31 de diciembre · a partir de las 00:30</span>
   <span class="free">🎟️ Entrada gratuita</span>
   <p>Recibimos el 2027 con música, baile y cotillón en la peña (C/ Ámsterdam 25, Los Bermejales). Pueden venir los socios y también sus invitados. Apúntate para que sepamos cuántos seremos.</p>
 </section>
@@ -96,8 +96,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold2);border-co
     </div>
     <div id="soloInv" hidden>
       <div class="f"><label for="invita">¿Qué socio te invita? <i>*</i></label><input id="invita" placeholder="Nombre y apellido del socio" autocomplete="off"><div class="help">Si no conoces a ningún socio, escribe «Ninguno».</div><div class="msg"></div></div>
-      <p class="help">¿Y si te haces socio? <button type="button" class="link" data-hazte>Mira lo que te ofrecemos por 10 € al año</button></p>
-    </div>
+          </div>
   </div>
 
   <div class="box" id="acomp" hidden>
@@ -115,7 +114,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold2);border-co
 <section class="box done" id="done" hidden aria-live="polite">
   <h2>¡Ya estás apuntado/a! 🥂</h2>
   <p id="doneP"></p>
-  <p>Viernes 1 de enero de 2027, a partir de las 00:30 · C/ Ámsterdam 25 · <b>Entrada gratuita</b></p>
+  <p>Jueves 31 de diciembre, a partir de las 00:30 · C/ Ámsterdam 25 · <b>Entrada gratuita</b></p>
   <div class="popb">
     <a class="btn wab" id="share" target="_blank" rel="noopener" href="#">Invitar a alguien por WhatsApp</a>
     <a class="btn ghost" href="index.html">Volver a la web</a>
@@ -129,12 +128,12 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold2);border-co
   <h3 id="popT">¡Únete a la familia de La Sevillana! 💃</h3>
   <p>Hacerte socio cuesta <b>solo 10 € al año</b>, menos de 1 € al mes.</p>
   <p>Podrás celebrar aquí tus fiestas, venir a las actuaciones, zambombas y convivencias, y tendrás tu carnet digital en el móvil.</p>
-  <p>Solo necesitas que te presente un socio, que será tu <b>padrino</b>. El alta se hace en un par de minutos y al momento recibes tu número de socio.</p>
+  <p>Solo necesitas que te presente un socio, que será tu <b>padrino</b>. El alta se hace en un par de minutos y al momento recibes tu número de socio. ¡Ya tienes tu plaza en la fiesta, así que la próxima vez vienes como socio!</p>
   <div class="popb">
    <a class="btn red" href="index.html#sform" target="_blank" rel="noopener">Quiero hacerme socio por 10 €</a>
-   <button type="button" class="btn ghost" id="popSeguir">Seguir con mi reserva</button>
+   <button type="button" class="btn ghost" id="popSeguir">Ahora no, gracias</button>
   </div>
-  <button type="button" class="popx" id="popX">Ahora no, gracias</button>
+  <button type="button" class="popx" id="popX">Cerrar</button>
  </div>
 </div>
 
@@ -155,13 +154,13 @@ let popVisto=false;
 document.querySelectorAll('.tipo').forEach(b=>b.onclick=()=>{
   tipo=b.dataset.tipo;document.querySelectorAll('.tipo').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));setErr($('tipoF').querySelector('.msg'),'');
   $('datos').hidden=false;$('acomp').hidden=false;$('soloSocio').hidden=tipo!=='socio';$('soloInv').hidden=tipo!=='invitado';$('apHelp').hidden=tipo!=='socio';
-  if(tipo==='invitado'&&!popVisto){popVisto=true;setTimeout(abrir,250)}
   $('datos').scrollIntoView({behavior:'smooth',block:'start'});
 });
 /* acompañantes */
 $('nAc').innerHTML=Array.from({length:21},(_,i)=>`<option value="${i}">${i===0?'Ninguno, voy solo/a':i===1?'1 acompañante':i+' acompañantes'}</option>`).join('');
 $('nAc').onchange=()=>{const n=+$('nAc').value,box=$('nombresAc'),prev=[...box.querySelectorAll('input')].map(i=>i.value);
-  box.innerHTML=Array.from({length:n},(_,i)=>`<div class="f"><label for="ac${i}">Acompañante ${i+1}: nombre y apellido <i>*</i></label><input id="ac${i}" class="acn" autocomplete="off" value="${(prev[i]||'').replace(/"/g,'&quot;')}"><div class="msg"></div></div>`).join('')};
+  const prevT=[...box.querySelectorAll('.act')].map(i=>i.value);
+  box.innerHTML=Array.from({length:n},(_,i)=>`<div style="border-left:4px solid var(--gold);padding-left:12px;margin-bottom:6px"><b style="display:block;margin-bottom:6px;color:var(--red)">Acompañante ${i+1}</b><div class="f"><label for="ac${i}">Nombre y apellido <i>*</i></label><input id="ac${i}" class="acn" autocomplete="off" value="${(prev[i]||'').replace(/"/g,'&quot;')}"><div class="msg"></div></div><div class="f"><label for="at${i}">Teléfono de WhatsApp <i>*</i></label><input id="at${i}" class="act" type="tel" inputmode="tel" maxlength="15" placeholder="600 123 456" autocomplete="off" value="${(prevT[i]||'').replace(/"/g,'&quot;')}"><div class="msg"></div></div></div>`).join('')};
 document.addEventListener('input',e=>{if(e.target.closest('.f.err'))setErr(e.target,'')});
 /* envío */
 $('cf').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).value.trim();
@@ -170,11 +169,12 @@ $('cf').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id)
   if(tipo==='socio')rules.push(['socio',/^\d{1,6}$/.test(v('socio')),'Escribe tu número de socio (viene en tu carnet)'],['dni',dniOk(v('dni')),'DNI: 8 números y una letra. NIE: X, Y o Z, 7 números y una letra.'],['nac',/^\d{4}-\d{2}-\d{2}$/.test(v('nac')),'Elige tu fecha de nacimiento']);
   else rules.push(['invita',unaP(v('invita')),'Escribe qué socio te invita, o «Ninguno»']);
   document.querySelectorAll('.acn').forEach(i=>rules.push([i.id,dosP(i.value),'Escribe el nombre y al menos un apellido']));
+  document.querySelectorAll('.act').forEach(i=>rules.push([i.id,telOk(i.value),'Escribe su móvil de WhatsApp (9 cifras)']));
   rules.push(['priv',$('priv').checked,'Necesitamos tu conformidad']);
   let first=null;for(const [id,ok,m] of rules){setErr($(id),ok?'':m);if(!ok)first=first||$(id)}
   if(first){first.focus();first.scrollIntoView({behavior:'smooth',block:'center'});return}
   const btn=$('sendBtn');btn.disabled=true;btn.textContent=tipo==='socio'?'Comprobando tus datos de socio…':'Enviando…';$('err').style.display='none';
-  const datos={formulario:'cotillon',web:v('web'),tipo,nombre:v('nombre'),apellidos:v('apellidos'),telefono:v('tel').replace(/[\s-]/g,''),socio:v('socio'),dni:v('dni').toUpperCase().replace(/[^0-9A-Z]/g,''),nacimiento:v('nac'),invita:v('invita'),acompanantes:String(+v('nAc')),nombresAcompanantes:[...document.querySelectorAll('.acn')].map(i=>i.value.trim()).join('\n'),comentarios:v('coment')};
+  const datos={formulario:'cotillon',web:v('web'),tipo,nombre:v('nombre'),apellidos:v('apellidos'),telefono:v('tel').replace(/[\s-]/g,''),socio:v('socio'),dni:v('dni').toUpperCase().replace(/[^0-9A-Z]/g,''),nacimiento:v('nac'),invita:v('invita'),acompanantes:String(+v('nAc')),nombresAcompanantes:[...document.querySelectorAll('.acn')].map((i,k)=>i.value.trim()+' · '+$('at'+k).value.replace(/[\s-]/g,'')).join('\n'),comentarios:v('coment')};
   let r=null;
   if(!CONFIG.scriptUrl.startsWith('https://'))r={ok:true,preview:true};
   else{try{const c=new AbortController();setTimeout(()=>c.abort(),30000);r=await fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(datos),signal:c.signal}).then(x=>x.json())}catch(x){}}
@@ -182,14 +182,15 @@ $('cf').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id)
   if(!r||!r.ok){const er=$('err');
     er.innerHTML=!r?'No se ha podido enviar. Inténtalo de nuevo en un momento o escríbenos por WhatsApp al <a href="https://wa.me/34611458780">611 45 87 80</a>.'
      :r.error==='nocoincide'?'No hemos encontrado a ningún socio con esos datos. Revisa el número de socio, tu nombre y <b>tus dos apellidos</b>, el DNI/NIE y la fecha de nacimiento tal como los diste al hacerte socio. Si no recuerdas tu número, usa el botón «¿Tu nº de socio?» de la <a href="index.html">página principal</a>. ¿Aún no eres socio? <button type="button" class="link" data-hazte>Haz clic aquí</button> o apúntate como invitado/a.'
-     :r.error==='repetida'?'Ya estás apuntado/a a la fiesta. Si quieres añadir a alguien más, escríbele a José María por WhatsApp: <a href="https://wa.me/34680643055">680 64 30 55</a>.'
+     :r.error==='repetida'?'Ya estás apuntado/a a la fiesta. Si quieres añadir a alguien más, escríbenos por WhatsApp al número de la peña: <a href="https://wa.me/34611458780">611 45 87 80</a>.'
      :r.error==='espera'?'Has hecho varios intentos seguidos. Espera un rato o escríbenos por WhatsApp al <a href="https://wa.me/34611458780">611 45 87 80</a>.'
      :'Revisa los datos, por favor: '+(r.error||'falta algún dato');
     er.style.display='block';er.scrollIntoView({behavior:'smooth',block:'center'});return}
   const n=+v('nAc');
   $('doneP').textContent='Gracias, '+v('nombre').split(/\s+/)[0]+'. Te esperamos'+(n?' con tus '+(n===1?'acompañante':n+' acompañantes'):'')+' para recibir el 2027 con flamenco.'+(r.preview?' (Vista previa: no se ha enviado.)':'');
-  $('share').href='https://wa.me/?text='+encodeURIComponent('🎉 ¡Vente a la Fiesta Cotillón de Año Nuevo en la Peña Flamenca La Sevillana! Viernes 1 de enero a partir de las 00:30. Entrada gratuita. Apúntate aquí: '+location.origin+'/cotillon.html');
+  $('share').href='https://wa.me/?text='+encodeURIComponent('🎉 ¡Vente a la Fiesta Cotillón de Año Nuevo en la Peña Flamenca La Sevillana! Noche del 31 de diciembre, a partir de las 00:30. Entrada gratuita. Apúntate aquí: '+location.origin+'/cotillon.html');
   $('cf').hidden=true;$('done').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
+  if(tipo==='invitado')setTimeout(abrir,900);
 });
 </script>
 </body>

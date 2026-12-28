@@ -75,7 +75,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(92,7,10,.97);color:#fff7
   <ul class="rl">
     <li><b class="ic">✓</b><div><strong>Prepara tu presupuesto aunque no seas socio</strong><span>Puedes elegir fecha, menú y extras sin compromiso. Al enviar la reserva te pediremos tus datos de socio; si aún no lo eres, hacerte socio cuesta solo 10 € al año.</span></div></li>
     <li><b class="ic">€</b><div><strong>Cómo se paga</strong><span>En efectivo, con tarjeta o por transferencia a la cuenta de la peña (IBAN ES13 2103 0749 4900 3001 5756), enviando el justificante por WhatsApp al 611 45 87 80. No aceptamos Bizum.</span></div></li>
-    <li><b class="ic">21h</b><div><strong>Desde las 21:00, abierto a socios</strong><span>A partir de las 21:00, todos los socios pueden entrar al local aunque no pertenezcan al evento. Si necesitas algún cambio, comunícate con José María (<a href="tel:+34680643055" style="color:inherit;white-space:nowrap">680 64 30 55</a>) para concretar el acuerdo de horarios.</span></div></li>
+    <li><b class="ic">21h</b><div><strong>Desde las 21:00, abierto a socios</strong><span>A partir de las 21:00, todos los socios pueden entrar al local aunque no pertenezcan al evento. Si necesitas algún cambio, comunícate con la peña (<a href="tel:+34611458780" style="color:inherit;white-space:nowrap">611 45 87 80</a>) para concretar el acuerdo de horarios.</span></div></li>
   </ul>
 </div></section>
 
@@ -521,7 +521,7 @@ form.addEventListener('submit',async e=>{
  const datosSoc={socio:v('socio'),nombre:v('nombre'),dni:v('dni').toUpperCase().replace(/[^0-9A-Z]/g,''),nacimiento:v('nac')};
  if(CONFIG.scriptUrl.startsWith('https://')){let r=null;try{r=await fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({formulario:'verificarsocio'},datosSoc))}).then(x=>x.json())}catch(x){}
   if(r&&!r.ok){btn.disabled=false;btn.textContent='Enviar solicitud de reserva';
-   $('resErr').innerHTML=r.error==='espera'?'Has hecho varios intentos seguidos. Espera una hora o escribe a José María (<a href="https://wa.me/34680643055">680 64 30 55</a>).':'No hemos encontrado a ningún socio con esos datos. Revisa el número de socio, tu nombre y <b>tus dos apellidos</b>, el DNI/NIE y la fecha de nacimiento tal como los diste al hacerte socio. Si no recuerdas tu número, usa el botón «¿Tu nº de socio?» de la página principal. ¿Aún no eres socio? <button type="button" class="nosoc" data-nosocio style="padding:0">Haz clic aquí</button>';
+   $('resErr').innerHTML=r.error==='espera'?'Has hecho varios intentos seguidos. Espera una hora o escribe a la peña (<a href="https://wa.me/34611458780">611 45 87 80</a>).':'No hemos encontrado a ningún socio con esos datos. Revisa el número de socio, tu nombre y <b>tus dos apellidos</b>, el DNI/NIE y la fecha de nacimiento tal como los diste al hacerte socio. Si no recuerdas tu número, usa el botón «¿Tu nº de socio?» de la página principal. ¿Aún no eres socio? <button type="button" class="nosoc" data-nosocio style="padding:0">Haz clic aquí</button>';
    $('resErr').style.display='block';$('resErr').scrollIntoView({behavior:'smooth',block:'center'});return}}
  btn.textContent='Enviando…';
  const ok=await send({formulario:'reserva',nombre:v('nombre'),socio:v('socio'),dni:datosSoc.dni,nacimiento:datosSoc.nacimiento,telefono:v('tel').replace(/[\s-]/g,''),email:v('email'),tipo:v('tipo'),homenaje:v('homenaje'),fecha:v('fecha'),hora:v('hora'),duracion:v('dur'),personas:String(pers),
