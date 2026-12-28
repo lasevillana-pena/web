@@ -797,8 +797,8 @@ const EVENTOS=[
   precio:"30 € por persona · Solo para socios e invitados",max:50,clave:"Nochebuena",pagoId:"ev643caa6968",foto:"https://images.unsplash.com/photo-1601118964938-228a89955311?w=900&h=420&fit=crop&q=70",
   reservar:"https://docs.google.com/forms/d/e/1FAIpQLSceUypZwp4dYDoLaxREitByJD4DUtoCp3Lm3MQ4Md_w3wKZBg/viewform?usp=pp_url&entry.503835563=Nochebuena+%C2%B7+jueves+24+de+diciembre+%C2%B7+20:00+%C2%B7+Cena,+flamenco+en+directo+y+karaoke+(30+%E2%82%AC+por+persona)",
   lugar:"Peña Flamenca La Sevillana · Calle Ámsterdam, 25", ini:"200000", fin:"235900"},
- {fecha:"2026-12-31",iniDia:"2027-01-01",titulo:"Fiesta Cotillón de Año Nuevo",sub:"Recibimos el 2027 con música, baile y cotillón",
-  horario:[["00:30","Después de las uvas: Fiesta Cotillón con música y baile · entrada gratuita",false]],
+ {fecha:"2026-12-31",iniDia:"2027-01-01",titulo:"Fiesta Cotillón de Año Nuevo",sub:"Después de la cena de Nochevieja, fiesta con música, baile y cotillón para recibir el 2027",
+  horario:[["00:30","Después de la cena de Nochevieja: Fiesta Cotillón con música y baile · entrada gratuita",false]],
   precio:"Entrada gratuita · Para socios y sus invitados",
   reservar:"cotillon.html",
   lugar:"Peña Flamenca La Sevillana · Calle Ámsterdam, 25", ini:"003000", fin:"040000", finDia:"2027-01-01"},
@@ -1005,9 +1005,12 @@ async function send(payload){
  const dibuja=(cv,src)=>{const im=new Image();im.onload=()=>{const x=cv.getContext('2d');const W=cv.width,H=cv.height;const s=Math.max(W/im.width,H/im.height);const w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
    marca(x,W,H);cv.previousElementSibling&&cv.previousElementSibling.remove()};im.src=src};
  /* una sola marca de agua, en el centro */
- const marca=(x,W,H)=>{const t='La Sevillana · solo socios';x.save();x.textAlign='center';x.textBaseline='middle';let fs=Math.round(W*.07);x.font='800 '+fs+'px Lato,sans-serif';
-   while(x.measureText(t).width>W*.8&&fs>10){fs--;x.font='800 '+fs+'px Lato,sans-serif'}
-   x.globalAlpha=.38;x.lineWidth=Math.max(2,fs*.08);x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(t,W/2,H/2);x.fillStyle='#fff';x.fillText(t,W/2,H/2);x.restore()};
+ /* marca de agua: el logo de la peña, pequeño y suave, en la esquina de abajo a la derecha para no tapar caras */
+ const logoM=new Image();logoM.src='logo-s.jpg';
+ const marca=(x,W,H)=>{const pinta=()=>{const d=Math.round(Math.min(W,H)*.16),m=Math.round(Math.min(W,H)*.03),cx=W-m-d/2,cy=H-m-d/2;
+   x.save();x.globalAlpha=.45;x.beginPath();x.arc(cx,cy,d/2,0,Math.PI*2);x.closePath();x.clip();x.drawImage(logoM,cx-d/2,cy-d/2,d,d);x.restore();
+   x.save();x.globalAlpha=.4;x.lineWidth=Math.max(1.5,d*.025);x.strokeStyle='#fff';x.beginPath();x.arc(cx,cy,d/2,0,Math.PI*2);x.stroke();x.restore()};
+   if(logoM.complete&&logoM.naturalWidth)pinta();else logoM.addEventListener('load',pinta,{once:true})};
  /* al tocar una foto se abre en grande, con la máxima calidad (hasta 4K) */
  const abreHD=async el=>{const id=el.dataset.id;let lb=document.getElementById('gLb');
    if(!lb){lb=document.createElement('div');lb.id='gLb';lb.setAttribute('role','dialog');lb.style.cssText='position:fixed;inset:0;z-index:130;background:rgba(10,4,3,.92);display:flex;align-items:center;justify-content:center;padding:10px';
