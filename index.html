@@ -825,19 +825,19 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
  let paso=0,dat={},abierto=false;
  const di=(t,c='bot')=>{const p=document.createElement('p');p.className=c;if(c==='bot')p.innerHTML=t;else p.textContent=t;M.appendChild(p);M.scrollTop=M.scrollHeight};
  const pon=(tipo,ph)=>{I.type=tipo;I.value='';I.placeholder=ph||'';I.inputMode=tipo==='text'?'text':'';I.disabled=false;S.disabled=false;setTimeout(()=>I.focus(),50)};
- const empezar=()=>{M.innerHTML='';dat={};paso=1;F.hidden=false;di('¡Hola! 👋 Si no recuerdas tu número de socio, te lo busco en un momento.');di('Para proteger tus datos te pediré tres cosas. Primero: <b>¿cómo te llamas?</b> (nombre y apellidos)');pon('text','Nombre y apellidos')};
+ const empezar=()=>{M.innerHTML='';dat={};paso=1;F.hidden=false;di('¡Hola! 👋 Si no recuerdas tu número de socio, te lo busco en un momento.');di('Para proteger tus datos te pediré tres cosas, todas obligatorias. Primero: <b>tu nombre y tus dos apellidos</b>, tal como están en tu ficha.');pon('text','Nombre y dos apellidos')};
  const abrir=o=>{abierto=o;P.hidden=!o;B.setAttribute('aria-expanded',o);if(o&&!paso)empezar();if(o)setTimeout(()=>I.focus(),50)};
  B.onclick=()=>abrir(!abierto);$('ayuX').onclick=()=>abrir(false);
  M.addEventListener('click',e=>{if(e.target.id==='ayuOtra'){e.preventDefault();empezar()}});
  F.onsubmit=async e=>{e.preventDefault();const v=I.value.trim();if(!v)return;
-  if(paso===1){if(v.length<3){di('Escribe tu nombre y al menos un apellido, por favor.');return}dat.nombre=v;di(v,'yo');di('Gracias, '+esc(v.split(/\s+/)[0])+'. Ahora tu <b>DNI o NIE</b>, con la letra:');paso=2;pon('text','Ej.: 12345678A');return}
+  if(paso===1){if(v.split(/\s+/).filter(w=>w.replace(/[^A-Za-zÀ-ÿ]/g,'').length>=2).length<2){di('Necesito tu nombre <b>y tus apellidos</b> (los dos), por favor.');return}dat.nombre=v;di(v,'yo');di('Gracias, '+esc(v.split(/\s+/)[0])+'. Ahora tu <b>DNI o NIE</b>, con la letra:');paso=2;pon('text','Ej.: 12345678A');return}
   if(paso===2){const d=v.toUpperCase().replace(/[^0-9A-Z]/g,'');if(d.length<6){di('Ese DNI/NIE parece incompleto. Escríbelo con números y letra, por favor.');return}dat.dni=d;di(d.slice(0,2)+'•••••'+d.slice(-2),'yo');di('Perfecto. Por último, tu <b>fecha de nacimiento</b>:');paso=3;pon('date');return}
   if(paso===3){if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){di('Elige la fecha en el calendario, por favor.');return}dat.nacimiento=v;const [y,m,d]=v.split('-');di(d+'/'+m+'/'+y,'yo');paso=4;I.disabled=true;S.disabled=true;I.value='';di('Un segundo, lo estoy buscando… 🔎');
    let r=null;try{const c=new AbortController();setTimeout(()=>c.abort(),30000);r=await fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({formulario:'minumero'},dat)),signal:c.signal}).then(x=>x.json())}catch(x){}
    if(r&&r.ok){di('¡Ya está, '+esc(r.nombre)+'! 🎉 Tu número de socio es el <b style="font-size:20px">'+esc(r.numero)+'</b>.');di('<a href="carnet.html?n='+encodeURIComponent(r.numero)+'">Ver mi carnet digital →</a>');di('Apúntalo en el móvil para la próxima vez. <a href="#" id="ayuOtra">Buscar otro número</a>')}
    else if(r&&r.error==='espera'){di('Has hecho varios intentos seguidos. Por seguridad, espera una hora o escribe a '+JM+' y te lo dice él.')}
    else if(r&&r.error==='sinfecha'){di('Te he encontrado, pero tu ficha no tiene guardada la fecha de nacimiento y no puedo comprobar que eres tú. Escribe a '+JM+' y te dice tu número.')}
-   else if(r){di('No he encontrado ningún socio con esos datos. Revisa que el DNI y la fecha estén bien, o puede que tu ficha esté incompleta.');di('<a href="#" id="ayuOtra">Probar otra vez</a> · o escribe a '+JM)}
+   else if(r){di('No he encontrado ningún socio con esos datos. Revisa que el nombre y los dos apellidos, el DNI y la fecha estén bien, o puede que tu ficha esté incompleta.');di('<a href="#" id="ayuOtra">Probar otra vez</a> · o escribe a '+JM)}
    else{di('Ahora mismo no puedo conectar. Prueba en un rato o escribe a '+JM+'.')}
    paso=5;F.hidden=true;return}
  };
@@ -942,7 +942,7 @@ const FAQ=[
  ["¿Cómo me hago socio?","Todo se hace online, para entrar en la peña te tiene que presentar un socio, que será tu padrino, rellena tu ficha en esta página con tus datos, y el nombre, apellido y número de socio de tu padrino, después solo tienes que pasarte por la peña para abonar los 10 € en efectivo o con tarjeta y recoger tu carnet, si aún no conoces a ningún socio, ven a vernos, puedes conocer el local y a nuestra gente."],
  ["¿Puedo reservar la peña para una celebración?","Sí, las celebraciones privadas son para socios, desde la página de reserva puedes elegir tu menú de nuestra carta según tu presupuesto por persona, te llamamos para confirmar la disponibilidad y los detalles."],
  ["¿Cómo se paga una celebración?","Se paga en efectivo, con tarjeta o por transferencia inmediata."],
- ["¿Qué bebidas hay?","Refrescos, bebidas energéticas, cerveza, zumos, batidos, vino, agua, agua con gas, cubatas y cubatas etiqueta negra. No hay que elegirlas al reservar, el día del evento cada invitado pide lo que quiera en la barra y lo paga en efectivo, con tarjeta o por transferencia inmediata."],
+ ["¿Qué bebidas hay?","Refrescos, bebidas energéticas, cerveza, zumos, batidos, vino, agua, agua con gas, cubatas, cubatas etiqueta negra, chupitos (1 €) y café o infusiones (1 €). No hay que elegirlas al reservar, el día del evento cada invitado pide lo que quiera en la barra y lo paga en efectivo, con tarjeta o por transferencia inmediata."],
  ["¿Tenéis opciones sin gluten?","Sí, buena parte de nuestra carta tiene versión sin gluten."],
  ["¿Es obligatorio aceptar que salga en fotos?","No, es opcional y no influye en tu alta como socio. En la peña se graban y fotografían muchos de nuestros momentos, si lo autorizas podremos publicar los que salgas. Si no quieres que salga tu imagen en las fotos o vídeos que se hagan, avísanos por escrito al correo <a href=\"mailto:flamencalasevillana@gmail.com\">flamencalasevillana@gmail.com</a> y lo tendremos en cuenta."],
  ["¿Dónde estáis?","En la calle Ámsterdam, 25, en el barrio de Los Bermejales (41012 Sevilla)."],
