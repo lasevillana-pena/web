@@ -993,7 +993,7 @@ async function send(payload){
   if(!d.fotos.length){$('gGrid').innerHTML='<p class="glead">Todavía no hay fotos en este concurso. ¡Sube la tuya con el formulario de arriba!</p>';$('gStats').hidden=true;return}
   const max=Math.max(1,...d.fotos.map(f=>f.votos));
   $('gGrid').innerHTML=d.fotos.map(f=>{const pct=d.total?Math.round(f.votos*100/d.total):0;const mio=mv.includes(f.id);
-   return `<article class="gfoto${mio?' mio':''}"><div class="gimg" data-id="${esc(f.id)}"><span class="cargando">Cargando foto…</span><canvas width="640" height="480" aria-label="${esc(f.titulo||'Foto del concurso')}"></canvas></div>
+   return `<article class="gfoto${mio?' mio':''}"><div class="gimg" data-id="${esc(f.id)}"><span class="cargando">Cargando foto…</span><canvas width="1280" height="960" aria-label=""${esc(f.titulo||'Foto del concurso')}"></canvas></div>
    <div class="gtxt"><b>${esc(f.titulo||'Sin título')}</b><small>Foto de ${esc(f.autor)}</small>
    <div class="gbar" aria-hidden="true"><i style="width:${Math.round(f.votos*100/max)}%"></i></div><span class="gnum">${f.votos} ${f.votos===1?'voto':'votos'}${d.total?' · '+pct+' %':''}</span>
    ${mio?'<span class="gtu">Tu voto</span>':f.propia?'<button class="btn ghost gvot" disabled>Es tu foto</button>':(qd?`<button class="btn red gvot" data-v="${esc(f.id)}">Votar esta foto</button>`:'')}</div></article>`}).join('');
@@ -1003,8 +1003,20 @@ async function send(payload){
   document.querySelectorAll('.gimg').forEach(cargaFoto);
  };
  const dibuja=(cv,src)=>{const im=new Image();im.onload=()=>{const x=cv.getContext('2d');const W=cv.width,H=cv.height;const s=Math.max(W/im.width,H/im.height);const w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
-   x.save();x.globalAlpha=.22;x.fillStyle='#fff';x.font='700 30px Lato,sans-serif';x.translate(W/2,H/2);x.rotate(-.42);for(let yy=-H;yy<H;yy+=110)for(let xx=-W;xx<W;xx+=440)x.fillText('La Sevillana · solo socios',xx,yy);x.restore();
-   cv.previousElementSibling&&cv.previousElementSibling.remove()};im.src=src};
+   marca(x,W,H);cv.previousElementSibling&&cv.previousElementSibling.remove()};im.src=src};
+ /* una sola marca de agua, en el centro */
+ const marca=(x,W,H)=>{const t='La Sevillana · solo socios';x.save();x.textAlign='center';x.textBaseline='middle';let fs=Math.round(W*.07);x.font='800 '+fs+'px Lato,sans-serif';
+   while(x.measureText(t).width>W*.8&&fs>10){fs--;x.font='800 '+fs+'px Lato,sans-serif'}
+   x.globalAlpha=.38;x.lineWidth=Math.max(2,fs*.08);x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(t,W/2,H/2);x.fillStyle='#fff';x.fillText(t,W/2,H/2);x.restore()};
+ /* al tocar una foto se abre en grande, con la máxima calidad (hasta 4K) */
+ const abreHD=async el=>{const id=el.dataset.id;let lb=document.getElementById('gLb');
+   if(!lb){lb=document.createElement('div');lb.id='gLb';lb.setAttribute('role','dialog');lb.style.cssText='position:fixed;inset:0;z-index:130;background:rgba(10,4,3,.92);display:flex;align-items:center;justify-content:center;padding:10px';
+     lb.innerHTML='<button type="button" aria-label="Cerrar" style="position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:40px;line-height:1;cursor:pointer">×</button><p style="color:#fff;font-weight:700" id="gLbT">Cargando en alta calidad…</p><canvas style="max-width:100%;max-height:100%;display:none;-webkit-user-select:none;user-select:none"></canvas>';
+     lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.remove()});lb.addEventListener('contextmenu',e=>e.preventDefault());document.body.appendChild(lb)}
+   const r=await api({formulario:'fotogaleria',socio:ses.socio,k:ses.k,id,hd:1});const src=(r&&r.ok&&r.img)||cache[id];if(!src){document.getElementById('gLbT').textContent='No se pudo cargar la foto';return}
+   const im=new Image();im.onload=()=>{const cv=lb.querySelector('canvas');const s=Math.min(1,3840/Math.max(im.width,im.height));cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);
+     const x=cv.getContext('2d');x.drawImage(im,0,0,cv.width,cv.height);marca(x,cv.width,cv.height);cv.style.display='block';const t=document.getElementById('gLbT');if(t)t.remove()};im.src=src};
+ document.addEventListener('click',e=>{const g=e.target.closest('.gimg');if(g&&ses&&g.querySelector('canvas:not([hidden])')&&!g.querySelector('.cargando'))abreHD(g)});
  const cargaFoto=async el=>{const id=el.dataset.id,cv=el.querySelector('canvas');if(cache[id])return dibuja(cv,cache[id]);
   const r=await api({formulario:'fotogaleria',socio:ses.socio,k:ses.k,id});if(r&&r.ok&&r.img){cache[id]=r.img;dibuja(cv,r.img)}else{const c=el.querySelector('.cargando');if(c)c.textContent='No se pudo cargar la foto'}};
  const entra=async(b,btn)=>{if(btn){btn.disabled=true;btn.textContent='Comprobando…'}err('');
@@ -1079,7 +1091,7 @@ const setErr=(el,m)=>{const box=el.closest('div');box.classList.toggle('err',!!m
 
 /* ====== CONCURSO DE FOTOS ====== */
 {let fotoData='';
- const reducir=f=>new Promise((ok,ko)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const M=1600,s=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};im.onerror=ko;im.src=u});
+ const reducir=f=>new Promise((ok,ko)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const M=3840,s=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.9))};im.onerror=ko;im.src=u});
  $('f_file').addEventListener('change',async e=>{const f=e.target.files[0];setErr(e.target,'');if(!f)return;try{fotoData=await reducir(f);$('fprev').src=fotoData;$('fprev').style.display='block'}catch(_){fotoData='';setErr(e.target,'No hemos podido leer esa imagen, prueba con otra.')}});
  $('fform').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).value.trim();
   const c=v('f_contacto').replace(/[\s-]/g,''),cOk=/^(\+?34)?[6789]\d{8}$/.test(c);
