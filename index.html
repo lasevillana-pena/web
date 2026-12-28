@@ -798,8 +798,8 @@ const EVENTOS=[
   precio:"30 € por persona · Solo para socios e invitados",max:50,clave:"Nochebuena",pagoId:"ev643caa6968",foto:"https://images.unsplash.com/photo-1601118964938-228a89955311?w=900&h=420&fit=crop&q=70",
   reservar:"https://docs.google.com/forms/d/e/1FAIpQLSceUypZwp4dYDoLaxREitByJD4DUtoCp3Lm3MQ4Md_w3wKZBg/viewform?usp=pp_url&entry.503835563=Nochebuena+%C2%B7+jueves+24+de+diciembre+%C2%B7+20:00+%C2%B7+Cena,+flamenco+en+directo+y+karaoke+(30+%E2%82%AC+por+persona)",
   lugar:"Peña Flamenca La Sevillana · Calle Ámsterdam, 25", ini:"200000", fin:"235900"},
- {fecha:"2026-12-31",iniDia:"2027-01-01",titulo:"Fiesta Cotillón de Año Nuevo",sub:"Después de la cena de Nochevieja, fiesta con música, baile y cotillón para recibir el 2027",
-  horario:[["00:30","Después de la cena de Nochevieja: Fiesta Cotillón con música y baile · entrada gratuita",false]],
+ {fecha:"2026-12-31",iniDia:"2027-01-01",titulo:"Fiesta Cotillón de Año Nuevo",sub:"Después de la cena de Nochevieja, fiesta con grupo en directo, música, baile y cotillón para recibir el 2027",
+  horario:[["00:30","Después de la cena de Nochevieja: Fiesta Cotillón con grupo en directo, música y baile · entrada gratuita",false]],
   precio:"Entrada gratuita · Para socios y sus invitados",
   reservar:"cotillon.html",
   lugar:"Peña Flamenca La Sevillana · Calle Ámsterdam, 25", ini:"003000", fin:"040000", finDia:"2027-01-01"},
@@ -875,7 +875,8 @@ $('exp').innerHTML=EXP.map(([i,t,d,h])=>`<li${h?' class="hl"':''}><svg viewBox="
 
 const meses=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
 const dias=['DOMINGO','LUNES','MARTES','MIÉRCOLES','JUEVES','VIERNES','SÁBADO'];
-const proximos=EVENTOS.filter(e=>e.fecha>=iso(today)).sort((a,b)=>a.fecha<b.fecha?-1:1);
+const evKey=e=>e.fecha+'|'+(e.iniDia||e.fecha)+(e.ini||'000000');
+const proximos=EVENTOS.filter(e=>e.fecha>=iso(today)).sort((a,b)=>evKey(a)<evKey(b)?-1:1);
 const gcal=e=>{const d=(e.iniDia||e.fecha).replace(/-/g,''),d2=(e.finDia||e.fecha).replace(/-/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.titulo+' · Peña Flamenca La Sevillana')+'&dates='+d+'T'+e.ini+'/'+d2+'T'+e.fin+'&ctz=Europe%2FMadrid&location='+encodeURIComponent('Calle Ámsterdam 25, 41012 Sevilla')+'&details='+encodeURIComponent(e.horario.map(h=>h[0]+' · '+h[1]).join('\n'))};
 const WEB='www.peñaflamencalasevillana.es';
 /* ====== CONTADOR DE SOCIOS (lo da el programa de Google: 800 + altas nuevas de la web) ====== */
@@ -898,9 +899,10 @@ if(proximos.length){
   <div><h3>${esc(e.titulo)}</h3><p class="sub">${esc(e.sub)}</p>
    <ul class="sched">${e.horario.map(h=>`<li><time>${h[0]}</time><span>${esc(h[1])}${h[2]?'<span class="free">Gratis para socios</span>':''}</span></li>`).join('')}</ul>
    ${e.precio?`<p class="precio">${esc(e.precio)}</p>`:''}${e.max?`<div class="plazas" data-clave="${esc(e.clave)}" data-pago="${esc(e.pagoId||'')}" data-max="${e.max}"><div class="pltop"><b class="pln">Apuntados: …</b><span class="plq">Máximo ${e.max} personas</span></div><div class="plbar"><i style="width:0"></i></div></div>`:''}<p class="place">${esc(e.lugar)}</p>
-   ${e.reservar?`<p class="unaRes">Cada socio hace una sola reserva, con todos sus invitados. ¿Ya estás apuntado y quieres añadir más? Escríbenos por WhatsApp: <a href="https://wa.me/34611458780" target="_blank" rel="noopener">611 45 87 80</a></p>`:''}<div class="acts">${e.reservar?(CONFIG.pagoSenal&&e.pagoId?`<button type="button" class="btn gold big plbtn" data-senal="${esc(e.pagoId)}">Reservar plaza</button>`:`<a class="btn gold big plbtn" href="${e.reservar}" target="_blank" rel="noopener">Reservar plaza</a>`):''}<a class="btn" href="${gcal(e)}" target="_blank" rel="noopener">Añadir a mi calendario</a><a class="btn wab" href="${wshare(e)}" target="_blank" rel="noopener">Compartir por WhatsApp</a><button type="button" class="btn ghost" data-share="${esc(e.fecha)}">Compartir</button>${e.reservar?'':'<a class="btn ghost" href="#sform">Hazte socio y disfrútala</a>'}</div>${CONFIG.pagoSenal&&e.pagoId?formSenal(e):''}</div></article>`}).join('');
- const e=proximos[0],p=dparts(e);
- $('heroEvent').innerHTML=`<a class="ticket" href="#agenda" style="display:block;text-decoration:none"><div class="t"><div class="cal"><small>${p.mes}</small><b>${p.dia}</b><i>${p.sem}</i></div><div><h2 class="th">${esc(e.titulo)}</h2><p>${e.horario.filter(h=>/\d/.test(h[0])).map(h=>h[0]).join(' y ')} · ${esc(e.sub)}</p></div></div><span style="display:inline-block;margin-top:12px;font-weight:900;color:var(--red)">Ver detalles →</span></a>`;
+   ${e.reservar?`<p class="unaRes">Cada socio hace una sola reserva, con todos sus invitados. ¿Ya estás apuntado y quieres añadir más? Escríbenos por WhatsApp: <a href="https://wa.me/34611458780" target="_blank" rel="noopener">611 45 87 80</a></p>`:''}<div class="acts">${e.reservar?(CONFIG.pagoSenal&&e.pagoId?`<button type="button" class="btn gold big plbtn" data-senal="${esc(e.pagoId)}">Reservar plaza</button>`:`<a class="btn gold big plbtn" href="${e.reservar}" target="_blank" rel="noopener">Reservar plaza</a>`):''}<a class="btn" href="${gcal(e)}" target="_blank" rel="noopener">Añadir a mi calendario</a><a class="btn wab" href="${wshare(e)}" target="_blank" rel="noopener">Compartir por WhatsApp</a><button type="button" class="btn ghost" data-share="${esc(e.fecha)}">Compartir</button>${e.fecha==='2026-12-31'?'<a class="btn ghost" href="cotillon.html#ver" target="_blank" rel="noopener">👥 Ver asistentes</a>':''}${e.reservar?'':'<a class="btn ghost" href="#sform">Hazte socio y disfrútala</a>'}</div>${CONFIG.pagoSenal&&e.pagoId?formSenal(e):''}</div></article>`}).join('');
+ const e=proximos[0],p=dparts(e),mismoDia=proximos.filter(x=>x.fecha===e.fecha);
+ const hEv=x=>`<h2 class="th">${esc(x.titulo)}</h2><p>${x.horario.filter(h=>/\d/.test(h[0])).map(h=>h[0]).join(' y ')} · ${esc(x.sub)}</p>`;
+ $('heroEvent').innerHTML=`<a class="ticket" href="#agenda" style="display:block;text-decoration:none"><div class="t"><div class="cal"><small>${p.mes}</small><b>${p.dia}</b><i>${p.sem}</i></div><div>${mismoDia.map(hEv).join('<hr style="border:0;border-top:1px dashed #d9c3a0;margin:10px 0">')}</div></div><span style="display:inline-block;margin-top:12px;font-weight:900;color:var(--red)">Ver detalles →</span></a>`;
 }else{
  $('events').innerHTML='<p class="lead" style="margin-top:24px">Muy pronto anunciaremos nuestros próximos eventos. ¡Hazte socio y te avisamos!</p>';
 }
