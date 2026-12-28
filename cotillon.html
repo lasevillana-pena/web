@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiesta Cotillón de Año Nuevo · Peña Flamenca La Sevillana</title>
+<meta name="description" content="Reserva tu plaza para la Fiesta Cotillón de Año Nuevo en la Peña Flamenca La Sevillana: viernes 1 de enero de 2027 a las 00:30. Entrada gratuita para socios e invitados.">
+<meta property="og:title" content="🎉 Fiesta Cotillón de Año Nuevo · La Sevillana">
+<meta property="og:description" content="Viernes 1 de enero de 2027 · 00:30 · Entrada gratuita para socios e invitados. Apúntate aquí.">
+<meta name="theme-color" content="#6a080b">
+<link rel="icon" href="logo-s.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Great+Vibes&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#7a0c10;--red2:#5c070a;--cream:#fbf3e2;--paper:#fffaf0;--gold:#c79a3e;--gold2:#ecca7f;--ink:#23110e;--mute:#4f3630;--line:#e3cfa6}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Lato,system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15;margin:0}
+header{background:var(--red2);border-bottom:1px solid #8a3a22;padding:10px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;color:#f3d48a;text-decoration:none;font:400 30px "Great Vibes",cursive}
+.brand img{width:42px;height:42px;border-radius:50%;border:2px solid var(--gold)}
+.back{color:#fff7ea;font-weight:900;text-decoration:none;font-size:15px}
+.hero{background:radial-gradient(circle at 20% 0%,#9b1b1f,var(--red2) 70%);color:#fff7ea;padding:34px max(5vw,16px) 30px;text-align:center}
+.hero h1{font-size:clamp(32px,7vw,46px);color:#fff}
+.hero .when{display:inline-block;margin-top:12px;background:rgba(0,0,0,.25);border:1px solid var(--gold);border-radius:999px;padding:6px 16px;font-weight:900;color:#f3d48a}
+.hero .free{display:block;margin:14px auto 0;font:800 22px "Playfair Display",serif;color:var(--gold2)}
+.hero p{margin:10px auto 0;max-width:560px;opacity:.95}
+main{max-width:640px;margin:0 auto;padding:26px max(5vw,16px) 60px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(60,20,10,.08);margin-bottom:18px}
+.box h2{color:var(--red);font-size:24px;margin-bottom:10px}
+label{display:block;font-weight:900;margin:0 0 6px}
+label i,.req{color:#b3261e;font-style:normal}
+input,select,textarea{width:100%;min-height:52px;border:2px solid var(--line);border-radius:14px;padding:0 14px;font:700 18px Lato,sans-serif;background:#fff;color:var(--ink)}
+textarea{min-height:90px;padding:10px 14px;font-weight:400}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gold2);border-color:var(--gold)}
+.f{margin-bottom:14px}.help{font-size:14px;color:var(--mute);margin-top:4px}
+.f.err input,.f.err select{border-color:#b3261e}.f .msg{color:#b3261e;font-size:14px;font-weight:700;min-height:0}
+.tipos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tipo{border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px 12px;text-align:center;cursor:pointer;font:900 17px Lato,sans-serif;color:var(--ink)}
+.tipo small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:4px}
+.tipo[aria-pressed="true"]{border-color:var(--red);background:#fdeceb;box-shadow:0 0 0 3px rgba(122,12,16,.15)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:#2a1406;font:900 17px Lato,sans-serif;text-decoration:none;cursor:pointer;width:100%}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn.ghost{background:#fff;color:var(--red);border-color:var(--red)}
+.btn.wab{background:#25D366;border-color:#25D366;color:#fff}
+.btn:disabled{opacity:.6}
+.link{background:none;border:0;padding:0;color:var(--red);font:700 15px Lato,sans-serif;text-decoration:underline;cursor:pointer}
+.ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15.5px}.ok input{width:22px;height:22px;min-height:0;flex:none;margin-top:3px}
+.sendErr{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#fdecea;border:1px solid #f1b7b3;color:#8a1116;font-size:15px}
+.done{text-align:center}.done h2{font-size:30px}
+.pop{position:fixed;inset:0;z-index:100;background:rgba(35,17,14,.72);display:flex;align-items:center;justify-content:center;padding:18px}
+.pop[hidden]{display:none}
+.popc{background:var(--paper);border-top:6px solid var(--gold);border-radius:20px;max-width:440px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4);max-height:92vh;overflow:auto}
+.popc img{border-radius:50%;border:2px solid var(--gold)}
+.popc h3{font-size:24px;color:var(--red);margin:10px 0 8px}
+.popc p{margin:0 0 10px;font-size:16px}
+.popb{display:grid;gap:10px;margin-top:16px}
+.popx{margin-top:12px;background:none;border:0;color:var(--mute);font-size:15px;text-decoration:underline;cursor:pointer}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="logo-s.jpg" alt="">La Sevillana</a>
+  <a class="back" href="index.html#agenda">← Agenda</a>
+</header>
+<section class="hero">
+  <h1>🎉 Fiesta Cotillón de Año Nuevo</h1>
+  <span class="when">Viernes 1 de enero de 2027 · a partir de las 00:30</span>
+  <span class="free">🎟️ Entrada gratuita</span>
+  <p>Recibimos el 2027 con música, baile y cotillón en la peña (C/ Ámsterdam 25, Los Bermejales). Pueden venir los socios y también sus invitados. Apúntate para que sepamos cuántos seremos.</p>
+</section>
+<main>
+<form id="cf" novalidate>
+  <div class="box">
+    <h2>¿Cómo vienes?</h2>
+    <div class="tipos">
+      <button type="button" class="tipo" data-tipo="socio" aria-pressed="false">Soy socio<small>de la peña</small></button>
+      <button type="button" class="tipo" data-tipo="invitado" aria-pressed="false">Soy invitado/a<small>todavía no soy socio</small></button>
+    </div>
+    <div class="f" id="tipoF"><div class="msg"></div></div>
+  </div>
+
+  <div class="box" id="datos" hidden>
+    <h2>Tus datos</h2>
+    <div class="f"><label for="nombre">Nombre <i>*</i></label><input id="nombre" autocomplete="given-name"><div class="msg"></div></div>
+    <div class="f"><label for="apellidos">Apellidos <i>*</i> <span id="apHelp" style="font-weight:400">(los dos)</span></label><input id="apellidos" autocomplete="family-name"><div class="msg"></div></div>
+    <div class="f"><label for="tel">Teléfono móvil <i>*</i></label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 123 456" maxlength="15"><div class="msg"></div></div>
+    <div id="soloSocio" hidden>
+      <div class="f"><label for="socio">Número de socio <i>*</i></label><input id="socio" inputmode="numeric" maxlength="6" autocomplete="off"><div class="msg"></div></div>
+      <div class="f"><label for="dni">DNI o NIE <i>*</i></label><input id="dni" maxlength="12" placeholder="12345678A" autocomplete="off"><div class="msg"></div></div>
+      <div class="f"><label for="nac">Fecha de nacimiento <i>*</i></label><input id="nac" type="date" min="1920-01-01" max="2012-12-31" autocomplete="bday"><div class="msg"></div></div>
+      <p class="help">Con estos datos comprobamos que eres socio, tal como están en tu ficha. ¿Aún no eres socio? <button type="button" class="link" data-hazte>Haz clic aquí</button></p>
+    </div>
+    <div id="soloInv" hidden>
+      <div class="f"><label for="invita">¿Qué socio te invita? <i>*</i></label><input id="invita" placeholder="Nombre y apellido del socio" autocomplete="off"><div class="help">Si no conoces a ningún socio, escribe «Ninguno».</div><div class="msg"></div></div>
+      <p class="help">¿Y si te haces socio? <button type="button" class="link" data-hazte>Mira lo que te ofrecemos por 10 € al año</button></p>
+    </div>
+  </div>
+
+  <div class="box" id="acomp" hidden>
+    <h2>¿Vienes con alguien?</h2>
+    <div class="f"><label for="nAc">Acompañantes, sin contarte a ti <i>*</i></label><select id="nAc"></select></div>
+    <div id="nombresAc"></div>
+    <div class="f"><label for="coment">Alergias o comentarios <span style="font-weight:400">(opcional)</span></label><textarea id="coment"></textarea></div>
+    <div class="f"><label class="ok"><input type="checkbox" id="priv"><span>He leído la <a href="index.html#privacidad">información de privacidad</a> y acepto que la peña use estos datos para organizar la fiesta. <i>*</i></span></label><div class="msg"></div></div>
+    <input type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <button class="btn red" type="submit" id="sendBtn">Apuntarme a la fiesta</button>
+    <div class="sendErr" id="err" role="alert"></div>
+  </div>
+</form>
+
+<section class="box done" id="done" hidden aria-live="polite">
+  <h2>¡Ya estás apuntado/a! 🥂</h2>
+  <p id="doneP"></p>
+  <p>Viernes 1 de enero de 2027, a partir de las 00:30 · C/ Ámsterdam 25 · <b>Entrada gratuita</b></p>
+  <div class="popb">
+    <a class="btn wab" id="share" target="_blank" rel="noopener" href="#">Invitar a alguien por WhatsApp</a>
+    <a class="btn ghost" href="index.html">Volver a la web</a>
+  </div>
+</section>
+</main>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT" hidden>
+ <div class="popc">
+  <img src="logo-s.jpg" alt="" width="64" height="64">
+  <h3 id="popT">¡Únete a la familia de La Sevillana! 💃</h3>
+  <p>Hacerte socio cuesta <b>solo 10 € al año</b>, menos de 1 € al mes.</p>
+  <p>Podrás celebrar aquí tus fiestas, venir a las actuaciones, zambombas y convivencias, y tendrás tu carnet digital en el móvil.</p>
+  <p>Solo necesitas que te presente un socio, que será tu <b>padrino</b>. El alta se hace en un par de minutos y al momento recibes tu número de socio.</p>
+  <div class="popb">
+   <a class="btn red" href="index.html#sform" target="_blank" rel="noopener">Quiero hacerme socio por 10 €</a>
+   <button type="button" class="btn ghost" id="popSeguir">Seguir con mi reserva</button>
+  </div>
+  <button type="button" class="popx" id="popX">Ahora no, gracias</button>
+ </div>
+</div>
+
+<script>
+const CONFIG={scriptUrl:"https://script.google.com/macros/s/AKfycbzSOX_4Z1Hvywev0RnFKFqvtX31qpsRmoXv6baeeqyaAhsgJKMU2e4RW2IRFfudo-R0/exec"};
+const $=id=>document.getElementById(id);
+let tipo='';
+const dosP=t=>String(t).trim().split(/\s+/).filter(w=>w.replace(/[^A-Za-zÀ-ÿ]/g,'').length>=2).length>=2;
+const unaP=t=>String(t).trim().replace(/[^A-Za-zÀ-ÿ]/g,'').length>=2;
+const dniOk=s=>{s=String(s).toUpperCase().replace(/[^0-9A-Z]/g,'');return /^\d{8}[A-Z]$/.test(s)||/^[XYZ]\d{7}[A-Z]$/.test(s)};
+const telOk=s=>/^(\+?34)?[6789]\d{8}$/.test(String(s).replace(/[\s-]/g,''));
+const setErr=(el,m)=>{const b=el.closest('.f');if(!b)return;b.classList.toggle('err',!!m);const g=b.querySelector('.msg');if(g)g.textContent=m||''};
+/* pop-up para hacerse socio */
+const pop=$('pop'),abrir=()=>{pop.hidden=false;document.body.style.overflow='hidden'},cerrar=()=>{pop.hidden=true;document.body.style.overflow=''};
+$('popSeguir').onclick=cerrar;$('popX').onclick=cerrar;pop.addEventListener('click',e=>{if(e.target===pop)cerrar()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-hazte]')){e.preventDefault();abrir()}});
+let popVisto=false;
+document.querySelectorAll('.tipo').forEach(b=>b.onclick=()=>{
+  tipo=b.dataset.tipo;document.querySelectorAll('.tipo').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));setErr($('tipoF').querySelector('.msg'),'');
+  $('datos').hidden=false;$('acomp').hidden=false;$('soloSocio').hidden=tipo!=='socio';$('soloInv').hidden=tipo!=='invitado';$('apHelp').hidden=tipo!=='socio';
+  if(tipo==='invitado'&&!popVisto){popVisto=true;setTimeout(abrir,250)}
+  $('datos').scrollIntoView({behavior:'smooth',block:'start'});
+});
+/* acompañantes */
+$('nAc').innerHTML=Array.from({length:21},(_,i)=>`<option value="${i}">${i===0?'Ninguno, voy solo/a':i===1?'1 acompañante':i+' acompañantes'}</option>`).join('');
+$('nAc').onchange=()=>{const n=+$('nAc').value,box=$('nombresAc'),prev=[...box.querySelectorAll('input')].map(i=>i.value);
+  box.innerHTML=Array.from({length:n},(_,i)=>`<div class="f"><label for="ac${i}">Acompañante ${i+1}: nombre y apellido <i>*</i></label><input id="ac${i}" class="acn" autocomplete="off" value="${(prev[i]||'').replace(/"/g,'&quot;')}"><div class="msg"></div></div>`).join('')};
+document.addEventListener('input',e=>{if(e.target.closest('.f.err'))setErr(e.target,'')});
+/* envío */
+$('cf').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).value.trim();
+  if(!tipo){$('tipoF').querySelector('.msg').textContent='Elige si vienes como socio o como invitado';$('tipoF').classList.add('err');window.scrollTo({top:0,behavior:'smooth'});return}
+  const rules=[['nombre',unaP(v('nombre')),'Escribe tu nombre'],['apellidos',tipo==='socio'?unaP(v('apellidos')):unaP(v('apellidos')),'Escribe tus apellidos'],['tel',telOk(v('tel')),'Escribe un móvil español de 9 cifras']];
+  if(tipo==='socio')rules.push(['socio',/^\d{1,6}$/.test(v('socio')),'Escribe tu número de socio (viene en tu carnet)'],['dni',dniOk(v('dni')),'DNI: 8 números y una letra. NIE: X, Y o Z, 7 números y una letra.'],['nac',/^\d{4}-\d{2}-\d{2}$/.test(v('nac')),'Elige tu fecha de nacimiento']);
+  else rules.push(['invita',unaP(v('invita')),'Escribe qué socio te invita, o «Ninguno»']);
+  document.querySelectorAll('.acn').forEach(i=>rules.push([i.id,dosP(i.value),'Escribe el nombre y al menos un apellido']));
+  rules.push(['priv',$('priv').checked,'Necesitamos tu conformidad']);
+  let first=null;for(const [id,ok,m] of rules){setErr($(id),ok?'':m);if(!ok)first=first||$(id)}
+  if(first){first.focus();first.scrollIntoView({behavior:'smooth',block:'center'});return}
+  const btn=$('sendBtn');btn.disabled=true;btn.textContent=tipo==='socio'?'Comprobando tus datos de socio…':'Enviando…';$('err').style.display='none';
+  const datos={formulario:'cotillon',web:v('web'),tipo,nombre:v('nombre'),apellidos:v('apellidos'),telefono:v('tel').replace(/[\s-]/g,''),socio:v('socio'),dni:v('dni').toUpperCase().replace(/[^0-9A-Z]/g,''),nacimiento:v('nac'),invita:v('invita'),acompanantes:String(+v('nAc')),nombresAcompanantes:[...document.querySelectorAll('.acn')].map(i=>i.value.trim()).join('\n'),comentarios:v('coment')};
+  let r=null;
+  if(!CONFIG.scriptUrl.startsWith('https://'))r={ok:true,preview:true};
+  else{try{const c=new AbortController();setTimeout(()=>c.abort(),30000);r=await fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(datos),signal:c.signal}).then(x=>x.json())}catch(x){}}
+  btn.disabled=false;btn.textContent='Apuntarme a la fiesta';
+  if(!r||!r.ok){const er=$('err');
+    er.innerHTML=!r?'No se ha podido enviar. Inténtalo de nuevo en un momento o escríbenos por WhatsApp al <a href="https://wa.me/34611458780">611 45 87 80</a>.'
+     :r.error==='nocoincide'?'No hemos encontrado a ningún socio con esos datos. Revisa el número de socio, tu nombre y <b>tus dos apellidos</b>, el DNI/NIE y la fecha de nacimiento tal como los diste al hacerte socio. Si no recuerdas tu número, usa el botón «¿Tu nº de socio?» de la <a href="index.html">página principal</a>. ¿Aún no eres socio? <button type="button" class="link" data-hazte>Haz clic aquí</button> o apúntate como invitado/a.'
+     :r.error==='repetida'?'Ya estás apuntado/a a la fiesta. Si quieres añadir a alguien más, escríbele a José María por WhatsApp: <a href="https://wa.me/34680643055">680 64 30 55</a>.'
+     :r.error==='espera'?'Has hecho varios intentos seguidos. Espera un rato o escríbenos por WhatsApp al <a href="https://wa.me/34611458780">611 45 87 80</a>.'
+     :'Revisa los datos, por favor: '+(r.error||'falta algún dato');
+    er.style.display='block';er.scrollIntoView({behavior:'smooth',block:'center'});return}
+  const n=+v('nAc');
+  $('doneP').textContent='Gracias, '+v('nombre').split(/\s+/)[0]+'. Te esperamos'+(n?' con tus '+(n===1?'acompañante':n+' acompañantes'):'')+' para recibir el 2027 con flamenco.'+(r.preview?' (Vista previa: no se ha enviado.)':'');
+  $('share').href='https://wa.me/?text='+encodeURIComponent('🎉 ¡Vente a la Fiesta Cotillón de Año Nuevo en la Peña Flamenca La Sevillana! Viernes 1 de enero a partir de las 00:30. Entrada gratuita. Apúntate aquí: '+location.origin+'/cotillon.html');
+  $('cf').hidden=true;$('done').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body>
+</html>
