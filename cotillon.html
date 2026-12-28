@@ -97,6 +97,12 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold2);border-co
   <h2>🎊 ¡Esta es tu gente!</h2>
   <p>Ya somos…</p>
   <div class="cnts" style="grid-template-columns:1fr"><div class="cnt"><b id="nTot" style="font-size:64px">0</b><span>personas para recibir juntos el 2027 🥂</span></div></div>
+  <div id="miRef" hidden style="margin-top:14px;background:rgba(255,255,255,.08);border:1px dashed var(--gold2);border-radius:16px;padding:14px">
+    <b style="display:block;color:#f3d48a;font-size:17px">🎁 ¡Comparte y gana un detalle!</b>
+    <p style="margin:6px 0 10px;font-size:15px">Este es <b>tu enlace personal</b>. Cuanta más gente reserve con él, más puntos sumas. Quien más comparta se lleva un detalle de la peña.</p>
+    <a class="btn wab" id="share2" target="_blank" rel="noopener" href="#">Compartir mi enlace por WhatsApp</a>
+    <p style="margin:8px 0 0;font-size:13px;opacity:.8" id="refTxt"></p>
+  </div>
   <p style="margin-top:12px;font-size:14px;opacity:.85">¿Falta alguien? ¡Invítale a reservar y que se una a la fiesta!</p>
 </section>
 <form id="cf" novalidate>
@@ -189,13 +195,23 @@ $('nAc').onchange=()=>{const n=+$('nAc').value,box=$('nombresAc'),prev=[...box.q
   box.innerHTML=Array.from({length:n},(_,i)=>`<div style="border-left:4px solid var(--gold);padding-left:12px;margin-bottom:6px"><b style="display:block;margin-bottom:6px;color:var(--red)">Acompañante ${i+1}</b><div class="f"><label for="ac${i}">Nombre y apellido <i>*</i></label><input id="ac${i}" class="acn" autocomplete="off" value="${(prev[i]||'').replace(/"/g,'&quot;')}"><div class="msg"></div></div><div class="f"><label for="at${i}">Teléfono de WhatsApp <i>*</i></label><input id="at${i}" class="act" type="tel" inputmode="tel" maxlength="15" placeholder="600 123 456" autocomplete="off" value="${(prevT[i]||'').replace(/"/g,'&quot;')}"><div class="msg"></div></div></div>`).join('')};
 document.addEventListener('input',e=>{if(e.target.closest('.f.err'))setErr(e.target,'')});
 
+
+/* enlace personal para compartir: ?ref=CÓDIGO */
+const REF_IN=(new URLSearchParams(location.search).get('ref')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,9);
+const refPost=(tipo,ref)=>{if(!ref||!CONFIG.scriptUrl.startsWith('https://'))return;try{fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({formulario:'refevento',tipo,ref})})}catch(x){}};
+if(REF_IN){let visto=false;try{visto=localStorage.getItem('refVisto_'+REF_IN)==='1';localStorage.setItem('refVisto_'+REF_IN,'1');localStorage.setItem('refDe',REF_IN)}catch(x){}if(!visto)refPost('abre',REF_IN)}
+const refDe=()=>{try{return localStorage.getItem('refDe')||REF_IN}catch(x){return REF_IN}};
+let miRef='';
+const textoInv=ref=>'🎉 ¡Vente a la Fiesta Cotillón de La Sevillana! Noche del 31 de diciembre, después de la cena de Nochevieja, desde las 00:30. 🎟️ Entrada gratuita. Reserva aquí: '+location.origin+'/cotillon.html'+(ref?'?ref='+ref:'');
+const ponRef=ref=>{if(!ref)return;miRef=ref;const u='https://wa.me/?text='+encodeURIComponent(textoInv(ref));$('share').href=u;$('share2').href=u;$('miRef').hidden=false;$('refTxt').textContent='Tu código: '+ref};
+['share','share2'].forEach(id=>document.addEventListener('click',e=>{if(e.target.closest('#'+id)&&miRef)refPost('comparte',miRef)}));
 /* ¿Con cuántas personas compartiremos la noche? (solo después de reservar) */
 let gente=null;
 const cuenta=(el,n)=>{const t0=performance.now(),d=1200;const f=now=>{const p=Math.min(1,(now-t0)/d);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const verGente=async tel=>{if(!CONFIG.scriptUrl.startsWith('https://'))return false;let r=null;
   try{r=await fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({formulario:'asistentes',telefono:tel})}).then(x=>x.json())}catch(x){}
   if(!r||!r.ok)return r&&r.error==='sinreserva'?'no':false;
-  gente=r;$('teaser').hidden=true;$('gente').hidden=false;cuenta($('nTot'),+r.total||0);return true};
+  gente=r;$('teaser').hidden=true;$('gente').hidden=false;cuenta($('nTot'),+r.total||0);ponRef(r.ref);return true};
 $('tBtn').onclick=async()=>{const t=$('tVer').value.replace(/[\s-]/g,'');if(!telOk(t)){$('tMsg').textContent='Escribe tu móvil de 9 cifras.';return}
   $('tMsg').textContent='Buscando tu reserva…';const ok=await verGente(t);
   $('tMsg').textContent=ok===true?'':ok==='no'?'No encontramos ninguna reserva con ese móvil. ¡Haz la tuya!':'No se ha podido comprobar ahora. Inténtalo en un momento.';
@@ -212,7 +228,7 @@ $('cf').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id)
   let first=null;for(const [id,ok,m] of rules){setErr($(id),ok?'':m);if(!ok)first=first||$(id)}
   if(first){first.focus();first.scrollIntoView({behavior:'smooth',block:'center'});return}
   const btn=$('sendBtn');btn.disabled=true;btn.textContent=tipo==='socio'?'Comprobando tus datos de socio…':'Enviando…';$('err').style.display='none';
-  const datos={formulario:'cotillon',web:v('web'),tipo,nombre:v('nombre'),apellidos:v('apellidos'),telefono:v('tel').replace(/[\s-]/g,''),socio:v('socio'),dni:v('dni').toUpperCase().replace(/[^0-9A-Z]/g,''),nacimiento:v('nac'),invita:v('invita'),acompanantes:String(+v('nAc')),nombresAcompanantes:[...document.querySelectorAll('.acn')].map((i,k)=>i.value.trim()+' · '+$('at'+k).value.replace(/[\s-]/g,'')).join('\n'),comentarios:v('coment')};
+  const datos={formulario:'cotillon',web:v('web'),tipo,nombre:v('nombre'),apellidos:v('apellidos'),telefono:v('tel').replace(/[\s-]/g,''),socio:v('socio'),dni:v('dni').toUpperCase().replace(/[^0-9A-Z]/g,''),nacimiento:v('nac'),invita:v('invita'),acompanantes:String(+v('nAc')),ref:refDe(),nombresAcompanantes:[...document.querySelectorAll('.acn')].map((i,k)=>i.value.trim()+' · '+$('at'+k).value.replace(/[\s-]/g,'')).join('\n'),comentarios:v('coment')};
   let r=null;
   if(!CONFIG.scriptUrl.startsWith('https://'))r={ok:true,preview:true};
   else{try{const c=new AbortController();setTimeout(()=>c.abort(),30000);r=await fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(datos),signal:c.signal}).then(x=>x.json())}catch(x){}}
@@ -226,7 +242,7 @@ $('cf').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id)
     er.style.display='block';er.scrollIntoView({behavior:'smooth',block:'center'});return}
   const n=+v('nAc');
   $('doneP').textContent='Gracias, '+v('nombre').split(/\s+/)[0]+'. Te esperamos'+(n?' con tus '+(n===1?'acompañante':n+' acompañantes'):'')+' para recibir el 2027 con flamenco.'+(r.preview?' (Vista previa: no se ha enviado.)':'');
-  $('share').href='https://wa.me/?text='+encodeURIComponent('🎉 ¡Vente a la Fiesta Cotillón de Año Nuevo en la Peña Flamenca La Sevillana! Noche del 31 de diciembre, a partir de las 00:30. Entrada gratuita. Apúntate aquí: '+location.origin+'/cotillon.html');
+  $('share').href='https://wa.me/?text='+encodeURIComponent(textoInv(r.ref||''));ponRef(r.ref);
   $('cf').hidden=true;$('done').hidden=false;$('done').after($('gente'));window.scrollTo({top:0,behavior:'smooth'});
   verGente(datos.telefono);
   if(tipo==='invitado')setTimeout(abrir,2600);
