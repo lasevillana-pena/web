@@ -86,10 +86,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold2);border-co
 </section>
 <main>
 <section class="teaser" id="teaser">
-  <h2>👀 ¿Quieres ver con cuántas personas compartiremos la noche?</h2>
-  <p>Haz tu reserva y descubre quién viene a la cena de Nochevieja y a la Fiesta Cotillón.</p>
-  <div class="cnts"><div class="cnt"><b class="blur">58</b><span>🥂 Cena de Nochevieja</span></div><div class="cnt"><b class="blur">34</b><span>🎉 Fiesta Cotillón</span></div></div>
-  <div class="chips fake" aria-hidden="true"><span class="chip">Invitado X.</span><span class="chip">Invitado X.</span><span class="chip">Invitado X.</span><span class="chip">Invitado X.</span><span class="chip">Invitado X.</span><span class="chip">Invitado X.</span></div>
+  <h2>👀 ¿Quieres saber con cuántas personas compartiremos la noche?</h2>
+  <p>Haz tu reserva y descubre cuántos vamos a recibir juntos el 2027.</p>
+  <div class="cnts" style="grid-template-columns:1fr"><div class="cnt"><b class="blur" style="font-size:56px">88</b><span>personas despidiendo el año en La Sevillana</span></div></div>
   <a class="btn" href="#cf" style="margin-top:12px" onclick="document.getElementById('cf').scrollIntoView({behavior:'smooth'});return false">Haz tu reserva y descúbrelo ✨</a>
   <details style="margin-top:10px"><summary style="cursor:pointer;color:#f3d48a">¿Ya has reservado? Míralo con tu móvil</summary>
     <div class="vermas"><input id="tVer" type="tel" inputmode="tel" placeholder="Tu móvil" maxlength="15"><button type="button" class="btn" id="tBtn">Ver</button></div><p id="tMsg" style="margin:8px 0 0;font-size:14px"></p></details>
@@ -97,9 +96,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--gold2);border-co
 <section class="teaser" id="gente" hidden aria-live="polite">
   <h2>🎊 ¡Esta es tu gente!</h2>
   <p>Ya somos…</p>
-  <div class="cnts"><div class="cnt"><b id="nNv">0</b><span>🥂 Cena de Nochevieja</span></div><div class="cnt"><b id="nCt">0</b><span>🎉 Fiesta Cotillón</span></div></div>
-  <div class="tabs2"><button type="button" data-ev="cotillon" aria-pressed="true">Cotillón</button><button type="button" data-ev="nochevieja" aria-pressed="false">Nochevieja</button></div>
-  <div class="chips" id="chips"></div>
+  <div class="cnts" style="grid-template-columns:1fr"><div class="cnt"><b id="nTot" style="font-size:64px">0</b><span>personas para recibir juntos el 2027 🥂</span></div></div>
   <p style="margin-top:12px;font-size:14px;opacity:.85">¿Falta alguien? ¡Invítale a reservar y que se una a la fiesta!</p>
 </section>
 <form id="cf" novalidate>
@@ -195,13 +192,10 @@ document.addEventListener('input',e=>{if(e.target.closest('.f.err'))setErr(e.tar
 /* ¿Con cuántas personas compartiremos la noche? (solo después de reservar) */
 let gente=null;
 const cuenta=(el,n)=>{const t0=performance.now(),d=1200;const f=now=>{const p=Math.min(1,(now-t0)/d);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-const pintaChips=ev=>{document.querySelectorAll('.tabs2 button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ev===ev)));
-  const L=(gente&&gente[ev]&&gente[ev].nombres)||[];$('chips').innerHTML=L.length?L.map((n,i)=>`<span class="chip" style="animation-delay:${Math.min(i*.04,2)}s">${n.replace(/[<>&]/g,'')}</span>`).join(''):'<span style="opacity:.8">Todavía no hay nadie. ¡Sé el primero!</span>'};
-document.querySelectorAll('.tabs2 button').forEach(b=>b.onclick=()=>pintaChips(b.dataset.ev));
 const verGente=async tel=>{if(!CONFIG.scriptUrl.startsWith('https://'))return false;let r=null;
   try{r=await fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({formulario:'asistentes',telefono:tel})}).then(x=>x.json())}catch(x){}
   if(!r||!r.ok)return r&&r.error==='sinreserva'?'no':false;
-  gente=r;$('teaser').hidden=true;$('gente').hidden=false;cuenta($('nNv'),r.nochevieja.personas);cuenta($('nCt'),r.cotillon.personas);pintaChips('cotillon');return true};
+  gente=r;$('teaser').hidden=true;$('gente').hidden=false;cuenta($('nTot'),+r.total||0);return true};
 $('tBtn').onclick=async()=>{const t=$('tVer').value.replace(/[\s-]/g,'');if(!telOk(t)){$('tMsg').textContent='Escribe tu móvil de 9 cifras.';return}
   $('tMsg').textContent='Buscando tu reserva…';const ok=await verGente(t);
   $('tMsg').textContent=ok===true?'':ok==='no'?'No encontramos ninguna reserva con ese móvil. ¡Haz la tuya!':'No se ha podido comprobar ahora. Inténtalo en un momento.';
