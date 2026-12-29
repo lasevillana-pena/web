@@ -34,7 +34,8 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0;t
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<script>function U(p){return (window.IMG&&IMG[p])||p}</script>
+<script>function U(p){return (window.IMG&&IMG[p])||p}
+window.__EDIT=(()=>{try{const t=new URLSearchParams(location.search).get('editar')||'';return /^[a-f0-9]{24}$/.test(t)?t:''}catch(e){return ''}})();</script>
 </head>
 <body>
 
@@ -363,14 +364,14 @@ async function comprobarFecha(){
  if(!CONFIG.scriptUrl.startsWith('https://')){desbloquear('info','Vista previa: aquí no se puede consultar el calendario. Puedes seguir para ver el resto del formulario.');return}
  d.className='disp wait';d.textContent='Comprobando el calendario de la peña…';$('checkBtn').disabled=true;
  try{let j;if(window.google&&google.script&&google.script.run){j=await new Promise((ok,ko)=>google.script.run.withSuccessHandler(ok).withFailureHandler(ko).consultarFecha(f))}else{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),20000);
-  j=await fetch(CONFIG.scriptUrl+'?fecha='+encodeURIComponent(f),{signal:ctl.signal}).then(r=>r.json());clearTimeout(tm)}
+  j=await fetch(CONFIG.scriptUrl+'?fecha='+encodeURIComponent(f)+(window.__EDIT?'&excluir='+window.__EDIT:''),{signal:ctl.signal}).then(r=>r.json());clearTimeout(tm)}
   if(j.ok&&j.libre===true)desbloquear('ok','✅ ¡Buenas noticias! Esa fecha está libre. Sigue con tu reserva.');
   else if(j.ok&&j.libre===false)bloquear('Esa fecha ya está reservada. Elige otra fecha, por favor.');
   else desbloquear('info','No hemos podido consultar el calendario ahora. Puedes seguir, confirmaremos la fecha al revisar tu solicitud.');
  }catch(e){desbloquear('info','No hemos podido consultar el calendario ahora. Puedes seguir, confirmaremos la fecha al revisar tu solicitud.')}
  $('checkBtn').disabled=false;
 }
-window.__R={calc:()=>calc(),selected:()=>selected(),showSel:()=>showSel()};$('checkBtn').onclick=comprobarFecha;$('fecha').addEventListener('change',comprobarFecha);
+window.__CFG=CONFIG;window.__R={calc:()=>calc(),selected:()=>selected(),showSel:()=>showSel()};$('checkBtn').onclick=comprobarFecha;$('fecha').addEventListener('change',comprobarFecha);
 $('bar').style.display='none';
 $('pers').addEventListener('change',e=>{if((+e.target.value||0)<4){e.target.value=4;calc()}});
 
@@ -501,14 +502,14 @@ async function send(payload){
  if(!CONFIG.scriptUrl.startsWith('https://'))return 'preview';
  try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),25000);
   const res=await fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:ctl.signal});
-  clearTimeout(tm);const j=await res.json();return j.ok?true:(j.ocupado?'ocupado':false)}catch(e){return false}
+  clearTimeout(tm);const j=await res.json();return j.ok?true:(j.ocupado?'ocupado':(j.error==='tarde'||j.error==='noexiste'||j.error==='cancelada'?j.error:false))}catch(e){return false}
 }
 const setErr=(el,m)=>{const box=el.closest('.fg>div')||el.closest('div');box.classList.toggle('err',!!m);const g=box.querySelector('.msg');if(g)g.textContent=m||''};
 const form=$('rform');
 form.addEventListener('submit',async e=>{
  e.preventDefault();const v=id=>$(id).value.trim();
  const rules=[['tipo',!!v('tipo'),'Elige qué celebras'],['fecha',!!v('fecha')&&v('fecha')>=iso(today),'Elige una fecha a partir de hoy'],['hora',!!v('hora'),'Indica la hora'],['pers',+v('pers')>=4,'El mínimo es de 4 personas'],
-  ['socio',/^\d{1,6}$/.test(v('socio')),'Escribe tu número de socio (viene en tu carnet)'],['nombre',v('nombre').split(/\s+/).filter(w=>w.replace(/[^A-Za-zÀ-ÿ]/g,'').length>=2).length>=2,'Escribe tu nombre y tus dos apellidos'],['dni',dniOk(v('dni')),'DNI: 8 números y una letra (12345678Z). NIE: X, Y o Z, 7 números y una letra.'],['nac',/^\d{4}-\d{2}-\d{2}$/.test(v('nac')),'Elige tu fecha de nacimiento'],['tel',telOk(v('tel')),'Escribe un móvil o fijo español de 9 cifras (por ejemplo, 600 123 456)'],['email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')),'Escribe un correo válido'],['cond',$('cond').checked,'Debes aceptar las condiciones de la reserva'],['priv',$('priv').checked,'Necesitamos tu conformidad']];
+  ['socio',/^\d{1,6}$/.test(v('socio')),'Escribe tu número de socio (viene en tu carnet)'],['nombre',v('nombre').split(/\s+/).filter(w=>w.replace(/[^A-Za-zÀ-ÿ]/g,'').length>=2).length>=2,'Escribe tu nombre y tus dos apellidos'],['dni',dniOk(v('dni')),'DNI: 8 números y una letra (12345678Z). NIE: X, Y o Z, 7 números y una letra.'],['nac',/^\d{4}-\d{2}-\d{2}$/.test(v('nac')),'Elige tu fecha de nacimiento'],['tel',telOk(v('tel')),'Escribe un móvil o fijo español de 9 cifras (por ejemplo, 600 123 456)'],['email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')),'Escribe un correo válido'],['cond',$('cond').checked,'Debes aceptar las condiciones de la reserva'],['priv',$('priv').checked,'Necesitamos tu conformidad']].filter(r=>!(window.__EDIT&&(r[0]==='dni'||r[0]==='nac')));
  let first=null;for(const [id,ok,m] of rules){setErr($(id),ok?'':m);if(!ok)first=first||$(id)}
  if(first){first.focus();first.scrollIntoView({behavior:'smooth',block:'center'});return}
  const {pp,pers,budget,food,total,tickets}=calc();
@@ -519,17 +520,20 @@ form.addEventListener('submit',async e=>{
  const sum=[`${v('tipo')}${v('homenaje')?' de '+v('homenaje'):''} · ${fechaTxt}, ${v('hora')} h · ${pers} personas`,``,`Presupuesto: ${nf(budget)} €/persona`,`Menú elegido (${eur(food)}):`,...(menu.length?menu.map(x=>'  · '+x):['  · Por concretar con la peña']),celi?`Sin gluten: ${celi} ${celi===1?'persona':'personas'}`:null,`Bebida: cada invitado pide lo que quiera y la paga con tickets${v('bebNota')?' ('+v('bebNota')+')':''}`,``,`Comida estimada: ${eur(total)} (${eur(pp)}/persona)`,$('porgusto').checked?`Actuación: Por Gusto, grupo musical, 600 € (3 pases de 30 minutos)`:null,$('cante').checked?`Grupo de cante: desde 200 € (3 pases de 30 minutos)`:null,showSel()?`Total estimado con la actuación: ${eur(total+showSel().p)}`:null,`Tickets: ${tickets} (${tickets} €) · Fianza para reservar el local: ${TICKET.fianza} € (se devuelve al terminar)`].filter(x=>x!==null).join('\n');
  const btn=$('sendBtn');btn.disabled=true;btn.textContent='Comprobando tus datos de socio…';$('resErr').style.display='none';
  const datosSoc={socio:v('socio'),nombre:v('nombre'),dni:v('dni').toUpperCase().replace(/[^0-9A-Z]/g,''),nacimiento:v('nac')};
- if(CONFIG.scriptUrl.startsWith('https://')){let r=null;try{r=await fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({formulario:'verificarsocio'},datosSoc))}).then(x=>x.json())}catch(x){}
+ if(!window.__EDIT&&CONFIG.scriptUrl.startsWith('https://')){let r=null;try{r=await fetch(CONFIG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({formulario:'verificarsocio'},datosSoc))}).then(x=>x.json())}catch(x){}
   if(r&&!r.ok){btn.disabled=false;btn.textContent='Enviar solicitud de reserva';
    $('resErr').innerHTML=r.error==='espera'?'Has hecho varios intentos seguidos. Espera una hora o escribe a la peña (<a href="https://wa.me/34611458780">611 45 87 80</a>).':'No hemos encontrado a ningún socio con esos datos. Revisa el número de socio, tu nombre y <b>tus dos apellidos</b>, el DNI/NIE y la fecha de nacimiento tal como los diste al hacerte socio. Si no recuerdas tu número, usa el botón «¿Tu nº de socio?» de la página principal. ¿Aún no eres socio? <button type="button" class="nosoc" data-nosocio style="padding:0">Haz clic aquí</button>';
    $('resErr').style.display='block';$('resErr').scrollIntoView({behavior:'smooth',block:'center'});return}}
  btn.textContent='Enviando…';
- const ok=await send({formulario:'reserva',nombre:v('nombre'),socio:v('socio'),dni:datosSoc.dni,nacimiento:datosSoc.nacimiento,telefono:v('tel').replace(/[\s-]/g,''),email:v('email'),tipo:v('tipo'),homenaje:v('homenaje'),fecha:v('fecha'),hora:v('hora'),duracion:v('dur'),personas:String(pers),
+ /* foto de cómo ha dejado el formulario, para poder cambiar la reserva más tarde desde el enlace del correo */
+ const estadoForm=(()=>{try{const o={fecha:v('fecha'),v:{}};[...document.querySelectorAll('input,select,textarea')].filter(e=>e.id&&!['web','priv','cond','dni','nac'].includes(e.id)&&e.type!=='file').forEach(e=>{o.v[e.id]=(e.type==='checkbox'||e.type==='radio')?e.checked:e.value});return JSON.stringify(o)}catch(x){return ''}})();
+ const ok=await send({formulario:window.__EDIT?'editarreserva':'reserva',token:window.__EDIT||undefined,estado:estadoForm,nombre:v('nombre'),socio:v('socio'),dni:datosSoc.dni,nacimiento:datosSoc.nacimiento,telefono:v('tel').replace(/[\s-]/g,''),email:v('email'),tipo:v('tipo'),homenaje:v('homenaje'),fecha:v('fecha'),hora:v('hora'),duracion:v('dur'),personas:String(pers),
   presupuesto:nf(budget)+' €/persona',menu:menu.join('; ')||'Por concretar',totalPersona:eur(pp),totalGrupo:eur(total),totalComida:eur(food),totalBebida:'Con tickets en el evento',tickets:String(tickets),fianza:TICKET.fianza+' €',sinGluten:celi?String(celi):'0',bebidas:'Cada invitado pide lo que quiera y paga con tickets'+(v('bebNota')?' ('+v('bebNota')+')':''),condiciones:'Aceptadas',comentarios:v('coment'),cante:$('porgusto').checked?'Sí: Por Gusto, grupo musical (600 €, 3 pases de 30 min)':$('cante').checked?'Sí, le interesa (desde 200 €, 3 pases de 30 min)':'No',web:$('web').value});
- btn.disabled=false;btn.textContent='Enviar solicitud de reserva';
+ btn.disabled=false;btn.textContent=window.__EDIT?'Guardar los cambios':'Enviar solicitud de reserva';
+ if(ok==='tarde'||ok==='noexiste'||ok==='cancelada'){$('resErr').innerHTML=(ok==='tarde'?'Ya no se puede cambiar desde la web porque faltan menos de 2 días para la celebración.':'No encontramos esta reserva.')+' Escríbenos al WhatsApp de la peña (<a href="https://wa.me/34611458780">611 45 87 80</a>) y te ayudamos.';$('resErr').style.display='block';$('resErr').scrollIntoView({behavior:'smooth',block:'center'});return}
  if(ok==='ocupado'){bloquear('Lo sentimos, esa fecha acaba de quedar reservada. Elige otra fecha, por favor.');$('paso0').scrollIntoView({behavior:'smooth',block:'start'});return}
  if(!ok){$('resErr').innerHTML='No se ha podido enviar. Inténtalo de nuevo en unos minutos o escríbenos a <b>flamencalasevillana@gmail.com</b>.';$('resErr').style.display='block';$('resErr').scrollIntoView({behavior:'smooth',block:'center'});return}
- $('doneP').textContent='Gracias, '+v('nombre').split(' ')[0]+'. Te hemos enviado un correo con el resumen. Revisaremos tu solicitud y te llamaremos para confirmar la disponibilidad y cerrar los detalles.';
+ $('doneP').textContent=window.__EDIT?'¡Listo, '+v('nombre').split(' ')[0]+'! Hemos guardado los cambios de tu reserva y te hemos enviado un correo con cómo queda. Si hace falta, te llamaremos para ultimar los detalles.':'Gracias, '+v('nombre').split(' ')[0]+'. Te hemos enviado un correo con el resumen. Revisaremos tu solicitud y te llamaremos para confirmar la disponibilidad y cerrar los detalles.';if(window.__EDIT)document.querySelector('#done h2').textContent='¡Cambios guardados!';
   {let d=$('demoNote');if(!d){d=document.createElement('p');d.id='demoNote';d.style.cssText='background:#fff4d6;border:1px solid #e0b84f;border-radius:10px;padding:10px 14px;font-size:14px;color:#5a3d00;margin:0 0 14px';$('done').prepend(d)}d.innerHTML='<b>Vista previa:</b> la web todavía no está conectada al correo y al calendario de la peña, así que esta solicitud no se ha enviado. En cuanto se conecte, llegará sola.';d.hidden=ok!=='preview';}
  /* tarjeta personalizada */
  {const platos=selected().map(i=>i.nom),dia=fd.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
@@ -594,6 +598,26 @@ form.addEventListener('change',e=>{if(e.target.closest('.err'))setErr(e.target,'
 document.addEventListener('click',e=>{const b=e.target.closest('.cpIban');if(!b)return;try{navigator.clipboard.writeText(b.dataset.iban);b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',2000)}catch(x){}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
+<script>
+/* ====== CAMBIAR MI RESERVA: reservar.html?editar=CÓDIGO (enlace del correo de la reserva) ====== */
+(async()=>{const T=window.__EDIT;if(!T)return;const $$=id=>document.getElementById(id);
+ const bn=document.createElement('div');bn.className='draftBn';bn.innerHTML='<span>✏️ Cargando tu reserva…</span>';const anc=$$('paso0');anc.parentNode.insertBefore(bn,anc);
+ let r=null;try{r=await fetch(window.__CFG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({formulario:'mireserva',token:T})}).then(x=>x.json())}catch(e){}
+ const wa='<a href="https://wa.me/34611458780">611 45 87 80</a>';
+ if(!r||!r.ok){bn.innerHTML='<span>'+(r&&r.error==='tarde'?'Tu reserva del '+r.fecha+' ya no se puede cambiar desde la web porque faltan menos de 2 días.':r&&r.error==='cancelada'?'Esta reserva ya no está en nuestro calendario.':r&&r.error==='espera'?'Has hecho muchos intentos seguidos. Prueba dentro de un rato.':'No hemos podido cargar tu reserva. Prueba de nuevo en unos minutos.')+' Si necesitas algo, escríbenos al WhatsApp de la peña ('+wa+').</span>';window.__EDIT='';return}
+ let d=null;try{d=JSON.parse(r.estado||'null')}catch(e){}
+ bn.innerHTML='<span>✏️ Estás cambiando tu reserva del <b>'+r.fecha.replace(/[<>&]/g,'')+'</b>. Cambia lo que necesites y pulsa «Guardar los cambios» al final.</span>';
+ ['dni','nac'].forEach(id=>{const b=$$(id).closest('div');if(b)b.hidden=true});
+ $$('sendBtn').textContent='Guardar los cambios';
+ const fecha=(d&&d.fecha)||(r.datos&&r.datos.fecha)||'';
+ if(fecha){$$('fecha').value=fecha;$$('checkBtn').click();for(let i=0;i<60&&$$('resto').hidden&&!/no/.test($$('disp').className);i++)await new Promise(z=>setTimeout(z,250))}
+ if(d&&d.v){for(const [id,val] of Object.entries(d.v)){const e=$$(id);if(!e)continue;if(e.type==='checkbox'||e.type==='radio'){if(e.checked!==val){e.checked=val;e.dispatchEvent(new Event('change',{bubbles:true}))}}else{e.value=val}}
+  for(const [id,val] of Object.entries(d.v)){const e=$$(id);if(e&&id.endsWith('u')&&typeof val==='string')e.value=val}}
+ $$('socio').value=r.socio;$$('nombre').value=r.nombre;$$('socio').readOnly=true;$$('nombre').readOnly=true;
+ const ns=document.querySelector('#socio ~ .nosoc');if(ns)ns.hidden=true;
+ try{$$('presu').dispatchEvent(new Event('input',{bubbles:true}));__R.calc()}catch(e){}
+})();
+</script>
 <div id="printBox" aria-hidden="true"></div>
 <style>
 .draftBn{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:#fff4d6;border:2px solid #e0b84f;border-radius:16px;padding:14px 16px;margin:0 0 18px;font-weight:700;color:#5a3d00}
@@ -624,7 +648,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
  let tm;document.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(guardar,600)});document.addEventListener('change',()=>{clearTimeout(tm);tm=setTimeout(guardar,300)});
  let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
  const q=new URLSearchParams(location.search);
- if(d&&d.v&&!q.get('arte')&&Date.now()-d.t<1000*3600*24*60){
+ if(d&&d.v&&!q.get('arte')&&!window.__EDIT&&Date.now()-d.t<1000*3600*24*60){
   const cuando=new Date(d.t).toLocaleDateString('es-ES',{day:'numeric',month:'long'});const bn=document.createElement('div');bn.className='draftBn';
   bn.innerHTML=`<span>Tienes un presupuesto guardado en este móvil del ${cuando}.</span><span class="bx"><button type="button" id="dRec">Recuperarlo</button><button type="button" class="no" id="dNo">Empezar de cero</button></span>`;
   const anc=$$('paso0')||document.querySelector('main')||document.body;anc.parentNode.insertBefore(bn,anc);
