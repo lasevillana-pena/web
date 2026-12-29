@@ -295,7 +295,10 @@ textarea{min-height:90px;resize:vertical}
     <div class="cacts"><button type="button" class="btn wab" id="cartaShare">Compartir por WhatsApp</button><a class="btn red" id="cartaDl" download="tarjeta-la-sevillana.png" href="#">Descargar tarjeta</a></div>
     <p class="h" id="cartaNota" style="text-align:center"></p>
   </div>
-  <div class="pagoBox"><b>Pago por transferencia</b>
+  <div class="fianzaBox" id="fianzaBox"><b>🔑 Para hacer efectiva tu reserva</b>
+<p>Haz el pago de <b>100 € de fianza</b> a la cuenta de la peña. <b>Se te devuelve al terminar el evento</b>, siempre que todo quede tal como se entregó.</p>
+<p>⏰ Recuerda: puedes hacer ajustes en tu reserva <b>hasta 5 días antes</b> de la celebración con el botón «Cambiar mi reserva» de tu correo. Después ya no se pueden hacer cambios.</p></div>
+  <div class="pagoBox"><b>Pago de la fianza (100 €) por transferencia</b>
 <p>Titular: <b>ASOC. PEÑA CULTURAL FLAMENCA LA SEVILLANA</b><br>IBAN: <b class="iban">ES13 2103 0749 4900 3001 5756</b> <button type="button" class="cpIban" data-iban="ES1321030749490030015756">Copiar</button></p>
 <p>Envía el justificante por WhatsApp al número de la peña: <a href="https://wa.me/34611458780" target="_blank" rel="noopener"><b>611 45 87 80</b></a>.</p>
 <p class="nobz">También puedes pagar en efectivo o con tarjeta en la peña. <b>No aceptamos Bizum.</b></p></div>
@@ -546,6 +549,7 @@ form.addEventListener('submit',async e=>{
   dibujarTarjeta({tipo,hom,nombre:v('nombre'),dia:dia.charAt(0).toUpperCase()+dia.slice(1)+' · '+v('hora')+' h · '+pers+' invitados',platos:platos.length?platos:['Menú por concretar con la peña'],extras});
   $('doneP').textContent+=' Aquí tienes tu tarjeta personalizada con el menú para compartirla con tus invitados.'}
 $('sum').textContent=sum;try{localStorage.removeItem('lsPresu')}catch(e){}form.style.display='none';$('bar').style.display='none';$('done').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
+ if(window.avisoCambio)setTimeout(()=>avisoCambio(window.__EDIT?'✅ Cambios guardados':'🎉 ¡Solicitud enviada!',(window.__EDIT?'':'<b>Para hacer efectiva tu reserva</b>, haz el pago de <b>100 € de fianza</b> por transferencia a la cuenta de la peña:<br><b style="white-space:nowrap">ES13 2103 0749 4900 3001 5756</b><br>(ASOC. PEÑA CULTURAL FLAMENCA LA SEVILLANA) y envía el justificante al WhatsApp <b>611 45 87 80</b>.<br><br>La fianza <b>se te devuelve al terminar el evento</b>, siempre que todo quede tal como se entregó.<br><br>')+'⏰ Recuerda: solo puedes hacer ajustes en tu reserva <b>hasta 5 días antes</b> de la celebración.'),700);
 });
 $('cartaShare').onclick=compartirTarjeta;
 $('again').onclick=()=>{$('cartaW').hidden=true;form.reset();$('presu').value=20;syncChips();document.querySelectorAll('.units').forEach(u=>u.hidden=true);$('done').style.display='none';form.style.display='';$('resto').hidden=true;$('bar').style.display='none';$('disp').className='disp';$('disp').textContent='';window.scrollTo({top:0})};
@@ -573,6 +577,7 @@ form.addEventListener('change',e=>{if(e.target.closest('.err'))setErr(e.target,'
  </div>
 </div>
 <style>
+.fianzaBox{margin-top:18px;background:#fff4d6;border:2px solid #e0b84f;border-radius:16px;padding:14px 16px;font-size:15.5px;line-height:1.5;color:#3d2a00}.fianzaBox p{margin:6px 0 0}
 .pagoBox{margin-top:18px;background:#fffaf0;border:2px solid var(--gold);border-radius:16px;padding:14px 16px;font-size:15.5px;line-height:1.5}.pagoBox p{margin:6px 0 0}.pagoBox .iban{letter-spacing:.04em;white-space:nowrap}.cpIban{margin-left:6px;border:1px solid var(--red);background:#fff;color:var(--red);border-radius:8px;padding:2px 10px;font-weight:700;cursor:pointer}.pagoBox .nobz{color:#6d5149;font-size:14.5px}
 .nosoc{background:none;border:0;padding:6px 0 0;color:var(--red);font-weight:700;font-size:14px;text-decoration:underline;cursor:pointer}
 .pop{position:fixed;inset:0;z-index:100;background:rgba(35,17,14,.72);display:flex;align-items:center;justify-content:center;padding:18px}
