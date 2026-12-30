@@ -273,6 +273,8 @@ textarea{min-height:90px;resize:vertical}
   <button class="btn red submit" id="sendBtn" type="submit">Enviar solicitud de reserva</button>
   <div class="sendErr" id="resErr" role="alert"></div>
   <p class="note">La reserva no es definitiva hasta que la peña la confirme. No se paga nada al enviar la solicitud.</p>
+  <div class="fianzaBox"><b>🔑 Para reservar hay que pagar 100 € de fianza</b>
+<p>La reserva solo queda hecha cuando se paga la <b>fianza de 100 €</b> por transferencia a la cuenta de la peña (datos aquí abajo). <b>Se devuelve al terminar el evento</b>, siempre que todo quede tal como se entregó.</p></div>
   <div class="pagoBox"><b>Pago por transferencia</b>
 <p>Titular: <b>ASOC. PEÑA CULTURAL FLAMENCA LA SEVILLANA</b><br>IBAN: <b class="iban">ES13 2103 0749 4900 3001 5756</b> <button type="button" class="cpIban" data-iban="ES1321030749490030015756">Copiar</button></p>
 <p>Envía el justificante por WhatsApp al número de la peña: <a href="https://wa.me/34611458780" target="_blank" rel="noopener"><b>611 45 87 80</b></a>.</p>
@@ -333,18 +335,18 @@ const CONFIG={scriptUrl:"https://script.google.com/macros/s/AKfycbzSOX_4Z1Hvywev
 /* ====== CARTA: precio por persona en platos compartidos. sg = precio sin gluten (null = no tenemos) ====== */
 const CARTA=[
  ["Aliños y platos fríos",[
-  ["Ensaladilla",2.5,2.5],["Patatas ali-oli",2.5,2.5],["Patatas aliñadas",2.5,2.5],["Ensaladilla de cangrejo",2.5,null],["Salpicón de marisco",2.5,2.5],
-  ["Gazpacho",1.5,null],["Salmorejo",1.5,null],["Pirriñaca",2.5,null],["Ensalada de pasta",2.5,2.5],["Pimentada",2.5,2.5]]],
+  ["Ensaladilla",2.5,2.5],["Patatas ali-oli",3,3],["Patatas aliñadas",2.5,2.5],["Ensaladilla de cangrejo",3,null],["Salpicón de marisco",3,3],
+  ["Gazpacho",2,null],["Salmorejo",2,null],["Pirriñaca",3,null],["Ensalada de pasta",3,3],["Pimentada",3,3]]],
  ["Tortillas y empanadas",[
-  ["Tortilla de patatas",2,2],["Tortilla con cebolla o pimiento",2,2],["Tortilla con cebolla y pimiento",2,2],["Empanada de pisto con atún",2.5,null],
-  ["Empanada serranito",2.5,null],["Empanada de york y queso",2.5,null],["Empanadillas argentinas",3.75,null,"Pollo, carne o carne picante"]]],
+  ["Tortilla de patatas",3,3],["Tortilla con cebolla o pimiento",3,3],["Tortilla con cebolla y pimiento",3,3],["Empanada de pisto con atún",3,null],
+  ["Empanada serranito",3,null],["Empanada de york y queso",3,null],["Empanadillas argentinas",4,null,"Pollo, carne o carne picante"]]],
  ["Guisos y platos calientes",[
-  ["Espinacas con garbanzos",3.5,null],["Carne con tomate",3.5,3.5],["Sangre encebollada",3.5,3.5],["Albóndigas de choco y gambas",3.5,null],["Atún encebollado",3.5,3.5],
-  ["Merluza a la roteña",3.5,3.5],["Carrillada ibérica",4,4],["Pisto de verduras",3.5,3.5],["Lomo al whisky",3.5,3.5],["Albóndigas caseras",3.5,null],
-  ["Pollo al ajillo",3.5,null],["Salchichas al vino",3.5,null],["Pollo asado",4,4],["Filetes de pollo empanado",3.5,null],["Lágrimas de pollo empanado",3.5,null]]],
+  ["Arroz",4,null,"Precio por persona"],["Espinacas con garbanzos",4,null],["Carne con tomate",4,4],["Sangre encebollada",4,4],["Albóndigas de choco y gambas",4,null],["Atún encebollado",4,4],
+  ["Merluza a la roteña",4,4],["Carrillada ibérica",4.5,4.5],["Pisto de verduras",4,4],["Lomo al whisky",4,4],["Albóndigas caseras",4,null],
+  ["Pollo al ajillo",4,null],["Salchichas al vino",4,null],["Pollo asado",5,5],["Filetes de pollo empanado",4,null],["Lágrimas de pollo empanado",4,null]]],
  ["Para picar",[
-  ["Plato de chacina ibérica con queso",2,null],["Plato de croquetas variadas caseras",2,null],["Plato de langostinos",2,null],["Montadito de filete",2,null,"Precio por unidad",true],
-  ["Aceitunas",2,2,"Precio por ración",true],["Canastita de patatas chips",1,null,"Precio por canastita",true],["Picos",1,null,"1 € las 4 bolsitas · precio por cada 4",true],["Canasta de pan",1,null,"Precio por canasta",true]]]
+  ["Plato de chacina ibérica con queso",2.5,null],["Plato de croquetas variadas caseras",2.5,null],["Plato de langostinos",2.5,null],["Montadito de filete",3,null,"Precio por unidad",true],
+  ["Aceitunas",1,1,"Precio por ración",true],["Canastita de patatas chips",1,null,"Precio por canastita",true],["Picos",1,null,"1 € las 4 bolsitas · precio por cada 4",true],["Canasta de pan",1,null,"Precio por canasta",true]]]
 ];
 /* ====== BEBIDAS: precio por unidad ====== */
 const BEBIDAS=[["Lata de refresco","1,50 €"],["Lata de bebida energética","2,00 €"],["Botellín de cerveza","1,00 €"],["Zumo","1,50 €"],["Batido","1,50 €"],["Copa de vino","2,00 €"],["Agua","1,00 €"],["Agua con gas","1,50 €"],["Cubata","5,00 €"],["Cubata etiqueta negra","6,00 €"],["Cubata con bebida energética","+1,00 €"],["Chupito","1,00 €"],["Café o infusión","1,00 €"]];
